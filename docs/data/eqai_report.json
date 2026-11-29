@@ -1,213 +1,207 @@
 {
-  "generated_at": "2026-11-27 07:03:03",
+  "generated_at": "2026-11-30 07:02:31",
   "edition": "pre",
   "edition_label": "개장 전 전망",
-  "domestic_asof": "2026-11-26",
+  "domestic_asof": "2026-11-27",
   "macro": {
     "S&P500": {
-      "price": 7182.78,
-      "change": -0.25,
-      "date": "2026-11-25",
-      "reason": "기술 섹터 소외 속에 AI 관련 불안이 이어졌습니다. 마켓워치는 엔비디아와 AI 트레이드가 아직 불확실성을 벗어나지 못했다고 짚었고, 필수소비재·유틸리티·헬스케어가 주도했습니다.",
+      "price": 7297.49,
+      "change": 1.6,
+      "date": "2026-11-27",
+      "reason": "CNBC는 미국 현지 27일(금) 단축 세션에서 거래량이 많지 않았지만 엔비디아까지 오르는 랠리가 나왔고 이를 전환점 신호로 평가했습니다. 반도체가 지수 상승을 주도한 것으로 해석됩니다.",
       "drivers": [
-        "기술(XLK) 섹터 소외",
-        "필수소비재(XLP) 상대강도 112.2",
-        "엔비디아 변동성 부각"
+        "엔비디아 포함 랠리 (CNBC)",
+        "필라델피아반도체 +4.69%",
+        "VIX -11.16%"
       ]
     },
     "NASDAQ": {
-      "price": 23585.8,
-      "change": -0.62,
-      "date": "2026-11-25",
-      "reason": "엔비디아를 둘러싼 변동성과 규제 이슈가 부담이었습니다. 젠슨 황 CEO 복귀 후 단일종목 ETF가 급락했고, 칩 구매자에게 중국 임대 배제를 요구한다는 보도도 나왔습니다.",
+      "price": 24129.5,
+      "change": 2.31,
+      "date": "2026-11-27",
+      "reason": "반도체 지수가 +4.69% 급등하며 기술주 중심으로 상승폭이 확대됐습니다. 엔비디아가 랠리에 동참한 점이 CNBC 본문에서 확인됩니다.",
       "drivers": [
-        "엔비디아 변동성 (2x Short NVDA ETF 월요일 -63%)",
-        "칩 구매자 대상 중국 임대 배제 요구 (CNBC)"
+        "엔비디아 반등",
+        "필라델피아반도체 +4.69%"
       ]
     },
     "DOW": {
-      "price": 50182.95,
-      "change": 0.33,
-      "date": "2026-11-25",
-      "reason": "직접 종목 촉매는 확인 안 됨. 금융·헬스케어·필수소비재 등 경기·방어 성격 섹터가 주도한 로테이션에 동조해 소폭 올랐습니다.",
+      "price": 50774.94,
+      "change": 1.18,
+      "date": "2026-11-27",
+      "reason": "직접 촉매 없음 — 미국 증시 전반의 위험선호 회복 흐름에 동조했습니다. 단축 세션이라 거래량이 적었다는 점은 감안해야 합니다.",
       "drivers": [
-        "금융(XLF) 상대강도 106.9",
-        "헬스케어(XLV) 상대강도 109.4"
+        "미국 증시 동반 상승",
+        "VIX -11.16%"
       ]
     },
     "VIX": {
-      "price": 26.8,
-      "change": -5.27,
-      "date": "2026-11-26",
-      "reason": "26일(목) 시세 기준 26.8로 -5.27% 내렸습니다. 마이클 버리가 나스닥100 풋옵션을 처분하고 콜옵션 중심으로 바꿨다는 블룸버그 보도 등 심리 개선 신호와 맞물렸지만, 직접 인과는 약합니다.",
+      "price": 23.81,
+      "change": -11.16,
+      "date": "2026-11-27",
+      "reason": "주식 랠리와 함께 변동성지수가 -11.16% 하락해 23.81이 됐습니다. 위험회피는 완화됐지만 수준은 여전히 높습니다.",
       "drivers": [
-        "마이클 버리 풋→콜 전환 (블룸버그)",
-        "글로벌 증시 반등 흐름"
+        "S&P500 +1.60%",
+        "나스닥 +2.31%"
       ]
     },
     "필라델피아반도체": {
-      "price": 8774.86,
-      "change": -0.65,
-      "date": "2026-11-25",
-      "reason": "엔비디아 고객의 중국 임대 배제 요구와 AI 전망 재평가가 겹쳤습니다. 도이체방크는 반도체 수출액이 처음으로 석유·가스를 넘었다고 분석했으나 투자자들이 AI 전망을 다시 따지는 시점입니다.",
+      "price": 9186.71,
+      "change": 4.69,
+      "date": "2026-11-27",
+      "reason": "CNBC는 27일(금) 랠리가 엔비디아까지 끌어올렸다고 전했습니다. 개별 종목별 수치는 본문에 없어 지수 급등(+4.69%)이 엔비디아 단독 영향이라고는 단정할 수 없습니다.",
       "drivers": [
-        "엔비디아 칩 구매자 중국 임대 배제 요구",
-        "AI 전망 재평가 (도이체방크 분석)"
+        "엔비디아 랠리 동참 (CNBC)",
+        "AI 트레이드 반등 시도"
       ]
     },
     "러셀2000": {
-      "price": 2704.06,
-      "change": 0.71,
-      "date": "2026-11-25",
-      "reason": "직접 촉매 없음 — 미국 10년 국채금리 하락과 경기·방어 섹터로 자금이 이동하는 흐름에 동조해 +0.71% 올랐습니다.",
+      "price": 2750.3,
+      "change": 1.71,
+      "date": "2026-11-27",
+      "reason": "직접 촉매 없음 — 미국 증시 전반의 위험선호 회복에 동조해 소형주도 +1.71% 올랐습니다.",
       "drivers": [
-        "국채10Y -1.14%",
-        "섹터 로테이션 (기술 외 섹터 주도)"
+        "위험선호 회복",
+        "VIX -11.16%"
       ]
     },
     "영국FTSE": {
-      "price": 10609.3,
-      "change": 1.75,
-      "date": "2026-11-26",
-      "reason": "CNBC가 26일(목) 글로벌 증시의 반등과 새 관세를 넘기는 분위기를 전했지만, FTSE 개별 촉매는 뉴스 본문에서 확인되지 않습니다.",
+      "price": 10698.81,
+      "change": 0.84,
+      "date": "2026-11-27",
+      "reason": "28일(토) 새벽 마감한 미국장 마감 전에 끝난 시세입니다. 뉴스에서 직접 촉매는 확인되지 않았습니다. 같은 기사 묶음에서 Thames Water 구제안 보도가 있었으나 지수 상승 원인으로 연결할 근거는 없습니다.",
       "drivers": [
-        "글로벌 증시 반등 흐름 (CNBC)",
-        "ECB 신임 총재 인선 (연속성 평가, 지수 영향은 확인 안 됨)"
-      ]
-    },
-    "독일DAX": {
-      "price": 25215.52,
-      "change": 2.08,
-      "date": "2026-11-26",
-      "reason": "26일(목) 글로벌 증시가 AI 주도 급락 후 반등하고 새 관세 부담을 넘겼다는 CNBC 보도와 같은 흐름입니다. DAX 개별 촉매는 확인 안 됨.",
-      "drivers": [
-        "글로벌 증시 반등 흐름 (CNBC)",
-        "개별 촉매 확인 안 됨"
-      ]
-    },
-    "니케이": {
-      "price": 57499.16,
-      "change": 0.86,
-      "date": "2026-11-26",
-      "reason": "CNBC는 26일(목) 글로벌 증시가 AI 주도 급락에서 일부 회복하고 백악관의 새 관세를 넘겼다고 보도했습니다. 니케이 개별 촉매는 확인 안 됨.",
-      "drivers": [
-        "글로벌 증시 반등 흐름 (CNBC)",
-        "개별 촉매 확인 안 됨"
-      ]
-    },
-    "항셍": {
-      "price": 22226.88,
-      "change": 1.19,
-      "date": "2026-11-26",
-      "reason": "직접 촉매 확인 안 됨. 26일(목) 글로벌 증시의 AI 급락 후 회복 흐름과 동조한 것으로 보이며, 항셍 개별 재료는 뉴스에 없습니다.",
-      "drivers": [
-        "글로벌 증시 반등 흐름 (CNBC)",
-        "개별 촉매 확인 안 됨"
-      ]
-    },
-    "달러인덱스": {
-      "price": 103.78,
-      "change": 0.11,
-      "date": "2026-11-26",
-      "reason": "직접 촉매 없음 — 연준 인상 기대와 새 관세 발표 속 소폭 강세로 동조했습니다. 변동폭이 작아 의미는 제한적입니다.",
-      "drivers": [
-        "연준 인상 임박 보도 (FT)",
-        "백악관 새 관세 발표"
-      ]
-    },
-    "국채2Y": {
-      "price": 4.16,
-      "change": -0.31,
-      "date": "2026-11-25",
-      "reason": "직접 촉매 확인 안 됨. 벤징가는 인플레이션이 10월에 정점을 찍었을 가능성과 연준 인상 횟수에 대한 이코노미스트 의견 분분함을 전했고, FT는 연준이 인상할 태세라고 보도했습니다.",
-      "drivers": [
-        "인플레이션 10월 정점론 (벤징가)",
-        "연준 인상 임박 보도 (FT)"
-      ]
-    },
-    "국채10Y": {
-      "price": 4.85,
-      "change": -1.14,
-      "date": "2026-11-25",
-      "reason": "직접 촉매 확인 안 됨. 인플레이션 정점론과 주식시장 불안 속에서 장기물 수요가 늘어난 흐름과 동조한 것으로 보이며, 근거는 약합니다.",
-      "drivers": [
-        "인플레이션 10월 정점론",
-        "증시 불안 속 채권 선호 (뉴스 직접 근거 약함)"
-      ]
-    },
-    "코스피": {
-      "price": 4711.21,
-      "change": 0.0,
-      "reason": "26일(목) 새벽 마감한 미국장에서 나스닥 -0.62%, 필라델피아반도체 -0.65%로 기술주가 약했던 만큼, 27일(금) 한국장은 반도체 중심의 약세 압력 속에 출발할 가능성이 큽니다. 외국인 매도 지속 여부가 낙폭을 좌우할 전망입니다.",
-      "drivers": [
-        "필라델피아반도체 -0.65%",
-        "외국인 코스피 20일 -17.5조 (26일(목) 기준)"
-      ]
-    },
-    "코스닥": {
-      "price": 655.71,
-      "change": 0.0,
-      "reason": "러셀2000(미국 중소형주 지수) +0.71%는 중소형주 심리에 우호적이지만 나스닥 -0.62%의 기술주 약세와 상충해, 27일(금) 한국장은 방향성이 제한된 채 출발할 전망입니다.",
-      "drivers": [
-        "러셀2000 +0.71%",
-        "나스닥 -0.62%"
-      ]
-    },
-    "금": {
-      "price": 3593.4,
-      "change": 1.63,
-      "date": "2026-11-26",
-      "reason": "직접 촉매 없음 — 새 관세와 AI 변동성이 이어지는 가운데 안전자산 선호 흐름에 동조한 것으로 보이며, 뉴스에 금 관련 본문은 없습니다.",
-      "drivers": [
-        "백악관 새 관세 발표",
-        "AI 관련 변동성"
-      ]
-    },
-    "WTI유가": {
-      "price": 84.91,
-      "change": 1.47,
-      "date": "2026-11-26",
-      "reason": "직접 촉매 없음 — 뉴스에 원유 수급 관련 본문이 없어 원인을 확인할 수 없습니다.",
-      "drivers": [
-        "직접 촉매 확인 안 됨",
-        "원자재 전반 상승 흐름 동조 (구리·금)"
-      ]
-    },
-    "원달러": {
-      "price": 1343.53,
-      "change": 0.07,
-      "date": "2026-11-26",
-      "reason": "직접 촉매 없음 — 달러인덱스 소폭 강세(+0.11%)에 동조한 미미한 움직임입니다.",
-      "drivers": [
-        "달러인덱스 +0.11%",
         "직접 촉매 확인 안 됨"
       ]
     },
-    "알루미늄": {
-      "price": 2774.5,
-      "change": -1.71,
-      "date": "2026-11-26",
-      "reason": "직접 촉매 없음 — 같은 산업금속인 구리(+1.89%)와 반대로 움직였고, 뉴스 본문에 근거가 없어 원인을 확인할 수 없습니다.",
+    "독일DAX": {
+      "price": 25441.24,
+      "change": 0.9,
+      "date": "2026-11-27",
+      "reason": "28일(토) 새벽 마감한 미국장 마감 전에 끝난 시세입니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "니케이": {
+      "price": 58711.11,
+      "change": 2.11,
+      "date": "2026-11-27",
+      "reason": "28일(토) 새벽 마감한 미국장보다 먼저 끝난 시세입니다. 제공된 뉴스에서 직접 촉매는 확인되지 않았습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "항셍": {
+      "price": 22694.77,
+      "change": 2.11,
+      "date": "2026-11-27",
+      "reason": "28일(토) 새벽 마감한 미국장보다 먼저 끝난 시세입니다. 제공된 뉴스에서 직접 촉매는 확인되지 않았습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "달러인덱스": {
+      "price": 104.01,
+      "change": 0.33,
+      "date": "2026-11-27",
+      "reason": "직접 촉매 없음 — 달러인덱스는 +0.33% 소폭 상승했고, 같은 시점 원달러는 -0.79%로 반대 방향이었습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "국채2Y": {
+      "price": 4.15,
+      "change": -0.05,
+      "date": "2026-11-27",
+      "reason": "직접 촉매 없음 — 등락이 -0.05%로 미미합니다. 매경은 12월 4일(금) 밤 11월 고용보고서를 앞두고 시장이 연준의 추가 인상 폭에 관심을 둔다고 전했습니다.",
+      "drivers": [
+        "11월 고용보고서 대기",
+        "연준 추가 인상 폭 관심"
+      ]
+    },
+    "국채10Y": {
+      "price": 4.94,
+      "change": 1.82,
+      "date": "2026-11-27",
+      "reason": "직접 촉매 없음 — 주식 반등과 같은 날 10년물 금리 등락률이 +1.82%로 올랐습니다. 2년물은 보합권이어서 장기금리 중심의 상승입니다. 원인은 뉴스에서 확인되지 않아 추정하지 않습니다.",
       "drivers": [
         "직접 촉매 확인 안 됨",
-        "구리와 엇갈린 흐름"
+        "2년물 -0.05%와 차별화"
+      ]
+    },
+    "코스피": {
+      "price": 4915.68,
+      "change": 0.0,
+      "reason": "28일(토) 새벽 마감한 미국장의 나스닥 +2.31%, 필라델피아반도체 +4.69%를 감안하면 30일(월) 한국장은 반도체 중심의 상승 출발 압력이 예상됩니다. 다만 외국인이 27일(금) 유입 기조를 이어갈지 확인이 필요합니다.",
+      "drivers": [
+        "필라델피아반도체 +4.69%",
+        "나스닥 +2.31%",
+        "원달러 -0.79%"
+      ]
+    },
+    "코스닥": {
+      "price": 708.99,
+      "change": 0.0,
+      "reason": "28일(토) 새벽 마감한 미국장에서 러셀2000 +1.71%, VIX -11.16%로 위험선호가 회복돼 30일(월) 한국장은 상승 출발 가능성이 있습니다. 다만 미국 금리 부담이 상단을 제한할 수 있습니다.",
+      "drivers": [
+        "러셀2000 +1.71%",
+        "VIX -11.16%"
+      ]
+    },
+    "금": {
+      "price": 3668.5,
+      "change": 3.75,
+      "date": "2026-11-27",
+      "reason": "직접 촉매 없음 — +3.75% 급등했지만 뉴스에서 근거를 찾을 수 없습니다. 미국·이스라엘의 이란 공습과 이란의 미군 공격 관련 보도(워싱턴포스트)가 있으나 인과는 확인되지 않습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨",
+        "중동 긴장 보도는 배경 수준"
+      ]
+    },
+    "WTI유가": {
+      "price": 83.08,
+      "change": -0.72,
+      "date": "2026-11-27",
+      "reason": "직접 촉매 없음 — -0.72%의 소폭 하락이며 뉴스에서 유가 직접 재료는 확인되지 않습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "원달러": {
+      "price": 1332.98,
+      "change": -0.79,
+      "date": "2026-11-29",
+      "reason": "직접 촉매 없음 — 달러인덱스 +0.33%에도 원달러는 -0.79% 하락해 원화가 강세였습니다. 27일(금) 외국인 KOSPI +1.1조 유입과 같은 방향이지만 인과는 단정할 수 없습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨",
+        "27일(금) 외국인 KOSPI +1.1조"
+      ]
+    },
+    "알루미늄": {
+      "price": 2786.0,
+      "change": -1.3,
+      "date": "2026-11-27",
+      "reason": "직접 촉매 없음 — -1.30% 하락했고 같은 시점 구리 +5.03%와 방향이 엇갈렸습니다. 뉴스에 원자재 재료가 없어 원인은 확인되지 않습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
       ]
     },
     "구리": {
-      "price": 5.43,
-      "change": 1.89,
-      "date": "2026-11-26",
-      "reason": "직접 촉매 없음 — 뉴스에 구리 관련 본문이 없습니다. 금·유가가 함께 오른 원자재 강세 흐름에 동조했습니다.",
+      "price": 5.6,
+      "change": 5.03,
+      "date": "2026-11-27",
+      "reason": "직접 촉매 없음 — +5.03% 급등했지만 뉴스에서 근거를 찾을 수 없습니다. 주식 반등과 같은 방향으로 움직였다는 점만 확인됩니다.",
       "drivers": [
-        "금 +1.63%",
-        "WTI유가 +1.47%"
+        "직접 촉매 확인 안 됨",
+        "위험자산 반등과 동조"
       ]
     }
   },
   "sector_rrg": {
     "전기전자": {
-      "rs_ratio": 96.382,
-      "rs_momentum": 97.302,
+      "rs_ratio": 95.967,
+      "rs_momentum": 97.43,
       "quadrant": "lagging",
       "tail": [
         {
@@ -357,16 +351,20 @@
         {
           "rs_ratio": 96.382,
           "rs_momentum": 97.302
+        },
+        {
+          "rs_ratio": 90.422,
+          "rs_momentum": 94.401
         }
       ],
-      "sector_ret_5d": -10.88,
+      "sector_ret_5d": 0.33,
       "improving_count": 3,
       "watch_count": 2,
       "total": 125
     },
     "기계·장비": {
-      "rs_ratio": 94.385,
-      "rs_momentum": 95.036,
+      "rs_ratio": 95.899,
+      "rs_momentum": 95.301,
       "quadrant": "lagging",
       "tail": [
         {
@@ -516,22 +514,22 @@
         {
           "rs_ratio": 94.385,
           "rs_momentum": 95.036
+        },
+        {
+          "rs_ratio": 90.297,
+          "rs_momentum": 92.157
         }
       ],
-      "sector_ret_5d": -6.99,
-      "improving_count": 1,
-      "watch_count": 2,
+      "sector_ret_5d": 9.98,
+      "improving_count": 4,
+      "watch_count": 1,
       "total": 68
     },
     "IT서비스": {
-      "rs_ratio": 111.315,
-      "rs_momentum": 105.865,
+      "rs_ratio": 111.021,
+      "rs_momentum": 105.541,
       "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 94.689,
-          "rs_momentum": 84.925
-        },
         {
           "rs_ratio": 93.933,
           "rs_momentum": 84.53
@@ -687,16 +685,20 @@
         {
           "rs_ratio": 111.315,
           "rs_momentum": 105.865
+        },
+        {
+          "rs_ratio": 105.287,
+          "rs_momentum": 102.959
         }
       ],
-      "sector_ret_5d": -1.38,
-      "improving_count": 1,
-      "watch_count": 0,
+      "sector_ret_5d": 5.9,
+      "improving_count": 0,
+      "watch_count": 1,
       "total": 46
     },
     "화학": {
-      "rs_ratio": 101.311,
-      "rs_momentum": 98.818,
+      "rs_ratio": 101.929,
+      "rs_momentum": 99.742,
       "quadrant": "weakening",
       "tail": [
         {
@@ -846,16 +848,20 @@
         {
           "rs_ratio": 101.311,
           "rs_momentum": 98.818
+        },
+        {
+          "rs_ratio": 96.304,
+          "rs_momentum": 96.904
         }
       ],
-      "sector_ret_5d": 1.33,
-      "improving_count": 2,
+      "sector_ret_5d": 7.17,
+      "improving_count": 1,
       "watch_count": 0,
       "total": 50
     },
     "일반서비스": {
-      "rs_ratio": 111.421,
-      "rs_momentum": 104.886,
+      "rs_ratio": 111.387,
+      "rs_momentum": 104.921,
       "quadrant": "leading",
       "tail": [
         {
@@ -1005,22 +1011,22 @@
         {
           "rs_ratio": 111.421,
           "rs_momentum": 104.886
+        },
+        {
+          "rs_ratio": 105.542,
+          "rs_momentum": 102.243
         }
       ],
-      "sector_ret_5d": -1.22,
-      "improving_count": 2,
-      "watch_count": 0,
+      "sector_ret_5d": 7.6,
+      "improving_count": 0,
+      "watch_count": 2,
       "total": 42
     },
     "제약": {
-      "rs_ratio": 114.396,
-      "rs_momentum": 106.403,
+      "rs_ratio": 114.183,
+      "rs_momentum": 106.027,
       "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 101.553,
-          "rs_momentum": 93.294
-        },
         {
           "rs_ratio": 100.723,
           "rs_momentum": 92.841
@@ -1176,16 +1182,20 @@
         {
           "rs_ratio": 114.396,
           "rs_momentum": 106.403
+        },
+        {
+          "rs_ratio": 108.374,
+          "rs_momentum": 103.533
         }
       ],
-      "sector_ret_5d": 0.78,
-      "improving_count": 1,
-      "watch_count": 0,
+      "sector_ret_5d": 4.91,
+      "improving_count": 0,
+      "watch_count": 2,
       "total": 32
     },
     "금속": {
-      "rs_ratio": 98.795,
-      "rs_momentum": 100.734,
+      "rs_ratio": 99.094,
+      "rs_momentum": 101.102,
       "quadrant": "improving",
       "tail": [
         {
@@ -1335,16 +1345,20 @@
         {
           "rs_ratio": 98.795,
           "rs_momentum": 100.734
+        },
+        {
+          "rs_ratio": 93.583,
+          "rs_momentum": 98.242
         }
       ],
-      "sector_ret_5d": -2.22,
-      "improving_count": 1,
-      "watch_count": 2,
+      "sector_ret_5d": 8.04,
+      "improving_count": 3,
+      "watch_count": 1,
       "total": 26
     },
     "운송장비·부품": {
-      "rs_ratio": 101.994,
-      "rs_momentum": 105.544,
+      "rs_ratio": 102.282,
+      "rs_momentum": 106.034,
       "quadrant": "leading",
       "tail": [
         {
@@ -1494,22 +1508,22 @@
         {
           "rs_ratio": 101.994,
           "rs_momentum": 105.544
+        },
+        {
+          "rs_ratio": 96.609,
+          "rs_momentum": 103.132
         }
       ],
-      "sector_ret_5d": -3.16,
-      "improving_count": 3,
-      "watch_count": 2,
+      "sector_ret_5d": 5.69,
+      "improving_count": 0,
+      "watch_count": 3,
       "total": 25
     },
     "유통": {
-      "rs_ratio": 103.518,
-      "rs_momentum": 103.203,
+      "rs_ratio": 103.529,
+      "rs_momentum": 103.282,
       "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 93.455,
-          "rs_momentum": 102.127
-        },
         {
           "rs_ratio": 92.722,
           "rs_momentum": 101.47
@@ -1665,16 +1679,20 @@
         {
           "rs_ratio": 103.518,
           "rs_momentum": 103.203
+        },
+        {
+          "rs_ratio": 97.841,
+          "rs_momentum": 100.422
         }
       ],
-      "sector_ret_5d": -6.36,
+      "sector_ret_5d": 0.84,
       "improving_count": 1,
       "watch_count": 0,
       "total": 24
     },
     "의료·정밀기기": {
-      "rs_ratio": 96.259,
-      "rs_momentum": 90.676,
+      "rs_ratio": 95.572,
+      "rs_momentum": 90.584,
       "quadrant": "lagging",
       "tail": [
         {
@@ -1824,16 +1842,20 @@
         {
           "rs_ratio": 96.259,
           "rs_momentum": 90.676
+        },
+        {
+          "rs_ratio": 90.204,
+          "rs_momentum": 87.675
         }
       ],
-      "sector_ret_5d": -6.45,
+      "sector_ret_5d": 8.15,
       "improving_count": 1,
       "watch_count": 0,
       "total": 20
     },
     "금융": {
-      "rs_ratio": 109.714,
-      "rs_momentum": 106.52,
+      "rs_ratio": 110.211,
+      "rs_momentum": 107.083,
       "quadrant": "leading",
       "tail": [
         {
@@ -1983,22 +2005,22 @@
         {
           "rs_ratio": 109.714,
           "rs_momentum": 106.52
+        },
+        {
+          "rs_ratio": 104.361,
+          "rs_momentum": 104.326
         }
       ],
-      "sector_ret_5d": -2.65,
-      "improving_count": 2,
-      "watch_count": 0,
+      "sector_ret_5d": -1.7,
+      "improving_count": 0,
+      "watch_count": 1,
       "total": 19
     },
     "지주": {
-      "rs_ratio": 101.378,
-      "rs_momentum": 102.011,
+      "rs_ratio": 101.173,
+      "rs_momentum": 102.125,
       "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 100.348,
-          "rs_momentum": 106.175
-        },
         {
           "rs_ratio": 101.094,
           "rs_momentum": 106.69
@@ -2154,16 +2176,20 @@
         {
           "rs_ratio": 101.378,
           "rs_momentum": 102.011
+        },
+        {
+          "rs_ratio": 95.387,
+          "rs_momentum": 99.081
         }
       ],
-      "sector_ret_5d": -6.99,
+      "sector_ret_5d": 3.67,
       "improving_count": 1,
-      "watch_count": 0,
+      "watch_count": 1,
       "total": 20
     },
     "운송·창고": {
-      "rs_ratio": 114.338,
-      "rs_momentum": 105.53,
+      "rs_ratio": 114.805,
+      "rs_momentum": 106.053,
       "quadrant": "leading",
       "tail": [
         {
@@ -2313,22 +2339,22 @@
         {
           "rs_ratio": 114.338,
           "rs_momentum": 105.53
+        },
+        {
+          "rs_ratio": 108.985,
+          "rs_momentum": 103.555
         }
       ],
-      "sector_ret_5d": -3.52,
+      "sector_ret_5d": -0.7,
       "improving_count": 0,
       "watch_count": 0,
       "total": 13
     },
     "건설": {
-      "rs_ratio": 96.495,
-      "rs_momentum": 101.293,
+      "rs_ratio": 96.316,
+      "rs_momentum": 101.558,
       "quadrant": "improving",
       "tail": [
-        {
-          "rs_ratio": 102.122,
-          "rs_momentum": 94.947
-        },
         {
           "rs_ratio": 100.602,
           "rs_momentum": 93.445
@@ -2484,16 +2510,20 @@
         {
           "rs_ratio": 96.495,
           "rs_momentum": 101.293
+        },
+        {
+          "rs_ratio": 90.794,
+          "rs_momentum": 98.566
         }
       ],
-      "sector_ret_5d": -12.22,
-      "improving_count": 3,
-      "watch_count": 0,
+      "sector_ret_5d": -0.63,
+      "improving_count": 0,
+      "watch_count": 3,
       "total": 13
     },
     "음식료·담배": {
-      "rs_ratio": 112.044,
-      "rs_momentum": 103.692,
+      "rs_ratio": 112.54,
+      "rs_momentum": 104.121,
       "quadrant": "leading",
       "tail": [
         {
@@ -2643,16 +2673,20 @@
         {
           "rs_ratio": 112.044,
           "rs_momentum": 103.692
+        },
+        {
+          "rs_ratio": 106.731,
+          "rs_momentum": 101.521
         }
       ],
-      "sector_ret_5d": 0.74,
+      "sector_ret_5d": 0.03,
       "improving_count": 0,
       "watch_count": 0,
       "total": 9
     },
     "오락·문화": {
-      "rs_ratio": 118.237,
-      "rs_momentum": 110.28,
+      "rs_ratio": 119.71,
+      "rs_momentum": 111.472,
       "quadrant": "leading",
       "tail": [
         {
@@ -2802,22 +2836,22 @@
         {
           "rs_ratio": 118.237,
           "rs_momentum": 110.28
+        },
+        {
+          "rs_ratio": 113.641,
+          "rs_momentum": 108.816
         }
       ],
-      "sector_ret_5d": 2.3,
+      "sector_ret_5d": 3.43,
       "improving_count": 0,
       "watch_count": 0,
       "total": 9
     },
     "보험": {
-      "rs_ratio": 105.602,
+      "rs_ratio": 105.428,
       "rs_momentum": 103.225,
       "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 97.051,
-          "rs_momentum": 96.95
-        },
         {
           "rs_ratio": 96.529,
           "rs_momentum": 96.608
@@ -2973,22 +3007,22 @@
         {
           "rs_ratio": 105.602,
           "rs_momentum": 103.225
+        },
+        {
+          "rs_ratio": 99.735,
+          "rs_momentum": 100.459
         }
       ],
-      "sector_ret_5d": -8.18,
+      "sector_ret_5d": -0.27,
       "improving_count": 0,
       "watch_count": 1,
       "total": 7
     },
     "증권": {
-      "rs_ratio": 99.502,
-      "rs_momentum": 101.619,
+      "rs_ratio": 99.012,
+      "rs_momentum": 102.046,
       "quadrant": "improving",
       "tail": [
-        {
-          "rs_ratio": 93.936,
-          "rs_momentum": 95.979
-        },
         {
           "rs_ratio": 94.034,
           "rs_momentum": 95.903
@@ -3144,16 +3178,20 @@
         {
           "rs_ratio": 99.502,
           "rs_momentum": 101.619
+        },
+        {
+          "rs_ratio": 93.551,
+          "rs_momentum": 99.14
         }
       ],
-      "sector_ret_5d": -1.1,
-      "improving_count": 1,
-      "watch_count": 0,
+      "sector_ret_5d": 16.36,
+      "improving_count": 0,
+      "watch_count": 1,
       "total": 6
     },
     "섬유·의류": {
-      "rs_ratio": 103.13,
-      "rs_momentum": 97.367,
+      "rs_ratio": 103.558,
+      "rs_momentum": 98.058,
       "quadrant": "weakening",
       "tail": [
         {
@@ -3303,16 +3341,20 @@
         {
           "rs_ratio": 103.13,
           "rs_momentum": 97.367
+        },
+        {
+          "rs_ratio": 97.921,
+          "rs_momentum": 95.328
         }
       ],
-      "sector_ret_5d": -3.32,
+      "sector_ret_5d": -0.07,
       "improving_count": 0,
       "watch_count": 0,
       "total": 5
     },
     "비금속": {
-      "rs_ratio": 96.125,
-      "rs_momentum": 96.117,
+      "rs_ratio": 96.547,
+      "rs_momentum": 97.187,
       "quadrant": "lagging",
       "tail": [
         {
@@ -3462,22 +3504,22 @@
         {
           "rs_ratio": 96.125,
           "rs_momentum": 96.117
+        },
+        {
+          "rs_ratio": 90.819,
+          "rs_momentum": 93.97
         }
       ],
-      "sector_ret_5d": -10.46,
+      "sector_ret_5d": 5.65,
       "improving_count": 0,
       "watch_count": 0,
       "total": 4
     },
     "통신": {
-      "rs_ratio": 110.539,
-      "rs_momentum": 106.062,
+      "rs_ratio": 109.531,
+      "rs_momentum": 105.116,
       "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 84.931,
-          "rs_momentum": 90.173
-        },
         {
           "rs_ratio": 86.101,
           "rs_momentum": 91.821
@@ -3633,22 +3675,22 @@
         {
           "rs_ratio": 110.539,
           "rs_momentum": 106.062
+        },
+        {
+          "rs_ratio": 103.832,
+          "rs_momentum": 102.544
         }
       ],
-      "sector_ret_5d": -10.04,
+      "sector_ret_5d": -3.54,
       "improving_count": 0,
       "watch_count": 0,
       "total": 3
     },
     "유틸리티": {
-      "rs_ratio": 104.566,
-      "rs_momentum": 100.927,
-      "quadrant": "leading",
+      "rs_ratio": 103.266,
+      "rs_momentum": 99.774,
+      "quadrant": "weakening",
       "tail": [
-        {
-          "rs_ratio": 93.887,
-          "rs_momentum": 93.123
-        },
         {
           "rs_ratio": 93.483,
           "rs_momentum": 93.171
@@ -3804,22 +3846,22 @@
         {
           "rs_ratio": 104.566,
           "rs_momentum": 100.927
+        },
+        {
+          "rs_ratio": 97.775,
+          "rs_momentum": 97.198
         }
       ],
-      "sector_ret_5d": -0.51,
+      "sector_ret_5d": 0.93,
       "improving_count": 1,
       "watch_count": 0,
       "total": 3
     },
     "은행": {
-      "rs_ratio": 112.987,
-      "rs_momentum": 106.785,
+      "rs_ratio": 113.414,
+      "rs_momentum": 107.127,
       "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 100.158,
-          "rs_momentum": 95.549
-        },
         {
           "rs_ratio": 99.316,
           "rs_momentum": 95.063
@@ -3975,9 +4017,13 @@
         {
           "rs_ratio": 112.987,
           "rs_momentum": 106.785
+        },
+        {
+          "rs_ratio": 107.528,
+          "rs_momentum": 104.479
         }
       ],
-      "sector_ret_5d": -0.97,
+      "sector_ret_5d": -0.17,
       "improving_count": 0,
       "watch_count": 0,
       "total": 3
@@ -3985,119 +4031,123 @@
   },
   "sources": [
     {
-      "source": "benzinga",
-      "title": "Thanksgiving Shopping Is Going Mobile. Apple and Amazon Could Benefit From a $4.4 Billion Trend",
-      "link": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663131/thanksgiving-mobile-shopping-stocks",
-      "published": "Thu, 26 Nov 2026 19:45:05 +0000"
-    },
-    {
-      "source": "benzinga",
-      "title": "Google’s Amazon Blind Spot: Gemini Recommends It More Than Any Retailer, But Never Links to It",
-      "link": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663089/amazon-gemini-ai-search-blind-spot",
-      "published": "Thu, 26 Nov 2026 19:20:07 +0000"
+      "source": "yonhap",
+      "title": "중기대출보다 비싼 주담대…금리 역전폭 역대 최대 수준",
+      "link": "https://www.yna.co.kr/view/AKR20261129026800002",
+      "published": "Mon, 30 Nov 2026 06:13:01 +0900"
     },
     {
       "source": "yonhap",
-      "title": "대출 늘고 금리 오르며…은행 3분기까지 이자이익 48조원 넘어",
-      "link": "https://www.yna.co.kr/view/AKR20261126177900002",
-      "published": "Fri, 27 Nov 2026 06:00:04 +0900"
+      "title": "기준금리 인상에 은행 예금금리 줄인상…연 4%대 속속 등장",
+      "link": "https://www.yna.co.kr/view/AKR20261128052700002",
+      "published": "Mon, 30 Nov 2026 05:55:01 +0900"
     },
     {
-      "source": "cnbc_tech",
-      "title": "Nvidia chip buyers told to rule out Chinese renters to purchase GPUs, sources say",
-      "link": "https://www.cnbc.com/2026/11/26/neoclouds-nvidia-china-ai.html",
-      "published": "Thu, 26 Nov 2026 17:04:54 GMT"
-    },
-    {
-      "source": "marketwatch",
-      "title": "Nvidia and the whole AI trade aren’t out of the woods — not by a long shot",
-      "link": "https://www.marketwatch.com/story/nvidia-and-the-whole-ai-trade-arent-out-of-the-woods-not-by-a-long-shot-bccc0025?mod=mw_rss_topstories",
-      "published": "Thu, 26 Nov 2026 14:00:00 GMT"
-    },
-    {
-      "source": "maeil",
-      "title": "금리 올렸는데 은행주 왜 파래요…한발 먼저 가는 주식 ‘선반영’ 해석",
-      "link": "https://www.mk.co.kr/news/stock/12219785",
-      "published": "Thu, 26 Nov 2026 22:06:04 +09:00"
-    },
-    {
-      "source": "marketwatch",
-      "title": "I hate that Jensen Huang is back at Nvidia, but I love what it’s done for my 401(k). Am I a hypocrite?",
-      "link": "https://www.marketwatch.com/story/i-hate-that-jensen-huang-is-back-at-nvidia-but-i-love-what-its-done-for-my-401-k-am-i-a-hypocrite-f63c0303?mod=mw_rss_topstories",
-      "published": "Thu, 26 Nov 2026 21:30:00 GMT"
-    },
-    {
-      "source": "benzinga",
-      "title": "Why Reddit Is Crushing Amazon and Walmart for Holiday Gift Traffic",
-      "link": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663205/reddit-ai-holiday-gift-traffic",
-      "published": "Thu, 26 Nov 2026 20:20:06 +0000"
-    },
-    {
-      "source": "benzinga",
-      "title": "Elon Musk Says ‘Pretty Much Everyone’s Going to Want One, if Not Two’ Tesla Robots Once They Can Wash Dirty Dishes and Take Out Trash Within 18 Months",
-      "link": "https://www.benzinga.com/news/26/11/63663113/elon-musk-says-pretty-much-everyones-going-to-want-one-if-not-two-tesla-robots-once-they-can-wash-dirty-dishes-and-take-out-trash-within-18-months",
-      "published": "Thu, 26 Nov 2026 19:30:08 +0000"
+      "source": "seeking_alpha",
+      "title": "Nvidia faces congressional scrutiny as Huang returns, China chip questions persist",
+      "link": "https://seekingalpha.com/news/4677144-nvidia-faces-congressional-scrutiny-as-huang-returns-china-chip-questions-persist?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "published": "Sun, 29 Nov 2026 14:01:35 -0500"
     },
     {
       "source": "cnbc_world",
-      "title": "Buyer beware? Nvidia's volatile swings expose risks of single-stock ETFs",
-      "link": "https://www.cnbc.com/2026/11/26/nvidias-volatile-swings-expose-risks-of-single-stock-etfs.html",
-      "published": "Thu, 26 Nov 2026 16:00:01 GMT"
+      "title": "Why Friday's market rally, which even lifted Nvidia, looks like a turning point",
+      "link": "https://www.cnbc.com/investingclub/2026/11/29/jim-cramer-why-fridays-market-rally-which-even-lifted-nvidia-looks-like-a-turning-point.html",
+      "published": "Sun, 29 Nov 2026 21:37:56 GMT"
     },
     {
-      "source": "marketwatch",
-      "title": "We are living in perilous times if Nvidia CEO Jensen Huang dictates your 401(k) balance",
-      "link": "https://www.marketwatch.com/story/we-are-living-in-perilous-times-if-nvidias-jensen-huang-dictates-your-401-k-balance-e0942d1e?mod=mw_rss_topstories",
-      "published": "Thu, 26 Nov 2026 15:30:00 GMT"
+      "source": "seeking_alpha",
+      "title": "SpaceX denies report linking Starlink to Iranian attacks on U.S. forces",
+      "link": "https://seekingalpha.com/news/4677146-spacex-denies-report-linking-starlink-to-iranian-attacks-on-u-s-forces?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "published": "Sun, 29 Nov 2026 16:20:14 -0500"
+    },
+    {
+      "source": "cnbc_world",
+      "title": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
+      "link": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+      "published": "Sun, 29 Nov 2026 20:10:34 GMT"
+    },
+    {
+      "source": "seeking_alpha",
+      "title": "SpaceX launches Northrop Grumman cargo ship with ISS supplies, holiday treats",
+      "link": "https://seekingalpha.com/news/4677140-spacex-launches-northrop-grumman-cargo-ship-with-iss-supplies-holiday-treats?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+      "published": "Sun, 29 Nov 2026 12:42:00 -0500"
     },
     {
       "source": "benzinga",
-      "title": "Pablo Hernández de Cos Gets the ECB Job: Analysts Call It Continuity — With a Twist",
-      "link": "https://www.benzinga.com/markets/eurozone/26/11/63663246/hernandez-de-cos-ecb-president-analysts-continuity-twist",
-      "published": "Thu, 26 Nov 2026 20:45:07 +0000"
+      "title": "Salesforce Could Swing By $17.3 Billion After Earnings",
+      "link": "https://www.benzinga.com/markets/options/26/11/63690126/salesforce-could-swing-by-17-3-billion-after-earnings",
+      "published": "Sun, 29 Nov 2026 14:30:06 +0000"
     },
     {
-      "source": "benzinga",
-      "title": "Buy Now, Pay Later Is Becoming a Holiday Shopping Lifeline. Should Affirm Investors Be Excited?",
-      "link": "https://www.benzinga.com/trading-ideas/long-ideas/26/11/63663014/affirm-stock-holiday-bnpl-growth",
-      "published": "Thu, 26 Nov 2026 18:30:05 +0000"
+      "source": "cnbc_world",
+      "title": "How to limit kids’ smartphone use at home—and raise happier, more successful children, from a psychiatrist",
+      "link": "https://www.cnbc.com/make-it/2026/11/29/limit-kids-smartphone-use-home.html",
+      "published": "Sun, 29 Nov 2026 13:00:01 GMT"
     },
     {
-      "source": "benzinga",
-      "title": "Inflation May Have Peaked in October: Economists Split on How Many Fed Hikes Are Effectively Needed",
-      "link": "https://www.benzinga.com/markets/economic-data/26/11/63662948/inflation-may-have-peaked-economists-split-fed-hikes",
-      "published": "Thu, 26 Nov 2026 18:20:06 +0000"
+      "source": "yonhap",
+      "title": "AI로 배움부터 취업·보호까지…기업 AI 사회공헌 키워드 '리드'",
+      "link": "https://www.yna.co.kr/view/AKR20261129027300003",
+      "published": "Mon, 30 Nov 2026 06:00:09 +0900"
     },
     {
-      "source": "ft",
-      "title": "Pablo Hernández de Cos wins race for ECB presidency",
-      "link": "https://www.ft.com/content/88a0691a-6ce8-4c97-abf4-7aee0351fd51?syn-25a6b1a6=1",
-      "published": "Thu, 26 Nov 2026 17:36:51 GMT"
+      "source": "maeil",
+      "title": "독거노인에 “식사하셨죠?” 은둔청년엔 “기분어때요?”…돌봄 AI 뜬다",
+      "link": "https://www.mk.co.kr/news/economy/12221243",
+      "published": "Mon, 30 Nov 2026 05:56:52 +09:00"
+    },
+    {
+      "source": "maeil",
+      "title": "돌아온 젠슨 황, 미 상원 의회로 … AI 운명 가를 청문회 열린다",
+      "link": "https://www.mk.co.kr/news/world/12220985",
+      "published": "Mon, 30 Nov 2026 05:00:00 +09:00"
+    },
+    {
+      "source": "bloomberg",
+      "title": "Emerging-Market Bonds Prove Their Mettle as AI Trade Cracks",
+      "link": "https://www.bloomberg.com/news/articles/2026-11-29/emerging-market-bonds-prove-their-mettle-as-ai-trade-cracks",
+      "published": "Sun, 29 Nov 2026 13:00:00 GMT"
+    },
+    {
+      "source": "maeil",
+      "title": "매경이 전하는 세상의 지식 (매-세-지, 11월 30일)",
+      "link": "https://www.mk.co.kr/news/economy/12221198",
+      "published": "Mon, 30 Nov 2026 07:00:00 +09:00"
+    },
+    {
+      "source": "maeil",
+      "title": "2027년 주총, 집중투표와 감사위원 선임 다시 설계해야 [바른 컴플라이언스리포트]",
+      "link": "https://www.mk.co.kr/news/society/12220903",
+      "published": "Mon, 30 Nov 2026 07:00:00 +09:00"
     }
   ],
   "global_sentiment": "risk_off",
-  "sentiment_reason": "26일(목) 새벽 마감한 미국장에서 기술주가 약했고 연준 인상 보도가 이어진 데다, 국내는 26일(목) 기준 9단계 투매 국면으로 Risk-Off(주식 비중 0%) 판정이 유지됩니다.",
+  "sentiment_reason": "28일(토) 새벽 마감한 미국장은 반도체 중심으로 급반등했지만, 국내는 27일(금) 기준 9단계 투매 국면이고 Market Regime Filter가 Risk-Off(주식 비중 0%)를 가리킵니다.",
   "key_factors": [
-    "26일(목) 새벽 마감한 미국장: 나스닥 -0.62%, 필라델피아반도체 -0.65%, 기술(XLK) 섹터 소외, 필수소비재·유틸리티·헬스케어 주도",
-    "FT 보도: 연준이 증시 혼조에도 금리 인상에 나설 태세. 백악관의 새 관세 발표와 엔비디아 칩 구매자 대상 중국 임대 배제 요구가 겹침",
-    "국내 26일(목) 기준: 9단계 투매 국면, Momentum 12.3, 코스피 외국인 20일 순매도 -17.5조, 주식 비중 0%"
+    "28일(토) 새벽 마감한 미국장에서 필라델피아반도체 +4.69%, 나스닥 +2.31%, VIX -11.16%로 위험선호가 회복됐습니다.",
+    "같은 미국장에서 10년 국채금리 +1.82%, 달러인덱스 +0.33%, 금 +3.75%가 함께 움직였습니다. 12월 4일(금) 0시 엔비디아 상원 청문회와 같은 날 밤 11월 고용보고서도 남아 있어 반등의 지속성은 미확인입니다.",
+    "27일(금) 국내 기준 Momentum 13.0, 외국인 KOSPI 20일 -14.7조로 국내 반등의 신뢰도는 낮습니다. 27일(금) 하루 외국인 +1.1조 유입과 상승 2258/하락 239는 출발 조건일 뿐 국면 전환의 근거는 아닙니다."
   ],
-  "news_summary": "FT는 연준이 주식시장 혼란에도 금리 인상에 나설 태세라고 보도했습니다. 인상 폭과 시점은 헤드라인 기준이라 본문에서 확인되지 않습니다.\n벤징가는 인플레이션이 10월에 정점을 찍었을 수 있다고 전했지만, 연준이 실제로 몇 차례 인상해야 하는지를 두고 이코노미스트 의견이 갈린다고 짚었습니다.\n파블로 에르난데스 데 코스가 ECB 총재직을 차지했습니다. 애널리스트들은 정책 연속성이 이어지되 일부 변화가 있을 것으로 평가했습니다(FT, 벤징가).\n트럼프 행정부가 AI 반도체 원격 접속 제한 규정을 발표한 뒤, 네오클라우드는 컴퓨팅 용량의 일부라도 중국 기업에 임대되면 엔비디아 칩을 살 수 없다는 통보를 받았습니다(CNBC). 중국 암시장 GPU 가격은 미국의 5~6배로 뛰었고, 양국 AI 격차는 최대 9개월로 벌어질 전망입니다(매일경제).\n백악관이 25일(현지시간 수요일) 새 관세를 발표했습니다. 26일(목) 글로벌 증시는 이를 넘기며 반등했습니다(CNBC). 구체 품목과 세율은 본문에서 확인되지 않습니다.\n앤드루 베일리 영란은행 총재가 공개 전 AI 모델이 암호화 보안에 대한 우려를 키웠다고 밝혔습니다(FT, 헤드라인 기준).\n엔비디아 변동성이 커졌습니다. 젠슨 황이 CEO로 복귀한 월요일 GraniteShares 2x Short NVDA ETF(NVD)가 63% 급락해 단일종목 ETF의 위험이 드러났습니다(CNBC). 마켓워치는 엔비디아와 AI 트레이드가 아직 불확실성을 벗어나지 못했다고 평가했습니다.\n일론 머스크는 18개월 안에 테슬라 로봇이 설거지와 쓰레기 비우기를 할 수 있게 되면 ‘거의 모두가 한 대, 어쩌면 두 대를 원할 것’이라고 말했습니다(벤징가).\n월가 헤지펀드 매니저 마이클 버리가 나스닥100 풋옵션을 처분하고 포트폴리오 대부분을 콜옵션으로 바꿨습니다. 12일 기술주 반등을 상승 함정(bull trap)이라고 밝힌 지 13일 만입니다(블룸버그 인용, 25일 현지시간).\n도이체방크가 국제무역센터(ITC) 데이터로 분석한 결과, AI 붐으로 반도체가 글로벌 수출액에서 처음으로 석유·가스를 넘어섰습니다. 다만 투자자들이 AI 전망을 재평가하는 시점에 나온 이정표입니다(CNBC).\n국내 은행의 3분기 누적 이자이익은 48조4천억원으로 대출 확대와 금리 상승 영향에 8.2% 늘었고, 유가증권 이익 급감으로 비이자이익은 12.9% 줄었습니다(연합뉴스). 한국은행의 기준금리 인상에도 26일(목) KB금융 -1.89%, 하나금융지주 -1.41% 등 금융지주 주가는 하락했습니다(매일경제).",
+  "news_summary": "미국 11월 고용보고서가 한국시간 12월 4일(금) 밤 발표됩니다. 매경은 시장의 관심이 미국이 금리를 얼마나 더 올릴지에 쏠려 있다고 전했습니다.\nCNBC는 미국 현지 27일(금) 단축 세션에서 거래량은 많지 않았지만 엔비디아까지 오른 랠리가 시장 비관론을 재고하게 하는 전환점이라고 평가했습니다. 같은 기사는 엔비디아가 23일(월, 미국 현지) 31.5% 급등했다고 언급했으며, 본문은 일부만 확인됩니다.\n블룸버그 헤드라인은 AI 트레이드에 균열이 생긴 국면에서 이머징 마켓 채권이 방어력을 입증했다고 전했습니다. 본문 수치는 제공되지 않았습니다.\n국내 기준금리 인상을 반영해 은행 예금금리가 오르고 있습니다. KB국민은행 정기예금이 0.15%p 인상됐고, 우리은행은 12월부터 최대 0.25%p를 올리며, SC제일·수협의 1년 예금은 최고 연 4%를 넘었습니다. 은행권 주담대 금리는 4.98%로 중기대출보다 0.33%p 높아 역전 폭이 역대 최대 수준입니다.\n스페이스X는 29일(일, 미국 현지) 워싱턴포스트의 이란 스타링크 활용 보도를 부인하고 정정과 사과를 요구했습니다. 해당 보도는 미국·이스라엘 공습 이후 이란이 미군 공격에 스타링크를 썼다는 내용으로, 기밀 평가를 인용한 익명 취재원 기반입니다. 중동 긴장이 지속되고 있음을 보여주는 사안입니다.\n파이낸셜타임스에 따르면 스페인에서 극우 정당이 정부 참여를 앞두고 있고 산체스 총리는 패배 위기에 놓였습니다. 유럽 정치 불확실성 요인입니다.\n이재명 대통령은 29일 기자간담회에서 호남 반도체 공장(호남팹) 건설을 정치적 운명을 걸고 반드시 하겠다고 말했습니다. 수도권 1극 체제를 비판하며 지역균형발전과 첨단산업 육성 의지를 밝혔습니다.\n여권의 조희대 대법원장 탄핵 추진에 대해 전국법관대표회의가 30일(월) 오전 10시 정기회의를 엽니다. 탄핵 중단 촉구 안건이 현장 발의될 가능성이 있어 국내 정치 불확실성이 이어지고 있습니다.\n엔비디아의 젠슨 황 CEO 복귀에도 워싱턴의 우려는 해소되지 않았습니다. 황 CEO와 팀 테터 법무책임자가 이번 주 의회에 세 차례 출석할 예정입니다. 쟁점은 중국의 스파이 활동 가능성과 첨단 칩 우회 유출이며, 상원 은행위원회 공개 청문회는 한국시간 12월 4일(금) 0시에 열립니다.\n마벨 테크놀로지와 세일즈포스가 차례로 실적을 공개합니다. 매경은 마벨에서 빅테크 맞춤형 AI 칩 관련 내용에 주목하라고 전했으며, 세일즈포스는 벤징가 헤드라인 기준 실적 후 시가총액이 약 173억 달러 변동할 수 있다고 전했습니다.\n스페이스X의 팰컨9이 29일(일, 미국 현지) 노스롭그러먼의 시그너스 XL 화물선을 발사했습니다. 국제우주정거장(ISS) 보급품과 연말 간식을 실었습니다.\n영국 템스워터 채권단이 정부에 황금주를 부여해 감독권을 주는 수정 구제안을 준비 중입니다. 가디언 보도 기준 규모는 130억 달러이며 30일(월)에 제출될 수 있습니다.",
   "news_categories": [
     {
       "name": "macro",
       "label": "매크로·금리",
       "items": [
         {
-          "text": "FT는 연준이 주식시장 혼란에도 금리 인상에 나설 태세라고 보도했습니다. 인상 폭과 시점은 헤드라인 기준이라 본문에서 확인되지 않습니다.",
+          "text": "미국 11월 고용보고서가 한국시간 12월 4일(금) 밤 발표됩니다. 매경은 시장의 관심이 미국이 금리를 얼마나 더 올릴지에 쏠려 있다고 전했습니다.",
           "impact": "high"
         },
         {
-          "text": "벤징가는 인플레이션이 10월에 정점을 찍었을 수 있다고 전했지만, 연준이 실제로 몇 차례 인상해야 하는지를 두고 이코노미스트 의견이 갈린다고 짚었습니다.",
+          "text": "CNBC는 미국 현지 27일(금) 단축 세션에서 거래량은 많지 않았지만 엔비디아까지 오른 랠리가 시장 비관론을 재고하게 하는 전환점이라고 평가했습니다. 같은 기사는 엔비디아가 23일(월, 미국 현지) 31.5% 급등했다고 언급했으며, 본문은 일부만 확인됩니다.",
           "impact": "mid"
         },
         {
-          "text": "파블로 에르난데스 데 코스가 ECB 총재직을 차지했습니다. 애널리스트들은 정책 연속성이 이어지되 일부 변화가 있을 것으로 평가했습니다(FT, 벤징가).",
+          "text": "블룸버그 헤드라인은 AI 트레이드에 균열이 생긴 국면에서 이머징 마켓 채권이 방어력을 입증했다고 전했습니다. 본문 수치는 제공되지 않았습니다.",
+          "impact": "mid"
+        },
+        {
+          "text": "국내 기준금리 인상을 반영해 은행 예금금리가 오르고 있습니다. KB국민은행 정기예금이 0.15%p 인상됐고, 우리은행은 12월부터 최대 0.25%p를 올리며, SC제일·수협의 1년 예금은 최고 연 4%를 넘었습니다. 은행권 주담대 금리는 4.98%로 중기대출보다 0.33%p 높아 역전 폭이 역대 최대 수준입니다.",
           "impact": "mid"
         }
       ]
@@ -4107,15 +4157,19 @@
       "label": "지정학·정책",
       "items": [
         {
-          "text": "트럼프 행정부가 AI 반도체 원격 접속 제한 규정을 발표한 뒤, 네오클라우드는 컴퓨팅 용량의 일부라도 중국 기업에 임대되면 엔비디아 칩을 살 수 없다는 통보를 받았습니다(CNBC). 중국 암시장 GPU 가격은 미국의 5~6배로 뛰었고, 양국 AI 격차는 최대 9개월로 벌어질 전망입니다(매일경제).",
+          "text": "스페이스X는 29일(일, 미국 현지) 워싱턴포스트의 이란 스타링크 활용 보도를 부인하고 정정과 사과를 요구했습니다. 해당 보도는 미국·이스라엘 공습 이후 이란이 미군 공격에 스타링크를 썼다는 내용으로, 기밀 평가를 인용한 익명 취재원 기반입니다. 중동 긴장이 지속되고 있음을 보여주는 사안입니다.",
           "impact": "high"
         },
         {
-          "text": "백악관이 25일(현지시간 수요일) 새 관세를 발표했습니다. 26일(목) 글로벌 증시는 이를 넘기며 반등했습니다(CNBC). 구체 품목과 세율은 본문에서 확인되지 않습니다.",
+          "text": "파이낸셜타임스에 따르면 스페인에서 극우 정당이 정부 참여를 앞두고 있고 산체스 총리는 패배 위기에 놓였습니다. 유럽 정치 불확실성 요인입니다.",
           "impact": "mid"
         },
         {
-          "text": "앤드루 베일리 영란은행 총재가 공개 전 AI 모델이 암호화 보안에 대한 우려를 키웠다고 밝혔습니다(FT, 헤드라인 기준).",
+          "text": "이재명 대통령은 29일 기자간담회에서 호남 반도체 공장(호남팹) 건설을 정치적 운명을 걸고 반드시 하겠다고 말했습니다. 수도권 1극 체제를 비판하며 지역균형발전과 첨단산업 육성 의지를 밝혔습니다.",
+          "impact": "mid"
+        },
+        {
+          "text": "여권의 조희대 대법원장 탄핵 추진에 대해 전국법관대표회의가 30일(월) 오전 10시 정기회의를 엽니다. 탄핵 중단 촉구 안건이 현장 발의될 가능성이 있어 국내 정치 불확실성이 이어지고 있습니다.",
           "impact": "mid"
         }
       ]
@@ -4125,23 +4179,19 @@
       "label": "기업·실적",
       "items": [
         {
-          "text": "엔비디아 변동성이 커졌습니다. 젠슨 황이 CEO로 복귀한 월요일 GraniteShares 2x Short NVDA ETF(NVD)가 63% 급락해 단일종목 ETF의 위험이 드러났습니다(CNBC). 마켓워치는 엔비디아와 AI 트레이드가 아직 불확실성을 벗어나지 못했다고 평가했습니다.",
+          "text": "엔비디아의 젠슨 황 CEO 복귀에도 워싱턴의 우려는 해소되지 않았습니다. 황 CEO와 팀 테터 법무책임자가 이번 주 의회에 세 차례 출석할 예정입니다. 쟁점은 중국의 스파이 활동 가능성과 첨단 칩 우회 유출이며, 상원 은행위원회 공개 청문회는 한국시간 12월 4일(금) 0시에 열립니다.",
           "impact": "high"
         },
         {
-          "text": "일론 머스크는 18개월 안에 테슬라 로봇이 설거지와 쓰레기 비우기를 할 수 있게 되면 ‘거의 모두가 한 대, 어쩌면 두 대를 원할 것’이라고 말했습니다(벤징가).",
-          "impact": "high"
-        },
-        {
-          "text": "월가 헤지펀드 매니저 마이클 버리가 나스닥100 풋옵션을 처분하고 포트폴리오 대부분을 콜옵션으로 바꿨습니다. 12일 기술주 반등을 상승 함정(bull trap)이라고 밝힌 지 13일 만입니다(블룸버그 인용, 25일 현지시간).",
+          "text": "마벨 테크놀로지와 세일즈포스가 차례로 실적을 공개합니다. 매경은 마벨에서 빅테크 맞춤형 AI 칩 관련 내용에 주목하라고 전했으며, 세일즈포스는 벤징가 헤드라인 기준 실적 후 시가총액이 약 173억 달러 변동할 수 있다고 전했습니다.",
           "impact": "mid"
         },
         {
-          "text": "도이체방크가 국제무역센터(ITC) 데이터로 분석한 결과, AI 붐으로 반도체가 글로벌 수출액에서 처음으로 석유·가스를 넘어섰습니다. 다만 투자자들이 AI 전망을 재평가하는 시점에 나온 이정표입니다(CNBC).",
+          "text": "스페이스X의 팰컨9이 29일(일, 미국 현지) 노스롭그러먼의 시그너스 XL 화물선을 발사했습니다. 국제우주정거장(ISS) 보급품과 연말 간식을 실었습니다.",
           "impact": "mid"
         },
         {
-          "text": "국내 은행의 3분기 누적 이자이익은 48조4천억원으로 대출 확대와 금리 상승 영향에 8.2% 늘었고, 유가증권 이익 급감으로 비이자이익은 12.9% 줄었습니다(연합뉴스). 한국은행의 기준금리 인상에도 26일(목) KB금융 -1.89%, 하나금융지주 -1.41% 등 금융지주 주가는 하락했습니다(매일경제).",
+          "text": "영국 템스워터 채권단이 정부에 황금주를 부여해 감독권을 주는 수정 구제안을 준비 중입니다. 가디언 보도 기준 규모는 130억 달러이며 30일(월)에 제출될 수 있습니다.",
           "impact": "mid"
         }
       ]
@@ -4149,209 +4199,196 @@
   ],
   "macro_reasons": {
     "코스피": {
-      "reason": "26일(목) 새벽 마감한 미국장에서 나스닥 -0.62%, 필라델피아반도체 -0.65%로 기술주가 약했던 만큼, 27일(금) 한국장은 반도체 중심의 약세 압력 속에 출발할 가능성이 큽니다. 외국인 매도 지속 여부가 낙폭을 좌우할 전망입니다.",
+      "reason": "28일(토) 새벽 마감한 미국장의 나스닥 +2.31%, 필라델피아반도체 +4.69%를 감안하면 30일(월) 한국장은 반도체 중심의 상승 출발 압력이 예상됩니다. 다만 외국인이 27일(금) 유입 기조를 이어갈지 확인이 필요합니다.",
       "drivers": [
-        "필라델피아반도체 -0.65%",
-        "외국인 코스피 20일 -17.5조 (26일(목) 기준)"
+        "필라델피아반도체 +4.69%",
+        "나스닥 +2.31%",
+        "원달러 -0.79%"
       ]
     },
     "코스닥": {
-      "reason": "러셀2000(미국 중소형주 지수) +0.71%는 중소형주 심리에 우호적이지만 나스닥 -0.62%의 기술주 약세와 상충해, 27일(금) 한국장은 방향성이 제한된 채 출발할 전망입니다.",
+      "reason": "28일(토) 새벽 마감한 미국장에서 러셀2000 +1.71%, VIX -11.16%로 위험선호가 회복돼 30일(월) 한국장은 상승 출발 가능성이 있습니다. 다만 미국 금리 부담이 상단을 제한할 수 있습니다.",
       "drivers": [
-        "러셀2000 +0.71%",
-        "나스닥 -0.62%"
+        "러셀2000 +1.71%",
+        "VIX -11.16%"
       ]
     },
     "니케이": {
-      "reason": "CNBC는 26일(목) 글로벌 증시가 AI 주도 급락에서 일부 회복하고 백악관의 새 관세를 넘겼다고 보도했습니다. 니케이 개별 촉매는 확인 안 됨.",
+      "reason": "28일(토) 새벽 마감한 미국장보다 먼저 끝난 시세입니다. 제공된 뉴스에서 직접 촉매는 확인되지 않았습니다.",
       "drivers": [
-        "글로벌 증시 반등 흐름 (CNBC)",
-        "개별 촉매 확인 안 됨"
-      ]
-    },
-    "항셍": {
-      "reason": "직접 촉매 확인 안 됨. 26일(목) 글로벌 증시의 AI 급락 후 회복 흐름과 동조한 것으로 보이며, 항셍 개별 재료는 뉴스에 없습니다.",
-      "drivers": [
-        "글로벌 증시 반등 흐름 (CNBC)",
-        "개별 촉매 확인 안 됨"
-      ]
-    },
-    "영국FTSE": {
-      "reason": "CNBC가 26일(목) 글로벌 증시의 반등과 새 관세를 넘기는 분위기를 전했지만, FTSE 개별 촉매는 뉴스 본문에서 확인되지 않습니다.",
-      "drivers": [
-        "글로벌 증시 반등 흐름 (CNBC)",
-        "ECB 신임 총재 인선 (연속성 평가, 지수 영향은 확인 안 됨)"
-      ]
-    },
-    "독일DAX": {
-      "reason": "26일(목) 글로벌 증시가 AI 주도 급락 후 반등하고 새 관세 부담을 넘겼다는 CNBC 보도와 같은 흐름입니다. DAX 개별 촉매는 확인 안 됨.",
-      "drivers": [
-        "글로벌 증시 반등 흐름 (CNBC)",
-        "개별 촉매 확인 안 됨"
-      ]
-    },
-    "S&P500": {
-      "reason": "기술 섹터 소외 속에 AI 관련 불안이 이어졌습니다. 마켓워치는 엔비디아와 AI 트레이드가 아직 불확실성을 벗어나지 못했다고 짚었고, 필수소비재·유틸리티·헬스케어가 주도했습니다.",
-      "drivers": [
-        "기술(XLK) 섹터 소외",
-        "필수소비재(XLP) 상대강도 112.2",
-        "엔비디아 변동성 부각"
-      ]
-    },
-    "NASDAQ": {
-      "reason": "엔비디아를 둘러싼 변동성과 규제 이슈가 부담이었습니다. 젠슨 황 CEO 복귀 후 단일종목 ETF가 급락했고, 칩 구매자에게 중국 임대 배제를 요구한다는 보도도 나왔습니다.",
-      "drivers": [
-        "엔비디아 변동성 (2x Short NVDA ETF 월요일 -63%)",
-        "칩 구매자 대상 중국 임대 배제 요구 (CNBC)"
-      ]
-    },
-    "DOW": {
-      "reason": "직접 종목 촉매는 확인 안 됨. 금융·헬스케어·필수소비재 등 경기·방어 성격 섹터가 주도한 로테이션에 동조해 소폭 올랐습니다.",
-      "drivers": [
-        "금융(XLF) 상대강도 106.9",
-        "헬스케어(XLV) 상대강도 109.4"
-      ]
-    },
-    "VIX": {
-      "reason": "26일(목) 시세 기준 26.8로 -5.27% 내렸습니다. 마이클 버리가 나스닥100 풋옵션을 처분하고 콜옵션 중심으로 바꿨다는 블룸버그 보도 등 심리 개선 신호와 맞물렸지만, 직접 인과는 약합니다.",
-      "drivers": [
-        "마이클 버리 풋→콜 전환 (블룸버그)",
-        "글로벌 증시 반등 흐름"
-      ]
-    },
-    "필라델피아반도체": {
-      "reason": "엔비디아 고객의 중국 임대 배제 요구와 AI 전망 재평가가 겹쳤습니다. 도이체방크는 반도체 수출액이 처음으로 석유·가스를 넘었다고 분석했으나 투자자들이 AI 전망을 다시 따지는 시점입니다.",
-      "drivers": [
-        "엔비디아 칩 구매자 중국 임대 배제 요구",
-        "AI 전망 재평가 (도이체방크 분석)"
-      ]
-    },
-    "러셀2000": {
-      "reason": "직접 촉매 없음 — 미국 10년 국채금리 하락과 경기·방어 섹터로 자금이 이동하는 흐름에 동조해 +0.71% 올랐습니다.",
-      "drivers": [
-        "국채10Y -1.14%",
-        "섹터 로테이션 (기술 외 섹터 주도)"
-      ]
-    },
-    "국채2Y": {
-      "reason": "직접 촉매 확인 안 됨. 벤징가는 인플레이션이 10월에 정점을 찍었을 가능성과 연준 인상 횟수에 대한 이코노미스트 의견 분분함을 전했고, FT는 연준이 인상할 태세라고 보도했습니다.",
-      "drivers": [
-        "인플레이션 10월 정점론 (벤징가)",
-        "연준 인상 임박 보도 (FT)"
-      ]
-    },
-    "국채10Y": {
-      "reason": "직접 촉매 확인 안 됨. 인플레이션 정점론과 주식시장 불안 속에서 장기물 수요가 늘어난 흐름과 동조한 것으로 보이며, 근거는 약합니다.",
-      "drivers": [
-        "인플레이션 10월 정점론",
-        "증시 불안 속 채권 선호 (뉴스 직접 근거 약함)"
-      ]
-    },
-    "달러인덱스": {
-      "reason": "직접 촉매 없음 — 연준 인상 기대와 새 관세 발표 속 소폭 강세로 동조했습니다. 변동폭이 작아 의미는 제한적입니다.",
-      "drivers": [
-        "연준 인상 임박 보도 (FT)",
-        "백악관 새 관세 발표"
-      ]
-    },
-    "금": {
-      "reason": "직접 촉매 없음 — 새 관세와 AI 변동성이 이어지는 가운데 안전자산 선호 흐름에 동조한 것으로 보이며, 뉴스에 금 관련 본문은 없습니다.",
-      "drivers": [
-        "백악관 새 관세 발표",
-        "AI 관련 변동성"
-      ]
-    },
-    "WTI유가": {
-      "reason": "직접 촉매 없음 — 뉴스에 원유 수급 관련 본문이 없어 원인을 확인할 수 없습니다.",
-      "drivers": [
-        "직접 촉매 확인 안 됨",
-        "원자재 전반 상승 흐름 동조 (구리·금)"
-      ]
-    },
-    "원달러": {
-      "reason": "직접 촉매 없음 — 달러인덱스 소폭 강세(+0.11%)에 동조한 미미한 움직임입니다.",
-      "drivers": [
-        "달러인덱스 +0.11%",
         "직접 촉매 확인 안 됨"
       ]
     },
-    "알루미늄": {
-      "reason": "직접 촉매 없음 — 같은 산업금속인 구리(+1.89%)와 반대로 움직였고, 뉴스 본문에 근거가 없어 원인을 확인할 수 없습니다.",
+    "항셍": {
+      "reason": "28일(토) 새벽 마감한 미국장보다 먼저 끝난 시세입니다. 제공된 뉴스에서 직접 촉매는 확인되지 않았습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "영국FTSE": {
+      "reason": "28일(토) 새벽 마감한 미국장 마감 전에 끝난 시세입니다. 뉴스에서 직접 촉매는 확인되지 않았습니다. 같은 기사 묶음에서 Thames Water 구제안 보도가 있었으나 지수 상승 원인으로 연결할 근거는 없습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "독일DAX": {
+      "reason": "28일(토) 새벽 마감한 미국장 마감 전에 끝난 시세입니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "S&P500": {
+      "reason": "CNBC는 미국 현지 27일(금) 단축 세션에서 거래량이 많지 않았지만 엔비디아까지 오르는 랠리가 나왔고 이를 전환점 신호로 평가했습니다. 반도체가 지수 상승을 주도한 것으로 해석됩니다.",
+      "drivers": [
+        "엔비디아 포함 랠리 (CNBC)",
+        "필라델피아반도체 +4.69%",
+        "VIX -11.16%"
+      ]
+    },
+    "NASDAQ": {
+      "reason": "반도체 지수가 +4.69% 급등하며 기술주 중심으로 상승폭이 확대됐습니다. 엔비디아가 랠리에 동참한 점이 CNBC 본문에서 확인됩니다.",
+      "drivers": [
+        "엔비디아 반등",
+        "필라델피아반도체 +4.69%"
+      ]
+    },
+    "DOW": {
+      "reason": "직접 촉매 없음 — 미국 증시 전반의 위험선호 회복 흐름에 동조했습니다. 단축 세션이라 거래량이 적었다는 점은 감안해야 합니다.",
+      "drivers": [
+        "미국 증시 동반 상승",
+        "VIX -11.16%"
+      ]
+    },
+    "VIX": {
+      "reason": "주식 랠리와 함께 변동성지수가 -11.16% 하락해 23.81이 됐습니다. 위험회피는 완화됐지만 수준은 여전히 높습니다.",
+      "drivers": [
+        "S&P500 +1.60%",
+        "나스닥 +2.31%"
+      ]
+    },
+    "필라델피아반도체": {
+      "reason": "CNBC는 27일(금) 랠리가 엔비디아까지 끌어올렸다고 전했습니다. 개별 종목별 수치는 본문에 없어 지수 급등(+4.69%)이 엔비디아 단독 영향이라고는 단정할 수 없습니다.",
+      "drivers": [
+        "엔비디아 랠리 동참 (CNBC)",
+        "AI 트레이드 반등 시도"
+      ]
+    },
+    "러셀2000": {
+      "reason": "직접 촉매 없음 — 미국 증시 전반의 위험선호 회복에 동조해 소형주도 +1.71% 올랐습니다.",
+      "drivers": [
+        "위험선호 회복",
+        "VIX -11.16%"
+      ]
+    },
+    "국채2Y": {
+      "reason": "직접 촉매 없음 — 등락이 -0.05%로 미미합니다. 매경은 12월 4일(금) 밤 11월 고용보고서를 앞두고 시장이 연준의 추가 인상 폭에 관심을 둔다고 전했습니다.",
+      "drivers": [
+        "11월 고용보고서 대기",
+        "연준 추가 인상 폭 관심"
+      ]
+    },
+    "국채10Y": {
+      "reason": "직접 촉매 없음 — 주식 반등과 같은 날 10년물 금리 등락률이 +1.82%로 올랐습니다. 2년물은 보합권이어서 장기금리 중심의 상승입니다. 원인은 뉴스에서 확인되지 않아 추정하지 않습니다.",
       "drivers": [
         "직접 촉매 확인 안 됨",
-        "구리와 엇갈린 흐름"
+        "2년물 -0.05%와 차별화"
+      ]
+    },
+    "달러인덱스": {
+      "reason": "직접 촉매 없음 — 달러인덱스는 +0.33% 소폭 상승했고, 같은 시점 원달러는 -0.79%로 반대 방향이었습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "금": {
+      "reason": "직접 촉매 없음 — +3.75% 급등했지만 뉴스에서 근거를 찾을 수 없습니다. 미국·이스라엘의 이란 공습과 이란의 미군 공격 관련 보도(워싱턴포스트)가 있으나 인과는 확인되지 않습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨",
+        "중동 긴장 보도는 배경 수준"
+      ]
+    },
+    "WTI유가": {
+      "reason": "직접 촉매 없음 — -0.72%의 소폭 하락이며 뉴스에서 유가 직접 재료는 확인되지 않습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
+      ]
+    },
+    "원달러": {
+      "reason": "직접 촉매 없음 — 달러인덱스 +0.33%에도 원달러는 -0.79% 하락해 원화가 강세였습니다. 27일(금) 외국인 KOSPI +1.1조 유입과 같은 방향이지만 인과는 단정할 수 없습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨",
+        "27일(금) 외국인 KOSPI +1.1조"
+      ]
+    },
+    "알루미늄": {
+      "reason": "직접 촉매 없음 — -1.30% 하락했고 같은 시점 구리 +5.03%와 방향이 엇갈렸습니다. 뉴스에 원자재 재료가 없어 원인은 확인되지 않습니다.",
+      "drivers": [
+        "직접 촉매 확인 안 됨"
       ]
     },
     "구리": {
-      "reason": "직접 촉매 없음 — 뉴스에 구리 관련 본문이 없습니다. 금·유가가 함께 오른 원자재 강세 흐름에 동조했습니다.",
+      "reason": "직접 촉매 없음 — +5.03% 급등했지만 뉴스에서 근거를 찾을 수 없습니다. 주식 반등과 같은 방향으로 움직였다는 점만 확인됩니다.",
       "drivers": [
-        "금 +1.63%",
-        "WTI유가 +1.47%"
+        "직접 촉매 확인 안 됨",
+        "위험자산 반등과 동조"
       ]
     }
   },
   "korea_market_impact": {
-    "summary": "26일(목) 새벽 마감한 미국장의 기술주·반도체 약세는 27일(금) 한국장에 반도체 중심 약세 압력으로 작용할 전망이며, 외국인 매도가 이어지는지가 낙폭을 좌우할 변수입니다.",
+    "summary": "28일(토) 새벽 마감한 미국 반도체 급반등으로 30일(월) 한국장은 상승 출발 압력이 예상되지만, 국내 국면은 Risk-Off(주식 비중 0%)여서 반등의 지속성 확인이 먼저입니다.",
     "positive_factors": [
-      "미국 국채 10년물 4.85%(-1.14%)·2년물 4.16%(-0.31%) 하락 → 금리 부담이 일부 줄어 금리 민감 업종의 심리에 소폭 우호적일 수 있음",
-      "26일(목) 니케이 +0.86%·항셍 +1.19%·DAX +2.08% 반등과 마이클 버리의 콜옵션 전환 → 투자심리 악화가 일부 진정되는 신호로 27일(금) 한국장 개장 초 분위기를 지지할 가능성"
+      "필라델피아반도체 +4.69%·나스닥 +2.31% → 30일(월) 국내 전기전자·반도체 투자심리 개선과 상승 출발 가능성",
+      "VIX -11.16%·러셀2000 +1.71% → 위험선호 회복으로 외국인 이탈 압력 완화 기대 (27일(금) 외국인 KOSPI +1.1조 유입이 출발 조건)",
+      "원달러 -0.79% → 원화 강세로 외국인 수급 여건 우호적"
     ],
     "negative_factors": [
-      "나스닥 -0.62%·필라델피아반도체 -0.65%·기술 섹터 소외 → 코스피 반도체 약세 압력, 26일(목) 기준 코스피 외국인 20일 -17.5조 순매도가 이어질 우려",
-      "연준 인상 임박 보도·백악관 새 관세·엔비디아 칩 구매자 대상 중국 임대 배제 요구 → 수출·반도체 심리 부담, 달러인덱스 +0.11%·원달러 1343.53(+0.07%)로 환율 방어 여력도 제한적"
+      "10년 국채금리 +1.82%·달러인덱스 +0.33%, 12월 4일(금) 밤 11월 고용보고서 → 연준 추가 인상 경계가 국내 성장주 밸류에이션 부담으로 작용",
+      "엔비디아 상원 청문회(12월 4일(금) 0시)와 중국 칩 유출 우려 → 국내 반도체 변동성 확대 가능성",
+      "국내 기준금리 인상과 주담대 금리 4.98%(중기대출 대비 역전폭 0.33%p) → 가계 이자 부담 증가로 내수·건설 심리 위축"
     ],
-    "key_watch": "27일(금) 한국장 개장 후 외국인 순매도 지속 여부, 반도체 대형주 낙폭, 거래대금(26일(목) 16.7조, 20일 평균의 0.76배) 변화. 27일(금) 밤은 미국 단축 거래입니다(26일(목) 미국 현지 추수감사절 휴장 이후)."
+    "key_watch": "30일(월) 한국장에서 외국인 KOSPI 자금이 27일(금) +1.1조 유입에서 이어지는지(20일 누적은 -14.7조), 반도체 상승 출발 후 거래대금이 27일(금) 18.9조(20일 평균 대비 0.89배)를 넘는지 확인해야 합니다. 30일(월) 10시 전국법관대표회의 결과도 변수입니다."
   },
   "sector_impact": {},
-  "strong_buy": [
-    {
-      "sector": "제약",
-      "rrg_quadrant": "leading",
-      "claude_quadrant": "leading",
-      "reason": "대기 명단 업종: 6개월 상대수익 +25.3%, 업종 이익 1년 +58%. 다만 시장 조건 충족 전까지는 현금 유지가 전제이며 12개월 Sector Momentum 순위는 17위로 하위"
-    },
-    {
-      "sector": "오락·문화",
-      "rrg_quadrant": "leading",
-      "claude_quadrant": "leading",
-      "reason": "대기 명단 업종: 6개월 상대수익 +26.6%, 업종 이익 1년 +37%. 12개월 Sector Momentum 순위는 18위로 하위라 시장 조건 충족 전까지 현금 유지가 전제"
-    }
-  ],
+  "strong_buy": [],
   "watch": [
     {
       "sector": "전기전자",
-      "reason": "12개월 상대수익 +150%로 업종 순위 1위지만 52주 신고가 근처 종목은 2%뿐이고, 미국 기술주·반도체 약세가 27일(금) 한국장 부담으로 작용할 수 있음"
-    },
-    {
-      "sector": "금융",
-      "reason": "한국은행 기준금리 인상에도 26일(목) KB금융 -1.89%, 하나금융지주 -1.41% 하락. 이자이익 증가(3분기 누적 +8.2%)가 이미 주가에 반영됐다는 해석이 있어 방향 확인 필요"
+      "reason": "12개월 상대수익 +133%로 Sector Momentum 3위이고 미국 반도체 급반등이 연결될 수 있으나, 52주 신고가 근처 종목 비율은 2%에 그치고 27일(금) 기준 시장 국면이 투매 단계라 확인이 필요합니다"
     },
     {
       "sector": "건설",
-      "reason": "12개월 상대수익 +92%로 업종 순위 4위이나 52주 신고가 근처 종목 비율이 0%이고, 국내 금리 인상 부담이 변수"
+      "reason": "12개월 상대수익 +71%로 Sector Momentum 5위이지만 주담대 금리 4.98%와 기준금리 인상이 업황 부담입니다"
+    },
+    {
+      "sector": "지주",
+      "reason": "12개월 상대수익 +91%로 Sector Momentum 1위이나 52주 신고가 근처 종목 비율은 4%로 추세 확산이 부족합니다"
+    },
+    {
+      "sector": "제약·오락·문화",
+      "reason": "6개월 상대강도와 업종 이익 증가율은 상위권이지만 12개월 Sector Momentum은 하위권(제약 17위, 오락·문화 18위)이어서 추세 확인이 필요합니다"
     }
   ],
   "avoid": [],
-  "summary": "미국 기술주 약세와 연준 인상 우려로 27일(금) 한국장은 반도체 약세 압력이 예상되고, 국내는 투매 국면의 Risk-Off(주식 비중 0%)가 이어져 현금 100% 유지가 우선이며 진입 아이디어는 Momentum 회복 확인 뒤 대기 명단 재검토 단계에서 다룹니다.",
-  "strategy_brief": "26일(목) 새벽 마감한 미국장은 나스닥 -0.62%, 필라델피아반도체 -0.65%로 기술주가 밀리고 필수소비재·유틸리티·헬스케어가 주도했습니다. 여기에 연준 인상 보도와 새 관세, 엔비디아 중국 임대 배제 요구가 겹쳐 27일(금) 한국장은 반도체 중심 약세 압력 속에서 열릴 가능성이 큽니다. 국내는 26일(목) 기준 Fundamentals(수출·금리 등 실물 환경 점수)가 56.5로 평소 수준이지만 Momentum(가격·거래대금·수급 반응 점수)이 12.3, Bias(Momentum에서 Fundamentals를 뺀 값)가 -44로 가격 반응이 실물 대비 크게 약합니다. 현재 주식 비중은 0%이고 권장 배분은 KODEX 200·TIGER 200 0% + Picks 종목 0% + 현금(단기채) 100%이므로 신규 진입은 보류합니다. 하루 반등만으로 국면 전환을 단정하지 않고, 외국인 순매도 지속 여부와 Momentum 회복을 확인한 뒤 대기 명단을 재검토합니다.",
-  "strategy_headline": "미국 기술주 약세 → 반도체 압력, 현금 유지 우선",
+  "summary": "미국 반도체 급반등과 위험선호 회복(28일(토) 새벽 마감)이 30일(월) 한국장 상승 출발 압력으로 작용하겠지만, 국내는 27일(금) 기준 투매 국면과 Risk-Off(주식 비중 0%)가 유지되므로 현금 비중을 지키고 Momentum 50 이상 회복 여부를 확인한 뒤 Sector Momentum 상위 업종의 대기 명단을 재검토하는 것이 핵심입니다.",
+  "strategy_brief": "28일(토) 새벽 마감한 미국장은 반도체 지수가 +4.69% 급등하고 VIX가 -11.16% 내려 위험선호가 살아났지만, 10년 국채금리 +1.82%와 금 +3.75%가 함께 올라 안도감이 완전하지는 않습니다. 30일(월) 한국장은 반도체 중심으로 상승 출발할 가능성이 크지만, 27일(금) 기준 국내는 Fundamentals(경제·실물 환경 점수) 56.4에 Momentum 13.0으로 괴리가 크고 9단계 투매 국면에서 8단계 Deterioration(악화) 전환 후보를 1/5일 확인 중입니다. Market Regime Filter는 Risk-Off(위험회피 국면)로, 주식 비중 0%, 권장 배분은 KODEX 200·TIGER 200 0% + Picks 종목 0% + 현금(단기채) 100%이며 비중은 10%p 이상 바뀔 때만 조정합니다. 따라서 30일(월)의 급등 출발이나 하루 반등만으로 국면 전환을 단정하지 않고 신규 진입은 보류하며, Momentum 50 이상 회복과 외국인 20일 자금 흐름의 개선을 확인한 뒤 대기 명단을 재검토합니다. 업종은 Sector Momentum(업종별 12개월 상대수익 순위) 상위인 전기전자·지주·건설을 우선 점검하되, 12월 4일(금)의 청문회와 고용보고서가 변동성 변수입니다.",
+  "strategy_headline": "미국 반도체 급반등 → 국내 반등 출발, 현금 유지",
   "strategy_points": [
-    "26일(목) 새벽 마감한 미국장에서 나스닥 -0.62%·필라델피아반도체 -0.65%로 기술주가 밀리고 필수소비재·유틸리티가 주도 → 27일(금) 한국장은 반도체 약세 압력 속 출발 가능성.",
-    "미국 긴축 우려·기술주 부담 → 26일(목) 기준 국내는 9단계 Capitulation(투매: 매도가 매도를 부르는 국면), 20일선 위 종목 41.2%·200일선 위 20.7%(시장 폭: 오르는 종목이 얼마나 넓게 퍼졌는지), 코스피 외국인 20일 -17.5조(수급: 투자자별 매매 흐름)로 Risk-Off(위험 회피 국면) 유지.",
-    "미국 반도체 약세 → 전기전자는 12개월 상대수익 +150%로 Sector Momentum(업종별 12개월 상대수익 순위) 1위지만 신고가 근처 종목이 2%뿐이라 업종 순위만으로 비중을 늘릴 근거가 부족함.",
-    "연준 인상 임박 보도·새 관세·엔비디아 칩 구매자 대상 중국 임대 배제 요구 → 변동성 확대 우려, 26일(목) 미국 휴장 뒤 27일(금) 밤 미국 단축 거래까지 확인 필요."
+    "28일(토) 새벽 마감한 미국장에서 필라델피아반도체(미국 반도체 지수) +4.69%, 나스닥 +2.31% → 30일(월) 한국장은 반도체 중심 상승 출발 가능성",
+    "VIX(변동성지수) -11.16%에도 10년 국채금리 +1.82%·금 +3.75%가 동반 → 위험선호 회복 단정은 어려워 상승폭 제한 가능성",
+    "27일(금) 기준 9단계 Capitulation(투매, 매도가 매도를 부르는 구간), Momentum(가격·수급 반응 점수) 13.0 → 20일선 위 종목 58.8%로 시장 폭(상승에 참여하는 종목 비율)은 개선됐으나 외국인 KOSPI 20일 -14.7조로 수급(투자자별 자금 흐름) 회복은 미확인",
+    "12월 4일(금) 0시 엔비디아 상원 청문회와 같은 날 밤 11월 고용보고서 → 중국 칩 규제·추가 금리 인상 경계가 반도체 변동성 요인"
   ],
   "top_picks": [
     {
       "sector": "제약",
-      "rrg_quadrant": "leading",
-      "reason": "대기 명단 업종: 6개월 상대수익 +25.3%, 업종 이익 1년 +58%. 다만 시장 조건 충족 전까지는 현금 유지가 전제이며 12개월 Sector Momentum 순위는 17위로 하위",
+      "rrg_quadrant": "",
+      "reason": "",
       "stocks": [
         {
           "name": "셀트리온",
           "code": "068270",
           "signal": "prime",
-          "reason": "대기 — 미국 헬스케어(XLV) 주도라는 글로벌 흐름이 국내 제약 상대 선호로 이어질 가능성을 전제로, 선정 업종 1위(6개월 상대 +25.3%, 업종 이익 1년 +58%), Score 92·업종 내 종합 84, 목표가 16↑ 1↓ / 17곳, 1년 EPS +136%, 52주 고점 대비 -14.3%가 근거이나 시장 국면은 Risk-Off(주식 비중 0%)라 대기 명단으로만 둠. 전환 조건: Fundamentals 56.5(기준 55 이상 충족 유지)와 Momentum 12.3(기준 50 이상, 현재 미충족). 리스크: 12개월 Sector Momentum 17위로 하위이고, 투매 국면에서는 지수 동반 하락 가능성이 있음",
+          "reason": "대기 — 28일(토) 새벽 마감한 미국장의 위험선호 회복이 국내로 이어질 때 먼저 점검할 선정 업종 1위(6개월 상대 +26.1%, 업종 이익 1년 +58%)입니다. Score 92, 업종 내 종합 85, 목표가 상향 16·하향 1/17곳, 1년 EPS +136%, 52주 고점 대비 -12.4%입니다. 12개월 Sector Momentum은 17위로 하위입니다. 전환 조건: Fundamentals 기준 55 이상(현재 56.4, 충족)과 Momentum 기준 50 이상(현재 13.0, 미충족). 리스크: 12개월 업종 추세가 약하고 1개월 +10.3% 상승 뒤라 단기 과열 부담이 있습니다.",
           "rrg_tracked": true,
           "rrg_actual_sector": "제약",
           "rrg_sector_match": true,
@@ -4362,14 +4399,14 @@
     },
     {
       "sector": "오락·문화",
-      "rrg_quadrant": "leading",
-      "reason": "대기 명단 업종: 6개월 상대수익 +26.6%, 업종 이익 1년 +37%. 12개월 Sector Momentum 순위는 18위로 하위라 시장 조건 충족 전까지 현금 유지가 전제",
+      "rrg_quadrant": "",
+      "reason": "",
       "stocks": [
         {
           "name": "에스엠",
           "code": "041510",
           "signal": "prime",
-          "reason": "대기 — 미국 커뮤니케이션(XLC) 섹터의 높은 모멘텀(RS-Momentum 104.6)이 국내 엔터·미디어 심리에 이어질 가능성을 전제로, 선정 업종 2위(6개월 상대 +26.6%, 업종 이익 1년 +37%), Score 79·업종 내 종합 70, 1년 EPS +300%, 52주 고점 대비 -26.4%가 근거이나 시장 국면이 Risk-Off(주식 비중 0%)라 대기 명단으로만 둠. 전환 조건: Fundamentals 56.5(기준 55 이상 충족 유지)와 Momentum 12.3(기준 50 이상, 현재 미충족). 리스크: 목표가 3↑ 5↓ / 16곳으로 하향 우위이고 1개월 +24.4% 급등 구간이며 12개월 Sector Momentum 18위로 하위",
+          "reason": "대기 — 28일(토) 새벽 마감한 미국 증시 반등에 따른 위험선호 회복이 국내에 확산될 경우 점검할 선정 업종 2위(6개월 상대 +27.3%, 업종 이익 1년 +37%)입니다. Score 79, 업종 내 종합 70, 목표가 상향 3·하향 5/16곳, 1년 EPS +300%, 52주 고점 대비 -26.0%입니다. 전환 조건: Fundamentals 기준 55 이상(현재 56.4, 충족)과 Momentum 기준 50 이상(현재 13.0, 미충족). 리스크: 목표가 하향 우위, 1개월 +28.1% 급등, 12개월 Sector Momentum 18위(최하위)입니다.",
           "rrg_tracked": true,
           "rrg_actual_sector": "오락·문화",
           "rrg_sector_match": true,
@@ -4387,7 +4424,7 @@
           "name": "IPARK현대산업개발",
           "code": "294870",
           "signal": "prime",
-          "reason": "대기 — 미국 10년 국채금리 4.85%(-1.14%) 하락이 금리 민감 업종의 부담을 덜어줄 수 있다는 판단을 전제로, 국내 Risk-Off(주식 비중 0%)와 건설 Sector Momentum 4위(12개월 상대 +92%) 속에서 Picks 오늘 순위 4위, Quality 70·Trend 64·Low Vol 91, 52주 고점 대비 -5.9%가 근거이며 대기 명단으로만 둠. 전환 조건: Momentum 12.3에서 50 이상 회복, Fundamentals 55 이상 유지(현재 56.5). 리스크: 한국은행 기준금리 인상 부담과 신고가 근처 건설 종목 비율 0%, 1개월 -4.3%",
+          "reason": "대기 — 구리 +5.03%와 위험자산 반등이 이어지면 점검할 대기 명단으로, 국내는 Risk-Off(주식 비중 0%)이고 건설은 12개월 상대수익 +71%로 Sector Momentum 5위입니다. 종목 순위 600종목 중 2위, Quality 70·Trend 72·Low Vol 91(Composite 78), 52주 고점 대비 -6.9%입니다. 전환 조건: Momentum 50 이상(현재 13.0)과 Fundamentals 55 이상(현재 56.4) 동시 충족 후 대기 명단 재검토. 리스크: 주담대 금리 4.98%와 기준금리 인상으로 주택 심리가 약해질 수 있고 1개월 -6.5%로 단기 추세가 약합니다.",
           "rrg_tracked": true,
           "rrg_actual_sector": "건설",
           "rrg_sector_match": true,
@@ -4399,6 +4436,6 @@
   ],
   "caution_sectors": [
     "전기전자",
-    "금융"
+    "건설"
   ]
 }
