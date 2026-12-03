@@ -95,7 +95,12 @@ async def _fetch_one_market(session, token, code, market_code):
         return None, None, None, None, None
 
 
-PRICE_GAP = 0.18    # 현재가 요청 사이 최소 간격(초) — 재시도·대체 조회까지 모두 포함. 600종목이면 한 바퀴 약 110초
+PRICE_GAP = 0.18    # 현재가 요청 사이 최소 간격(초)의 시작값이자 하한 — 재시도·대체 조회까지 모두 포함. 600종목이면 한 바퀴 약 110초
+GAP_MAX = 0.36      # 간격 상한 (600종목 한 바퀴 약 3분 40초)
+GAP_UP = 1.25       # 한도 초과를 받으면 간격을 이만큼 곱해 넓힌다
+GAP_DOWN = 0.98     # 거절 없이 GAP_EVERY건을 보내면 간격을 이만큼 곱해 좁힌다
+GAP_EVERY = 300
+_STATE = {"gap": PRICE_GAP, "ok": 0, "rej": 0}   # 바퀴가 바뀌어도 유지 (프로세스가 살아 있는 동안)
 RATE_BACKOFF = 1.0  # "초당 거래건수 초과"를 받으면 모든 요청을 이만큼 쉰다
 _J_ONLY = {}        # {종목코드: 날짜} 통합(UN) 시세가 안 나오는 종목 — 그날은 바로 KRX(J)로 조회해 호출을 줄인다
 
@@ -104,8 +109,8 @@ class _Pacer:
     """요청을 실제로 보내는 시각 사이에 최소 간격을 둔다.
     미리 정한 시각에 보내는 방식과 달리, 처리가 밀려도 밀린 요청이 한꺼번에 나가지 않는다."""
 
-    def __init__(self, gap):
-        self.gap, self.next, self.lock = gap, 0.0, asyncio.Lock()
+    def __init__(self):
+        self.next, self.lock = 0.0, asyncio.Lock()
 
     async def wait(self):
         async with self.lock:
@@ -113,10 +118,21 @@ class _Pacer:
             delay = self.next - loop.time()
             if delay > 0:
                 await asyncio.sleep(delay)
-            self.next = max(loop.time(), self.next) + self.gap
+            self.next = max(loop.time(), self.next) + _STATE["gap"]
 
-    def backoff(self, sec):
-        self.next = max(self.next, asyncio.get_running_loop().time() + sec)
+    def ok(self):
+        """거절 없이 보낸 요청: 일정 건수마다 간격을 조금 좁힌다(하한 PRICE_GAP)."""
+        _STATE["ok"] += 1
+        if _STATE["ok"] >= GAP_EVERY:
+            _STATE["ok"] = 0
+            _STATE["gap"] = max(PRICE_GAP, _STATE["gap"] * GAP_DOWN)
+
+    def rejected(self):
+        """한도 초과: 전체를 잠시 쉬고 간격을 넓힌다(상한 GAP_MAX). 같은 한도를 쓰는 다른 호출이 늘어도 스스로 물러난다."""
+        _STATE["ok"] = 0
+        _STATE["rej"] += 1
+        _STATE["gap"] = min(GAP_MAX, _STATE["gap"] * GAP_UP)
+        self.next = max(self.next, asyncio.get_running_loop().time() + RATE_BACKOFF)
 
 
 async def _fetch_one(session, token, code, market_code, pacer):
@@ -131,24 +147,28 @@ async def _fetch_one(session, token, code, market_code, pacer):
     for _ in range(2):
         await pacer.wait()
         price, volume, sdpr, rt_cd, msg_cd = await _fetch_one_market(session, token, code, mkt)
+        if msg_cd == "EGW00201":
+            pacer.rejected()
+            continue
+        pacer.ok()
         if price is not None:
             return code, price, volume, sdpr
-        if msg_cd != "EGW00201":
-            break
-        pacer.backoff(RATE_BACKOFF)
+        break
     else:
         return code, None, None, None       # 두 번 모두 한도 초과 — 이번 바퀴는 건너뜀
 
     if mkt != "J":
         await pacer.wait()
         price2, volume2, sdpr2, _, msg2 = await _fetch_one_market(session, token, code, "J")
+        if msg2 != "EGW00201":
+            pacer.ok()
         if price2 is not None:
             t = now_kst()
             if 9 * 60 + 5 <= t.hour * 60 + t.minute <= 15 * 60 + 20:      # 개장 전에는 통합 시세가 비는 종목이 많아 학습하지 않음
                 _J_ONLY[code] = today
             return code, price2, volume2, sdpr2
         if msg2 == "EGW00201":
-            pacer.backoff(RATE_BACKOFF)
+            pacer.rejected()
 
     return code, None, None, None
 
@@ -161,7 +181,9 @@ async def fetch_all_prices_kis(code_list):
     # 모든 요청(재시도·대체 조회 포함)을 PRICE_GAP 간격으로 하나씩 보낸다.
     # KIS는 같은 계좌의 앱키 전체(semon·stmon·shmon)를 합쳐 초당 건수를 세고, 순간적으로 몰리면 거절한다.
     # 2026-12-03: 통합 시세가 비는 종목의 KRX 대체 조회가 간격 밖에서 바로 나가 하루 1만 건 넘게 거절되던 것을 고침.
-    pacer = _Pacer(PRICE_GAP)
+    # 간격은 고정값이 아니라 거절이 나오면 넓히고 조용하면 조금씩 좁힌다 (PRICE_GAP~GAP_MAX).
+    pacer = _Pacer()
+    rej0 = _STATE["rej"]
 
     async def _paced(k, code):
         return await _fetch_one(session, token, code, market_code, pacer)
@@ -172,6 +194,7 @@ async def fetch_all_prices_kis(code_list):
             results[code] = (price, volume, sdpr)
     success = sum(1 for v in results.values() if v[0] is not None)
     fail = len(code_list) - success
+    logger.info(f"KIS 요청 간격 {_STATE['gap']:.3f}초, 이번 바퀴 한도 초과 {_STATE['rej'] - rej0}건")
     if fail > 0:
         failed_codes = [c for c, v in results.items() if v[0] is None][:5]
         logger.info(f"KIS 현재가 fetch: {success}/{len(code_list)}개 성공 (실패 샘플: {failed_codes})")
