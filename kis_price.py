@@ -95,8 +95,8 @@ async def _fetch_one_market(session, token, code, market_code):
         return None, None, None, None, None
 
 
-PRICE_GAP = 0.18    # 현재가 요청 사이 최소 간격(초)의 시작값이자 하한 — 재시도·대체 조회까지 모두 포함. 600종목이면 한 바퀴 약 110초
-GAP_MAX = 0.36      # 간격 상한 (600종목 한 바퀴 약 3분 40초)
+PRICE_GAP = 0.36    # 요청 간격 하한(초). 600종목 한 바퀴 약 3분 40초
+GAP_MAX = 0.60      # 요청 간격 상한(초). 600종목 한 바퀴 약 6분
 GAP_UP = 1.25       # 한도 초과를 받으면 간격을 이만큼 곱해 넓힌다
 GAP_DOWN = 0.98     # 거절 없이 GAP_EVERY건을 보내면 간격을 이만큼 곱해 좁힌다
 GAP_EVERY = 300
