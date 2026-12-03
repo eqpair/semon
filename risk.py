@@ -9,7 +9,9 @@ risk.py — 선정 업종·후보 종목·매매 대상의 위험 분석 (Picks 
   2) VaR · ES    : 과거 250일 수익 분포의 1일 손실 한도(95%·99%)와 그 너머 평균 손실(ES 95%).
                    직전 250일로 구한 VaR을 그다음 날 실제 손실이 넘은 횟수도 센다(초과 점검).
   3) 스트레스    : 과거 급락 구간을 지금의 업종 구성·종목에 그대로 적용한 손익 + 최근 1년 최악의 5거래일.
-                   (페이지는 여기에 Beta × 시장 충격의 가상 시나리오를 더해 보여 준다)
+                   급락 민감도(cbeta) = 과거 급락 구간들에서 시장 낙폭 대비 얼마나 빠졌는지(원점을 지나는 회귀 기울기).
+                   페이지의 가상 시나리오는 급락 민감도 × 시장 충격 (구간이 3개 미만이면 250일 Beta).
+                   지수가 한 업종에 쏠린 해에는 250일 Beta가 낮게 나와 손실을 작게 볼 수 있어서 따로 둔다.
   4) 요인 분해   : 일별 수익을 시장·업종·스타일(규모·가치·모멘텀·저변동성·수급) 요인에 회귀해
                    변동의 몇 %가 어디서 오는지 나눈다. 스타일 요인은 오늘의 특성으로 나눈 상·하위 1/3의 수익 차이.
   5) 유동성      : 20일 평균 거래대금, 기준 금액(POSITION)을 하루 거래대금의 10%씩만 팔 때 걸리는 날 수
@@ -32,7 +34,7 @@ import stock_score as ss
 BASE, KST, log = ss.BASE, ss.KST, ss.log
 FOCUS_JSON = BASE / "docs" / "data" / "focus.json"
 OUT_JSON = BASE / "docs" / "data" / "risk.json"
-VERSION = "risk_v1"
+VERSION = "risk_v2"
 
 W = 250                 # 통계 창(거래일)
 MIN_OBS = 120           # 이보다 짧으면 지표를 내지 않음
@@ -178,6 +180,14 @@ def worst_recent(ret, mkt, sec_ret, tickers, port, n=5):
                 port=fnum(float(np.mean(pv)), 4) if pv and all(v is not None for v in pv) else None)
 
 
+def crash_beta(pairs):
+    """[(대상 수익, 시장 수익)…] → 급락 민감도. 시장이 5% 넘게 빠진 구간이 3개 이상일 때만."""
+    p = [(x, m) for x, m in pairs if x is not None and m is not None and m < -0.05]
+    if len(p) < 3:
+        return None, len(p)
+    return float(sum(x * m for x, m in p) / sum(m * m for _, m in p)), len(p)
+
+
 # ── 매매 전 점검 ─────────────────────────────────────────────────────
 def checks(port, pst, pair, stocks, finfo):
     out = []
@@ -189,6 +199,8 @@ def checks(port, pst, pair, stocks, finfo):
     if pst:
         if pst.get("beta") is not None:
             add("매매 대상 Beta", f"{pst['beta']:.2f}", pst["beta"] > 1.3, "1.3을 넘으면 시장 급락 때 시장보다 크게 빠집니다")
+        if pst.get("cbeta") is not None:
+            add("급락 구간 민감도", f"{pst['cbeta']:.2f}", pst["cbeta"] > 1.2, "과거 급락 구간에서 시장보다 20% 넘게 더 빠졌습니다")
         if pst.get("var99") is not None:
             add("1일 VaR 99%", f"−{pst['var99'] * 100:.1f}%", pst["var99"] > 0.05, "하루 손실 한도 추정이 5%를 넘습니다")
         bt = pst.get("bt")
@@ -289,6 +301,18 @@ def run(D=None, push=False):
 
     show_groups = {s: groups[s] for s in show if s in groups}
     eps = episodes(order, show_groups, port)
+    hist = list(eps)                                   # 급락 민감도는 정해 둔 과거 구간으로만 (최근 구간 제외)
+
+    def cb(get):
+        v, n = crash_beta([(get(e), e["mkt"]) for e in hist])
+        return dict(cbeta=fnum(v, 2), cn=n)
+    for s in show_groups:
+        if s in sectors:
+            sectors[s].update(cb(lambda e, s=s: e["sectors"].get(s)))
+    for t in stocks:
+        stocks[t].update(cb(lambda e, t=t: e["stocks"].get(t)))
+    if portfolio and portfolio.get("stats"):
+        portfolio["stats"].update(cb(lambda e: e.get("port")))
     wr = worst_recent(ret, bench, {s: sec_ret[s] for s in show if s in sec_ret}, order, port)
     if wr:
         eps.append(wr)
@@ -302,7 +326,7 @@ def run(D=None, push=False):
     ss.atomic_write(OUT_JSON, json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     ps = (portfolio or {}).get("stats") or {}
     log(f"risk: {dates[i].date()} | 업종 {len(sectors)} · 종목 {len(stocks)} | 매매 대상 {[finfo[t].get('n', t) for t in port]} "
-        f"Beta {ps.get('beta')} VaR95 {ps.get('var95')} | 과거 구간 {len(eps)}개 | 경고 {sum(c['status'] == 'warn' for c in out['checks'])}건")
+        f"Beta {ps.get('beta')} 급락 민감도 {ps.get('cbeta')} VaR95 {ps.get('var95')} | 과거 구간 {len(eps)}개 | 경고 {sum(c['status'] == 'warn' for c in out['checks'])}건")
     if push:
         ss.OUT_JSON = OUT_JSON
         ss.push()

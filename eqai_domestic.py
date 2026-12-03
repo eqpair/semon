@@ -315,13 +315,16 @@ def risk_block():
     ps = P.get("stats")
     if ps:
         out.append(f"매매 대상({' + '.join(P.get('names') or [])}, 같은 금액씩): 변동성 {pv(ps.get('vol60'))}, Beta {b2(ps.get('beta'))}, "
+                   f"급락 구간 민감도 {b2(ps.get('cbeta'))}, "
                    f"1일 VaR 95% {ls(ps.get('var95'))} · 99% {ls(ps.get('var99'))}, Expected Shortfall 95% {ls(ps.get('es95'))}, "
                    f"1년 최대 낙폭 {sg(ps.get('mdd'), 0)}, 두 종목 상관 {b2(P.get('pair_corr'))}")
-    out.append("종목(코드) | 변동성(60일) | Beta | 1일 VaR 95% | 1년 최대 낙폭 | 시장 최악 10일 평균 | 종목 고유 변동 비율")
+    out.append("급락 구간 민감도 = 과거 급락 구간들에서 시장 낙폭 대비 빠진 비율. 250일 Beta가 낮아도 이 값이 1에 가까우면 급락 때는 시장만큼 빠졌다는 뜻이므로, "
+               "시장 급락 시 손실을 말할 때는 Beta가 아니라 이 값과 과거 급락 구간 손실을 쓸 것.")
+    out.append("종목(코드) | 변동성(60일) | Beta | 급락 구간 민감도 | 1일 VaR 95% | 1년 최대 낙폭 | 시장 최악 10일 평균 | 종목 고유 변동 비율")
     for t in ((r.get("corr") or {}).get("tickers") or list(ST)):
         x = ST.get(t)
         if x:
-            out.append(f"{x.get('n')}({t}) | {pv(x.get('vol60'))} | {b2(x.get('beta'))} | {ls(x.get('var95'))} | {sg(x.get('mdd'), 0)} | "
+            out.append(f"{x.get('n')}({t}) | {pv(x.get('vol60'))} | {b2(x.get('beta'))} | {b2(x.get('cbeta'))} | {ls(x.get('var95'))} | {sg(x.get('mdd'), 0)} | "
                        f"{sg(x.get('tail'))} | {pv((x.get('factor') or {}).get('spec'))}")
     for e in r.get("stress") or []:
         parts = [f"시장 {sg(e.get('mkt'))}"] + [f"{s} {sg(v)}" for s, v in (e.get("sectors") or {}).items()]

@@ -276,7 +276,7 @@ function risk(f,r){
   const tile=(k,ko,v,d,cls="")=>`<div class="metric"><div class="k">${k}<span class="ko">${ko}</span></div><div class="v ${cls}">${v}</div><div class="d">${d}</div></div>`;
   const tiles=ps?`<div class="rtiles">
     ${tile("Volatility","변동성 (60일, 연율)",pv(ps.vol60,0),`시장 ${pv(M.vol60,0)}`)}
-    ${tile("Beta","시장 민감도",ps.beta==null?"—":ps.beta.toFixed(2),`시장과 상관 ${ps.corr==null?"—":ps.corr.toFixed(2)}`)}
+    ${tile("Beta","시장 민감도 (250일)",ps.beta==null?"—":ps.beta.toFixed(2),ps.cbeta!=null?`급락 구간에서는 ${ps.cbeta.toFixed(2)}`:`시장과 상관 ${ps.corr==null?"—":ps.corr.toFixed(2)}`)}
     ${tile("VaR 95%","하루 손실 한도 (20일에 1번 넘음)",loss(ps.var95),`1억 원당 ${won(ps.var95)}`,"dn")}
     ${tile("VaR 99%","하루 손실 한도 (100일에 1번)",loss(ps.var99),`1억 원당 ${won(ps.var99)}`,"dn")}
     ${tile("Expected Shortfall","한도를 넘는 날의 평균 손실",loss(ps.es95),`95% 기준`,"dn")}
@@ -288,22 +288,22 @@ function risk(f,r){
   const SH=r.show||[], T=(P&&P.tickers)||[], RS=r.sectors||{}, ST=r.stocks||{};
   const cell=v=>`<td class="${tone(v)}">${pct(v)}</td>`;
   const eRows=(r.stress||[]).map(e=>`<tr><td class="nm"><b>${esc(e.name)}</b></td><td class="sec hide-sm">${esc(e.start.slice(2))} ~ ${esc(e.end.slice(5))} · ${e.days}일</td>${cell(e.mkt)}${SH.map(s=>cell((e.sectors||{})[s])).join("")}${T.length?cell(e.port):""}${T.map(t=>cell((e.stocks||{})[t])).join("")}</tr>`).join("");
-  const hyp=sh=>{const b=x=>x&&x.beta!=null?x.beta*sh:null;
-    return `<tr class="hyp"><td class="nm"><b>가상: 시장 ${pct(sh,0)}</b></td><td class="sec hide-sm">Beta × 시장 충격</td>${cell(sh)}${SH.map(s=>cell(b(RS[s]))).join("")}${T.length?cell(b(ps)):""}${T.map(t=>cell(b(ST[t]))).join("")}</tr>`;};
+  const hyp=sh=>{const b=x=>{const k=x?(x.cbeta??x.beta):null;return k==null?null:k*sh;};
+    return `<tr class="hyp"><td class="nm"><b>가상: 시장 ${pct(sh,0)}</b></td><td class="sec hide-sm">급락 민감도 × 시장 충격</td>${cell(sh)}${SH.map(s=>cell(b(RS[s]))).join("")}${T.length?cell(b(ps)):""}${T.map(t=>cell(b(ST[t]))).join("")}</tr>`;};
   const stress=`<div class="sub2">Stress Test <span class="ko-i">급락 구간을 지금의 업종·종목에 적용하면</span></div>
     <div class="scroll"><table><thead><tr><th class="l">Scenario<span class="ko">구간</span></th><th class="l hide-sm">Period<span class="ko">기간</span></th><th>Market<span class="ko">시장</span></th>
       ${SH.map(s=>`<th>${esc(s)}<span class="ko">업종</span></th>`).join("")}${T.length?`<th>Trade List<span class="ko">매매 대상</span></th>`:""}${T.map(t=>`<th>${esc((ST[t]||{}).n||t)}<span class="ko">종목</span></th>`).join("")}</tr></thead>
       <tbody>${eRows}${hyp(-0.1)}${hyp(-0.2)}</tbody></table></div>
-    <div class="note">과거 구간은 그때의 실제 수익입니다(업종은 지금의 구성 종목 기준, — 는 당시 상장 전). 가상 시나리오는 최근 250일 Beta에 시장 하락폭을 곱한 값이라 급락장에서는 실제 손실이 더 클 수 있습니다.</div>`;
+    <div class="note">과거 구간은 그때의 실제 수익입니다(업종은 지금의 구성 종목 기준, — 는 당시 상장 전). 가상 시나리오는 급락 민감도(위 과거 구간들에서 시장 낙폭 대비 빠진 비율)에 시장 하락폭을 곱한 값입니다. 지수가 한 업종에 쏠린 해에는 250일 Beta가 낮게 나와 손실을 작게 보게 되므로 Beta 대신 이 값을 씁니다(과거 구간이 3개 미만이면 Beta).</div>`;
   // 후보 종목
   const fb=x=>{if(!x)return "—";const v=[x.mkt,x.sec,x.style,x.spec].map(a=>Math.max(0,a||0)),t=v.reduce((a,b)=>a+b,0)||1,c=["#374151","#9ca3af","#d1d5db","#fff"];
     return `<span class="fbar4" title="시장 ${pv(x.mkt,0)} · 업종 ${pv(x.sec,0)} · 스타일 ${pv(x.style,0)} · 종목 고유 ${pv(x.spec,0)}">${v.map((a,i)=>`<i style="width:${a/t*100}%;background:${c[i]}"></i>`).join("")}</span> <small style="color:var(--ink3)">${pv(x.spec,0)}</small>`;};
   const tset=new Set(T), order=(r.corr&&r.corr.tickers)||Object.keys(ST);
   const sRows=order.map(t=>{const x=ST[t]; if(!x) return ""; return `<tr${tset.has(t)?' class="fpick"':""}><td class="nm"><b>${esc(x.n)}</b><small>${esc(t)}</small>${tset.has(t)?`<span class="tag trade">${P.hold?"보유":"매매 대상"}</span>`:""}</td><td class="sec hide-sm">${esc(x.s||"—")}</td>
-    <td>${pv(x.vol60,0)}</td><td>${x.beta==null?"—":x.beta.toFixed(2)}</td><td class="dn">${loss(x.var95)}</td><td class="hide-sm ${tone(x.mdd)}">${pct(x.mdd,0)}</td><td class="hide-sm ${tone(x.tail)}">${pct(x.tail)}</td>
+    <td>${pv(x.vol60,0)}</td><td>${x.beta==null?"—":x.beta.toFixed(2)}</td><td>${x.cbeta==null?"—":x.cbeta.toFixed(2)}</td><td class="dn">${loss(x.var95)}</td><td class="hide-sm ${tone(x.mdd)}">${pct(x.mdd,0)}</td><td class="hide-sm ${tone(x.tail)}">${pct(x.tail)}</td>
     <td class="hide-sm">${x.adv==null?"—":x.adv>=10000?(x.adv/10000).toFixed(1)+"조":Math.round(x.adv).toLocaleString()+"억"}</td><td style="text-align:left;padding-left:14px">${fb(x.factor)}</td></tr>`;}).join("");
   const cand=`<div class="sub2">Candidates <span class="ko-i">후보 종목별 위험</span></div>
-    <div class="scroll"><table><thead><tr><th class="l">Stock<span class="ko">종목</span></th><th class="l hide-sm">Sector<span class="ko">업종</span></th><th>Volatility<span class="ko">변동성 (60일)</span></th><th>Beta<span class="ko">시장 민감도</span></th><th>VaR 95%<span class="ko">하루 손실 한도</span></th>
+    <div class="scroll"><table><thead><tr><th class="l">Stock<span class="ko">종목</span></th><th class="l hide-sm">Sector<span class="ko">업종</span></th><th>Volatility<span class="ko">변동성 (60일)</span></th><th>Beta<span class="ko">시장 민감도</span></th><th>Crash Beta<span class="ko">급락 구간 민감도</span></th><th>VaR 95%<span class="ko">하루 손실 한도</span></th>
       <th class="hide-sm">Max DD<span class="ko">1년 최대 낙폭</span></th><th class="hide-sm">Tail<span class="ko">시장 최악 ${(r.params||{}).tail_n||10}일 평균</span></th><th class="hide-sm">Turnover<span class="ko">20일 평균 거래대금</span></th><th class="l" style="padding-left:14px">Risk Sources<span class="ko">변동 요인 · 종목 고유 비율</span></th></tr></thead><tbody>${sRows}</tbody></table></div>
     <div class="flegend"><span><i style="background:#374151"></i>시장</span><span><i style="background:#9ca3af"></i>업종</span><span><i style="background:#d1d5db"></i>스타일 (규모·가치·모멘텀·저변동성·수급)</span><span><i style="background:#fff"></i>종목 고유</span>
       ${P&&P.factor?`<span style="margin-left:auto">매매 대상 합산: 시장 ${pv(P.factor.mkt,0)} · 업종 ${pv(P.factor.sec,0)} · 스타일 ${pv(P.factor.style,0)} · 종목 고유 ${pv(P.factor.spec,0)}</span>`:""}</div>`;
@@ -358,7 +358,7 @@ function method(f,r){
         <p class="mt-2">수익 우위는 2026년을 빼면 연 2~3%p 수준이며, 주된 효과는 하락장 방어입니다. 매매 신호가 아니라 참고용입니다.</p></div></div>
     <div class="method mt-2"><div>
         <p><b>⑤ Risk</b> <span class="text-gray-400">위험</span> — 기관 위험관리에서 쓰는 방법을 이 데이터로 구현했습니다. <b>VaR</b>은 최근 250거래일 수익을 나쁜 순으로 세웠을 때 하위 5%(1%) 지점의 하루 손실이고, <b>Expected Shortfall</b>은 그보다 나빴던 날들의 평균입니다. 직전 250일로 구한 VaR을 다음 날 실제 손실이 넘은 횟수를 세어 추정이 맞는지 점검합니다.</p>
-        <p><b>Stress Test</b> — 과거 급락 구간의 실제 수익을 지금의 업종 구성과 종목에 적용합니다. 가상 시나리오는 Beta × 시장 하락폭입니다.</p></div>
+        <p><b>Stress Test</b> — 과거 급락 구간의 실제 수익을 지금의 업종 구성과 종목에 적용합니다. <b>Crash Beta</b>(급락 민감도)는 그 구간들에서 시장 낙폭 대비 얼마나 빠졌는지를 나타내고, 가상 시나리오는 이 값 × 시장 하락폭입니다.</p></div>
       <div><p><b>Risk Sources</b> <span class="text-gray-400">변동 요인</span> — 일별 수익을 시장(거래대금 상위 600종목 시총가중), 업종(소속 업종 − 시장), 스타일 5가지(규모·가치·모멘텀·저변동성·수급: 오늘 특성으로 나눈 상위 ⅓ − 하위 ⅓)에 회귀해, 변동 가운데 각 요인으로 설명되는 비율과 남는 종목 고유 비율을 구합니다. 종목 고유 비율이 높을수록 시장이나 업종 판단과 무관하게 움직입니다.</p>
         <p><b>Liquidity</b> <span class="text-gray-400">유동성</span> — 20일 평균 거래대금의 10%씩만 판다고 할 때 1억 원을 정리하는 데 걸리는 날 수로 점검합니다.</p></div></div>
   </section>`;
