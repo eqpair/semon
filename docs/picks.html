@@ -103,7 +103,26 @@ tr.fpick td{background:var(--wash)} tr.fpick td.nm b{font-weight:700}
 .shead b{font-size:15px;color:var(--ink)} .shead span{font-size:12px;color:var(--ink2)}
 .shead.sub{border-bottom-color:var(--rule)}
 .three th,.three td{padding:6px 5px}
-.secwrap{max-width:860px}
+.secwrap{max-width:1040px}
+.rtiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:8px}
+.rtiles .metric .v{font-size:22px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin-top:10px;font-size:12.5px}
+.checks div{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--rule2)}
+.checks i{font-style:normal;font-weight:700;width:14px;flex:none;color:var(--ink3)}
+.checks .w i{color:#b45309} .checks .w b{color:#b45309}
+.checks span{color:var(--ink2)} .checks b{margin-left:auto;white-space:nowrap;color:var(--ink)}
+.checks em{display:block;font-style:normal;font-size:11px;color:#92400e}
+.fbar4{display:inline-flex;width:110px;height:8px;border-radius:2px;overflow:hidden;vertical-align:middle;border:1px solid var(--rule)}
+.fbar4 i{display:block;height:100%}
+.flegend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:6px}
+.flegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;border:1px solid var(--rule)}
+.heat td,.heat th{padding:3px 4px;font-size:11px;text-align:center;border:1px solid #fff}
+.heat th{font-weight:500;color:var(--ink2);border-bottom:none}
+.heat td:first-child,.heat th:first-child{text-align:left;white-space:nowrap;padding-right:8px}
+tr.hyp td{color:var(--ink2);font-style:italic}
+.sub2{font-size:13px;font-weight:600;color:var(--ink);margin:18px 0 4px}
+@media (max-width:1100px){.rtiles{grid-template-columns:repeat(3,minmax(0,1fr))}.checks{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.rtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tag.trade{background:var(--ink);color:#fff}
 .tag.hold{background:#fee2e2;color:#b91c1c}
 .dbar{display:inline-block;width:70px;height:6px;background:var(--rule2);border-radius:2px;vertical-align:middle;margin-left:6px;position:relative}
@@ -139,19 +158,19 @@ $("#nav").innerHTML=NAV.map(n=>n.home
   ?`<a href="${n.href}" style="font-size:12px;color:#fff;text-decoration:none;padding:4px 10px;border:1px solid #334155;border-radius:6px;background:#1e293b;">HOME</a>`
   :`<a href="${n.href}" class="px-3 py-1 text-xs rounded bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors font-medium${n.cur?" pill-on":""}"${n.cur?' aria-current="page"':""}>${esc(n.label)}</a>`).join("");
 const get=u=>fetch(u+"?t="+Date.now()).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
-Promise.all([get("data/picks.json").catch(e=>({_err:e.message})),get("data/focus.json").catch(e=>({_err:e.message}))]).then(([p,f])=>{
+Promise.all([get("data/picks.json").catch(e=>({_err:e.message})),get("data/focus.json").catch(e=>({_err:e.message})),get("data/risk.json").catch(()=>null)]).then(([p,f,r])=>{
   if(p._err&&f._err){$("#loading").innerHTML=`<span class="text-red-500">데이터 로드 실패 (${esc(p._err)})</span>`;return;}
-  render(p._err?null:p,f._err?null:f);
+  render(p._err?null:p,f._err?null:f,r&&f&&!f._err&&r.as_of===f.as_of?r:null);
 });
 
-function render(d,f){
+function render(d,f,r){
   $("#loading").style.display="none";
   const a=(d&&d.data_asof)||{}, g=(d&&d.regime)||{};
   const asOf=(f&&f.as_of)||(d&&d.as_of), gen=(f&&f.generated)||(d&&d.generated);
   $("#status").innerHTML=`Last Update: <span class="font-medium text-gray-700">${esc(gen)}</span> &nbsp;|&nbsp; As of: <span class="font-medium text-gray-700">${esc(asOf)} 장 마감</span>`
     +(d?` &nbsp;|&nbsp; <span class="text-gray-400">Flows ${esc(a.flow)} · EPS ${esc(a.fund)} · Sectors ${esc(a.sector)}${f&&f.consensus_asof?" · 투자의견 "+esc(f.consensus_asof):""}</span>`:"");
   const stale=d&&(d.stale||[]).length?`<div class="warn">데이터 지연: ${d.stale.map(k=>({flow:"수급(Flows)",fund:"실적(EPS)"}[k]||k)+" "+esc(a[k])).join(", ")} 기준입니다. KRX 수집이 막혔을 수 있어 점수는 마지막으로 받은 값으로 계산했습니다.</div>`:"";
-  $("#app").innerHTML=stale+market(d,f)+(f?sectors(f)+stocks(f)+track(f)+method(f):`<section class="panel p-5 md:p-6 mb-6"><div class="note">업종·종목 데이터를 아직 만들지 않았습니다.</div></section>`);
+  $("#app").innerHTML=stale+market(d,f)+(f?sectors(f,r)+stocks(f)+risk(f,r)+track(f)+method(f,r):`<section class="panel p-5 md:p-6 mb-6"><div class="note">업종·종목 데이터를 아직 만들지 않았습니다.</div></section>`);
   if(f) drawFocus((f.ledger||{}).series||[]);
 }
 
@@ -186,12 +205,13 @@ function market(d,f){
     </div>`:"";
   return `<section class="panel p-5 md:p-6 mb-6" id="market">
     <div class="ptitle"><h2><span class="step">1</span>Market <span class="ko-i">시장 — 지금 주식을 들고 있을 때인가</span></h2>
-      <div class="flow"><a href="#market">① 시장</a>→<a href="#sectors">② 업종</a>→<a href="#stocks">③ 종목</a></div></div>
+      <div class="flow"><a href="#market">① 시장</a>→<a href="#sectors">② 업종</a>→<a href="#stocks">③ 종목</a>→<a href="#risk">④ 위험</a></div></div>
     <div class="hero">${left}${right}</div></section>`;
 }
 
 /* ② 업종 */
-function sectors(f){
+function sectors(f,r){
+  const RS=(r&&r.sectors)||{}, pv=(v,d=0)=>v==null?"—":(v*100).toFixed(d)+"%";
   const K=(f.params||{}).k||2, SHOW=(f.params||{}).show||3;
   const S=(f.sectors_all&&f.sectors_all.length?f.sectors_all:f.sectors||[]).map(s=>({...s,show:s.show??(s.rank<=SHOW)}));
   const mx=Math.max(0.01,...S.map(s=>Math.abs(s.rs6||0)));
@@ -199,14 +219,14 @@ function sectors(f){
     return `<span class="dbar"><i style="${v>=0?`left:50%`:`right:50%`};width:${w}%;background:${v>=0?"var(--boom)":"var(--bust)"}"></i><s></s></span>`;};
   const rows=S.map(s=>`<tr${s.show?' class="s3"':""}><td>${s.rank}</td>
     <td class="nm"><b>${esc(s.s)}</b>${s.pick?'<span class="tag trade">매매</span>':s.show?'<span class="tag out">후보</span>':""}</td>
-    <td class="${tone(s.rs6)}">${pct(s.rs6)}${dbar(s.rs6)}</td><td class="${tone(s.segE)}">${s.segE==null?"—":pct(s.segE,0)}</td><td>${s.n}</td></tr>`).join("");
+    <td class="${tone(s.rs6)}">${pct(s.rs6)}${dbar(s.rs6)}</td><td class="${tone(s.segE)}">${s.segE==null?"—":pct(s.segE,0)}</td><td>${s.n}</td>${r?`<td>${pv((RS[s.s]||{}).vol60)}</td><td>${(RS[s.s]||{}).beta==null?"—":RS[s.s].beta.toFixed(2)}</td><td class="hide-sm ${tone((RS[s.s]||{}).mdd)}">${pct((RS[s.s]||{}).mdd,0)}</td>`:""}</tr>`).join("");
   const top=S.filter(s=>s.show).map(s=>`<b>${esc(s.s)}</b>`).join(" · ");
   return `<section class="panel p-5 md:p-6 mb-6" id="sectors">
     <div class="ptitle"><h2><span class="step">2</span>Sectors <span class="ko-i">업종 — 어느 업종이 나은가</span></h2>
       <p>거래대금 상위 600종목을 KRX 업종으로 묶어, 6개월 상대강도(업종 시총가중 수익 − 시장)와 업종 이익 증가율(1년) 순위를 더해 매깁니다. 상위 ${SHOW}개 업종의 종목을 아래에서 고르고, 매매는 상위 ${K}개 업종에서만 합니다.</p></div>
     <div class="desc" style="margin:0 0 12px">현재 상위 업종: ${top||"—"}</div>
     <div class="scroll secwrap"><table>
-      <thead><tr><th>#</th><th class="l">Sector<span class="ko">업종</span></th><th>6M Relative Strength<span class="ko">6개월 상대강도 (시장 대비)</span></th><th>Earnings Growth<span class="ko">업종 이익 1년 증가</span></th><th>N<span class="ko">종목 수</span></th></tr></thead>
+      <thead><tr><th>#</th><th class="l">Sector<span class="ko">업종</span></th><th>6M Relative Strength<span class="ko">6개월 상대강도 (시장 대비)</span></th><th>Earnings Growth<span class="ko">업종 이익 1년 증가</span></th><th>N<span class="ko">종목 수</span></th>${r?'<th>Volatility<span class="ko">변동성 (60일, 연율)</span></th><th>Beta<span class="ko">시장 민감도</span></th><th class="hide-sm">Max DD<span class="ko">1년 최대 낙폭</span></th>':""}</tr></thead>
       <tbody>${rows}</tbody></table></div>
   </section>`;
 }
@@ -248,6 +268,58 @@ function stocks(f){
   </section>`;
 }
 
+/* ④ 위험 */
+function risk(f,r){
+  if(!r) return `<section class="panel p-5 md:p-6 mb-6" id="risk"><div class="ptitle"><h2><span class="step">4</span>Risk <span class="ko-i">위험</span></h2></div><div class="note">위험 분석 데이터를 아직 만들지 않았습니다. 다음 장 마감 갱신 때 표시됩니다.</div></section>`;
+  const pv=(v,d=1)=>v==null?"—":(v*100).toFixed(d)+"%", loss=(v,d=1)=>v==null?"—":"−"+(v*100).toFixed(d)+"%";
+  const P=r.portfolio, ps=(P&&P.stats)||null, M=r.market||{}, pos=(r.params||{}).position||1e8, won=v=>v==null?"—":Math.round(v*pos/1e4).toLocaleString()+"만 원";
+  const tile=(k,ko,v,d,cls="")=>`<div class="metric"><div class="k">${k}<span class="ko">${ko}</span></div><div class="v ${cls}">${v}</div><div class="d">${d}</div></div>`;
+  const tiles=ps?`<div class="rtiles">
+    ${tile("Volatility","변동성 (60일, 연율)",pv(ps.vol60,0),`시장 ${pv(M.vol60,0)}`)}
+    ${tile("Beta","시장 민감도",ps.beta==null?"—":ps.beta.toFixed(2),`시장과 상관 ${ps.corr==null?"—":ps.corr.toFixed(2)}`)}
+    ${tile("VaR 95%","하루 손실 한도 (20일에 1번 넘음)",loss(ps.var95),`1억 원당 ${won(ps.var95)}`,"dn")}
+    ${tile("VaR 99%","하루 손실 한도 (100일에 1번)",loss(ps.var99),`1억 원당 ${won(ps.var99)}`,"dn")}
+    ${tile("Expected Shortfall","한도를 넘는 날의 평균 손실",loss(ps.es95),`95% 기준`,"dn")}
+    ${tile("Max Drawdown","최근 1년 최대 낙폭",pct(ps.mdd,0),`시장 ${pct(M.mdd,0)}`,"dn")}</div>`:`<div class="note">매매 대상의 수익 기록이 짧아 지표를 내지 못했습니다.</div>`;
+  const C=r.checks||[], nw=C.filter(c=>c.status==="warn").length;
+  const chk=C.length?`<div class="sub2">Pre-trade Checks <span class="ko-i">매매 전 점검 · ${nw?`주의 ${nw}건`:"주의 없음"}</span></div>
+    <div class="checks">${C.map(c=>`<div class="${c.status==="warn"?"w":""}"><i>${c.status==="warn"?"!":"✓"}</i><span>${esc(c.label)}${c.status==="warn"?`<em>${esc(c.note)}</em>`:""}</span><b>${esc(c.value)}</b></div>`).join("")}</div>`:"";
+  // 스트레스
+  const SH=r.show||[], T=(P&&P.tickers)||[], RS=r.sectors||{}, ST=r.stocks||{};
+  const cell=v=>`<td class="${tone(v)}">${pct(v)}</td>`;
+  const eRows=(r.stress||[]).map(e=>`<tr><td class="nm"><b>${esc(e.name)}</b></td><td class="sec hide-sm">${esc(e.start.slice(2))} ~ ${esc(e.end.slice(5))} · ${e.days}일</td>${cell(e.mkt)}${SH.map(s=>cell((e.sectors||{})[s])).join("")}${T.length?cell(e.port):""}${T.map(t=>cell((e.stocks||{})[t])).join("")}</tr>`).join("");
+  const hyp=sh=>{const b=x=>x&&x.beta!=null?x.beta*sh:null;
+    return `<tr class="hyp"><td class="nm"><b>가상: 시장 ${pct(sh,0)}</b></td><td class="sec hide-sm">Beta × 시장 충격</td>${cell(sh)}${SH.map(s=>cell(b(RS[s]))).join("")}${T.length?cell(b(ps)):""}${T.map(t=>cell(b(ST[t]))).join("")}</tr>`;};
+  const stress=`<div class="sub2">Stress Test <span class="ko-i">급락 구간을 지금의 업종·종목에 적용하면</span></div>
+    <div class="scroll"><table><thead><tr><th class="l">Scenario<span class="ko">구간</span></th><th class="l hide-sm">Period<span class="ko">기간</span></th><th>Market<span class="ko">시장</span></th>
+      ${SH.map(s=>`<th>${esc(s)}<span class="ko">업종</span></th>`).join("")}${T.length?`<th>Trade List<span class="ko">매매 대상</span></th>`:""}${T.map(t=>`<th>${esc((ST[t]||{}).n||t)}<span class="ko">종목</span></th>`).join("")}</tr></thead>
+      <tbody>${eRows}${hyp(-0.1)}${hyp(-0.2)}</tbody></table></div>
+    <div class="note">과거 구간은 그때의 실제 수익입니다(업종은 지금의 구성 종목 기준, — 는 당시 상장 전). 가상 시나리오는 최근 250일 Beta에 시장 하락폭을 곱한 값이라 급락장에서는 실제 손실이 더 클 수 있습니다.</div>`;
+  // 후보 종목
+  const fb=x=>{if(!x)return "—";const v=[x.mkt,x.sec,x.style,x.spec].map(a=>Math.max(0,a||0)),t=v.reduce((a,b)=>a+b,0)||1,c=["#374151","#9ca3af","#d1d5db","#fff"];
+    return `<span class="fbar4" title="시장 ${pv(x.mkt,0)} · 업종 ${pv(x.sec,0)} · 스타일 ${pv(x.style,0)} · 종목 고유 ${pv(x.spec,0)}">${v.map((a,i)=>`<i style="width:${a/t*100}%;background:${c[i]}"></i>`).join("")}</span> <small style="color:var(--ink3)">${pv(x.spec,0)}</small>`;};
+  const tset=new Set(T), order=(r.corr&&r.corr.tickers)||Object.keys(ST);
+  const sRows=order.map(t=>{const x=ST[t]; if(!x) return ""; return `<tr${tset.has(t)?' class="fpick"':""}><td class="nm"><b>${esc(x.n)}</b><small>${esc(t)}</small>${tset.has(t)?`<span class="tag trade">${P.hold?"보유":"매매 대상"}</span>`:""}</td><td class="sec hide-sm">${esc(x.s||"—")}</td>
+    <td>${pv(x.vol60,0)}</td><td>${x.beta==null?"—":x.beta.toFixed(2)}</td><td class="dn">${loss(x.var95)}</td><td class="hide-sm ${tone(x.mdd)}">${pct(x.mdd,0)}</td><td class="hide-sm ${tone(x.tail)}">${pct(x.tail)}</td>
+    <td class="hide-sm">${x.adv==null?"—":x.adv>=10000?(x.adv/10000).toFixed(1)+"조":Math.round(x.adv).toLocaleString()+"억"}</td><td style="text-align:left;padding-left:14px">${fb(x.factor)}</td></tr>`;}).join("");
+  const cand=`<div class="sub2">Candidates <span class="ko-i">후보 종목별 위험</span></div>
+    <div class="scroll"><table><thead><tr><th class="l">Stock<span class="ko">종목</span></th><th class="l hide-sm">Sector<span class="ko">업종</span></th><th>Volatility<span class="ko">변동성 (60일)</span></th><th>Beta<span class="ko">시장 민감도</span></th><th>VaR 95%<span class="ko">하루 손실 한도</span></th>
+      <th class="hide-sm">Max DD<span class="ko">1년 최대 낙폭</span></th><th class="hide-sm">Tail<span class="ko">시장 최악 ${(r.params||{}).tail_n||10}일 평균</span></th><th class="hide-sm">Turnover<span class="ko">20일 평균 거래대금</span></th><th class="l" style="padding-left:14px">Risk Sources<span class="ko">변동 요인 · 종목 고유 비율</span></th></tr></thead><tbody>${sRows}</tbody></table></div>
+    <div class="flegend"><span><i style="background:#374151"></i>시장</span><span><i style="background:#9ca3af"></i>업종</span><span><i style="background:#d1d5db"></i>스타일 (규모·가치·모멘텀·저변동성·수급)</span><span><i style="background:#fff"></i>종목 고유</span>
+      ${P&&P.factor?`<span style="margin-left:auto">매매 대상 합산: 시장 ${pv(P.factor.mkt,0)} · 업종 ${pv(P.factor.sec,0)} · 스타일 ${pv(P.factor.style,0)} · 종목 고유 ${pv(P.factor.spec,0)}</span>`:""}</div>`;
+  // 상관
+  const K=r.corr, hc=v=>v==null?"#fff":v>=0?`rgba(220,38,38,${(Math.min(1,v)*0.75).toFixed(2)})`:`rgba(37,99,235,${(Math.min(1,-v)*0.75).toFixed(2)})`;
+  const heat=K?`<details class="more mt-4"><summary>Correlation <span class="ko-i">후보 종목 사이의 상관 (최근 ${r.window}일) — 색이 짙을수록 함께 움직임</span></summary>
+    <div class="scroll"><table class="heat"><thead><tr><th></th>${K.names.map((n,i)=>`<th title="${esc(n)}">${i+1}</th>`).join("")}</tr></thead>
+    <tbody>${K.m.map((row,i)=>`<tr><td>${i+1}. ${esc(K.names[i])} <small style="color:var(--ink3)">${esc(K.sectors[i]||"")}</small></td>${row.map((v,j)=>`<td style="background:${i===j?"#f3f4f6":hc(v)};color:${i!==j&&Math.abs(v||0)>0.6?"#fff":"var(--ink)"}">${i===j?"":v==null?"—":v.toFixed(2)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:"";
+  return `<section class="panel p-5 md:p-6 mb-6" id="risk">
+    <div class="ptitle"><h2><span class="step">4</span>Risk <span class="ko-i">위험 — 얼마나 흔들리고, 급락하면 얼마나 잃나</span></h2>
+      <p>최근 ${r.window}거래일의 실제 수익 분포로 계산합니다. 시장은 ${esc(r.bench)}입니다. 과거 분포에 근거한 추정이며 손실의 상한이 아닙니다. 기준일 ${esc(r.as_of)} 장 마감.</p></div>
+    <div class="kicker">Trade List <span class="ko-i">매매 대상 ${P?P.names.map(esc).join(" + ")+" (같은 금액씩)":"없음"}</span></div>
+    ${tiles}${chk}${stress}${cand}${heat}
+  </section>`;
+}
+
 /* 가상 운용 */
 function track(f){
   const L=f.ledger||{}, pf=L.perf;
@@ -265,7 +337,7 @@ function track(f){
 }
 
 /* 방법 */
-function method(f){
+function method(f,r){
   const g=f.gate||{}, bt=f.backtest||{rows:[]}, P=f.params||{};
   return `<section class="panel p-5 md:p-6 mb-6">
     <div class="ptitle"><h2>Method <span class="ko-i">방법과 근거</span></h2></div>
@@ -284,6 +356,11 @@ function method(f){
         <tr><td>매년 과거 최고 조합 1개</td><td>7.7%</td><td>0.62</td><td>−20%</td></tr>
         <tr><td>2,430개 조합 평균 (현재 방식)</td><td>12.6%</td><td>0.99</td><td>−19%</td></tr></tbody></table>
         <p class="mt-2">수익 우위는 2026년을 빼면 연 2~3%p 수준이며, 주된 효과는 하락장 방어입니다. 매매 신호가 아니라 참고용입니다.</p></div></div>
+    <div class="method mt-2"><div>
+        <p><b>⑤ Risk</b> <span class="text-gray-400">위험</span> — 기관 위험관리에서 쓰는 방법을 이 데이터로 구현했습니다. <b>VaR</b>은 최근 250거래일 수익을 나쁜 순으로 세웠을 때 하위 5%(1%) 지점의 하루 손실이고, <b>Expected Shortfall</b>은 그보다 나빴던 날들의 평균입니다. 직전 250일로 구한 VaR을 다음 날 실제 손실이 넘은 횟수를 세어 추정이 맞는지 점검합니다.</p>
+        <p><b>Stress Test</b> — 과거 급락 구간의 실제 수익을 지금의 업종 구성과 종목에 적용합니다. 가상 시나리오는 Beta × 시장 하락폭입니다.</p></div>
+      <div><p><b>Risk Sources</b> <span class="text-gray-400">변동 요인</span> — 일별 수익을 시장(거래대금 상위 600종목 시총가중), 업종(소속 업종 − 시장), 스타일 5가지(규모·가치·모멘텀·저변동성·수급: 오늘 특성으로 나눈 상위 ⅓ − 하위 ⅓)에 회귀해, 변동 가운데 각 요인으로 설명되는 비율과 남는 종목 고유 비율을 구합니다. 종목 고유 비율이 높을수록 시장이나 업종 판단과 무관하게 움직입니다.</p>
+        <p><b>Liquidity</b> <span class="text-gray-400">유동성</span> — 20일 평균 거래대금의 10%씩만 판다고 할 때 1억 원을 정리하는 데 걸리는 날 수로 점검합니다.</p></div></div>
   </section>`;
 }
 

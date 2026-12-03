@@ -10,6 +10,7 @@ EQAI(eqai.py)가 국내 판단에 쓰던 입력은 섹터 RRG 표 하나뿐이�
   3. 시장 수급  — data/reflex/flows.parquet (외국인·기관 순매수)
   4. 시장 판정 → 업종 순위 → 종목 후보 — docs/data/picks.json, focus.json (stock_score.py, focus.py)
      업종 순위 상위 3개 업종의 후보 종목(업종당 5개). 실제 매매 대상은 상위 2개 업종의 1위 종목.
+     + 위험 블록 — docs/data/risk.json (risk.py: 변동성·Beta·VaR·과거 급락 구간·매매 전 점검)
   5. (4가 실패할 때만) 섹터 현황과 '추세의 질' 점수 상위 후보 — signals.json, stock_quality.py
 
 모든 항목은 fail-open: 파일이 없거나 깨져도 그 블록만 빠지고 나머지는 동작한다.
@@ -286,6 +287,52 @@ def selection_blocks():
     return "\n".join(market), "\n".join(sec), note + "\n" + "\n".join(lines), codes
 
 
+# ── 6. 위험 (risk.py) ────────────────────────────────────────────────
+RISK_JSON = BASE / "docs/data/risk.json"
+
+
+def risk_block():
+    """docs/data/risk.json → 텍스트. 없거나 focus.json과 기준일이 다르면 None."""
+    try:
+        r = json.loads(RISK_JSON.read_text(encoding="utf-8"))
+        f = json.loads(FOCUS_JSON.read_text(encoding="utf-8"))
+        if r.get("as_of") != f.get("as_of"):
+            return None
+    except Exception as e:
+        logger.warning(f"risk.json 읽기 실패(생략): {e}")
+        return None
+    pv = lambda v, nd=0: "—" if v is None else f"{v * 100:.{nd}f}%"
+    sg = lambda v, nd=1: "—" if v is None else f"{v * 100:+.{nd}f}%"
+    ls = lambda v, nd=1: "—" if v is None else f"-{v * 100:.{nd}f}%"
+    b2 = lambda v: "—" if v is None else f"{v:.2f}"
+    M, P, ST = r.get("market") or {}, r.get("portfolio") or {}, r.get("stocks") or {}
+    out = [f"기준일 {r['as_of']} 장 마감 / 최근 {r.get('window')}거래일 수익 분포 기준, 시장 = {r.get('bench')}. 과거 분포에 근거한 추정이며 손실의 상한이 아님.",
+           f"시장: 변동성(60일, 연율) {pv(M.get('vol60'))}, 1일 VaR 95% {ls(M.get('var95'))}, 1년 최대 낙폭 {sg(M.get('mdd'), 0)}"]
+    secs = [f"{s} 변동성 {pv(x.get('vol60'))}·Beta {b2(x.get('beta'))}·1년 최대 낙폭 {sg(x.get('mdd'), 0)}"
+            for s in r.get("show") or [] for x in [(r.get("sectors") or {}).get(s)] if x]
+    if secs:
+        out.append("상위 업종: " + " / ".join(secs))
+    ps = P.get("stats")
+    if ps:
+        out.append(f"매매 대상({' + '.join(P.get('names') or [])}, 같은 금액씩): 변동성 {pv(ps.get('vol60'))}, Beta {b2(ps.get('beta'))}, "
+                   f"1일 VaR 95% {ls(ps.get('var95'))} · 99% {ls(ps.get('var99'))}, Expected Shortfall 95% {ls(ps.get('es95'))}, "
+                   f"1년 최대 낙폭 {sg(ps.get('mdd'), 0)}, 두 종목 상관 {b2(P.get('pair_corr'))}")
+    out.append("종목(코드) | 변동성(60일) | Beta | 1일 VaR 95% | 1년 최대 낙폭 | 시장 최악 10일 평균 | 종목 고유 변동 비율")
+    for t in ((r.get("corr") or {}).get("tickers") or list(ST)):
+        x = ST.get(t)
+        if x:
+            out.append(f"{x.get('n')}({t}) | {pv(x.get('vol60'))} | {b2(x.get('beta'))} | {ls(x.get('var95'))} | {sg(x.get('mdd'), 0)} | "
+                       f"{sg(x.get('tail'))} | {pv((x.get('factor') or {}).get('spec'))}")
+    for e in r.get("stress") or []:
+        parts = [f"시장 {sg(e.get('mkt'))}"] + [f"{s} {sg(v)}" for s, v in (e.get("sectors") or {}).items()]
+        if P.get("tickers"):
+            parts.append(f"매매 대상 {sg(e.get('port'))}")
+        out.append(f"과거 급락 구간 — {e['name']} ({e['start']}~{e['end']}): " + ", ".join(parts))
+    warn = [f"{c['label']} {c['value']} ({c['note']})" for c in r.get("checks") or [] if c.get("status") == "warn"]
+    out.append("매매 전 점검: " + ("주의 — " + " / ".join(warn) if warn else "주의 항목 없음"))
+    return "\n".join(out)
+
+
 def domestic_context():
     """(프롬프트용 국내 컨텍스트 텍스트, 후보 종목 코드 집합)."""
     blocks, codes = [], set()
@@ -301,6 +348,9 @@ def domestic_context():
         blocks.append(f"=== 시장 판정 (Market) ===\n{gate_text}")
         blocks.append(f"=== 업종 순위 (Sector, KRX 업종) ===\n{sec_text}")
         blocks.append(f"=== 종목 후보 (Stock, 상위 업종의 업종 내 Score 순) ===\n{cand_text}")
+        rb = risk_block()
+        if rb:
+            blocks.append(f"=== 위험 (Risk, 상위 업종·후보 종목·매매 대상) ===\n{rb}")
     except Exception as e:
         logger.warning(f"시장·업종·종목 블록 실패 → 기존 후보 방식 사용: {e}")
         try:

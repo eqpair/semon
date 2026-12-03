@@ -294,6 +294,11 @@ def main():
     if a.push:
         ss.OUT_JSON = OUT_JSON
         ss.push()
+    try:                                  # 위험 분석 (docs/data/risk.json) — 실패해도 선정 결과에는 영향 없음
+        import risk
+        risk.run(D, push=a.push)
+    except Exception as e:
+        log(f"risk 실패(생략): {e!r}")
 
 
 if __name__ == "__main__":
