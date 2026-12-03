@@ -89,32 +89,68 @@ async def _fetch_one_market(session, token, code, market_code):
             if p is None:
                 # 실패 원인 확인용: KIS 오류 코드와 메시지 (EGW00201 = 초당 호출 한도 초과)
                 logger.info(f"KIS 현재가 빈 응답 ({code} mkt={market_code}): {data.get('msg_cd')} {str(data.get('msg1') or '').strip()}")
-            return p, v, sd, data.get("rt_cd")
+            return p, v, sd, data.get("rt_cd"), data.get("msg_cd")
     except Exception as e:
         logger.warning(f"KIS 현재가 오류 ({code} mkt={market_code}): {e}")
-        return None, None, None, None
+        return None, None, None, None, None
 
 
-async def _fetch_one(session, token, code, market_code):
+PRICE_GAP = 0.18    # 현재가 요청 사이 최소 간격(초) — 재시도·대체 조회까지 모두 포함. 600종목이면 한 바퀴 약 110초
+RATE_BACKOFF = 1.0  # "초당 거래건수 초과"를 받으면 모든 요청을 이만큼 쉰다
+_J_ONLY = {}        # {종목코드: 날짜} 통합(UN) 시세가 안 나오는 종목 — 그날은 바로 KRX(J)로 조회해 호출을 줄인다
+
+
+class _Pacer:
+    """요청을 실제로 보내는 시각 사이에 최소 간격을 둔다.
+    미리 정한 시각에 보내는 방식과 달리, 처리가 밀려도 밀린 요청이 한꺼번에 나가지 않는다."""
+
+    def __init__(self, gap):
+        self.gap, self.next, self.lock = gap, 0.0, asyncio.Lock()
+
+    async def wait(self):
+        async with self.lock:
+            loop = asyncio.get_running_loop()
+            delay = self.next - loop.time()
+            if delay > 0:
+                await asyncio.sleep(delay)
+            self.next = max(loop.time(), self.next) + self.gap
+
+    def backoff(self, sec):
+        self.next = max(self.next, asyncio.get_running_loop().time() + sec)
+
+
+async def _fetch_one(session, token, code, market_code, pacer):
     """
-    종목 1개 현재가 fetch.
-    market_code='UN'으로 먼저 시도하고, 응답이 비면 'J'로 폴백.
+    종목 1개 현재가 fetch. 모든 요청은 pacer를 거친다.
+    - 한도 초과(EGW00201)로 거절되면 대체 조회를 하지 않고, 전체를 잠시 쉰 뒤 같은 시장으로 한 번만 다시 시도한다.
+    - 통합(UN) 응답이 정상인데 시세가 비어 있으면(NXT 미상장 등) KRX(J)로 다시 조회한다.
+      정규장 시간에 그렇게 확인된 종목은 그날 남은 시간 동안 처음부터 J로 조회한다.
     """
-    # 1차: 요청된 시장 코드 (보통 UN)
-    price, volume, sdpr, rt_cd = await _fetch_one_market(session, token, code, market_code)
-    if price is not None:
-        return code, price, volume, sdpr
+    today = now_kst().strftime("%Y-%m-%d")
+    mkt = "J" if (market_code != "J" and _J_ONLY.get(code) == today) else market_code
+    for _ in range(2):
+        await pacer.wait()
+        price, volume, sdpr, rt_cd, msg_cd = await _fetch_one_market(session, token, code, mkt)
+        if price is not None:
+            return code, price, volume, sdpr
+        if msg_cd != "EGW00201":
+            break
+        pacer.backoff(RATE_BACKOFF)
+    else:
+        return code, None, None, None       # 두 번 모두 한도 초과 — 이번 바퀴는 건너뜀
 
-    # 2차 폴백: NXT 미상장 종목 등은 UN으로 안 잡힐 수 있음 → J로 재시도
-    if market_code != "J":
-        price2, volume2, sdpr2, _ = await _fetch_one_market(session, token, code, "J")
+    if mkt != "J":
+        await pacer.wait()
+        price2, volume2, sdpr2, _, msg2 = await _fetch_one_market(session, token, code, "J")
         if price2 is not None:
+            t = now_kst()
+            if 9 * 60 + 5 <= t.hour * 60 + t.minute <= 15 * 60 + 20:      # 개장 전에는 통합 시세가 비는 종목이 많아 학습하지 않음
+                _J_ONLY[code] = today
             return code, price2, volume2, sdpr2
+        if msg2 == "EGW00201":
+            pacer.backoff(RATE_BACKOFF)
 
     return code, None, None, None
-
-
-PRICE_GAP = 0.125   # 현재가 요청 사이 간격(초). 600종목이면 한 바퀴 약 60초
 
 
 async def fetch_all_prices_kis(code_list):
@@ -122,14 +158,13 @@ async def fetch_all_prices_kis(code_list):
     market_code = get_market_code()
     logger.info(f"마켓 코드: {market_code} (시간: {now_kst().strftime('%H:%M')})")
     results    = {}
-    # 요청을 한꺼번에 묶어 보내지 않고 0.1초 간격으로 고르게 보낸다(초당 10건).
-    # KIS는 초당 평균이 한도 안이어도 순간적으로 몰린 요청을 "초당 거래건수 초과"로 거절한다
-    # (2026-11-26 확인: 12건 묶음에서도 거절 발생, 같은 앱키를 stmon·해외지수 조회와 나눠 씀).
-    gap = PRICE_GAP
+    # 모든 요청(재시도·대체 조회 포함)을 PRICE_GAP 간격으로 하나씩 보낸다.
+    # KIS는 같은 계좌의 앱키 전체(semon·stmon·shmon)를 합쳐 초당 건수를 세고, 순간적으로 몰리면 거절한다.
+    # 2026-12-03: 통합 시세가 비는 종목의 KRX 대체 조회가 간격 밖에서 바로 나가 하루 1만 건 넘게 거절되던 것을 고침.
+    pacer = _Pacer(PRICE_GAP)
 
     async def _paced(k, code):
-        await asyncio.sleep(k * gap)
-        return await _fetch_one(session, token, code, market_code)
+        return await _fetch_one(session, token, code, market_code, pacer)
 
     async with aiohttp.ClientSession() as session:
         responses = await asyncio.gather(*[_paced(k, code) for k, code in enumerate(code_list)])
