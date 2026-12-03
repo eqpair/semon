@@ -7,7 +7,8 @@ focus.py — 업종 → 종목 선정 (Picks 페이지의 업종 순위·후보 
   2) 업종   : 거래대금 상위 600종목 중 5종목 이상인 업종에서
               6개월 상대강도(업종 시총가중 6개월 수익 − 600종목 시총가중) 순위 백분위
               + 업종 이익 증가율(업종 합산 EPS×주식수, 1년 전 대비) 순위 백분위 → 상위 2개 업종
-  3) 종목   : 각 업종 안에서 점수 1위
+  3) 종목   : 각 업종 안에서 점수 1위. 단 목표가 하향 우위(net_up < 0) 종목은 건너뛴다 — 사자마자 교체 규칙에 걸리는 일을 막음.
+              업종 전체가 하향 우위면 다음 순위 업종으로 내려간다 (2026-12-03, bt_entry.py B1)
               점수 = ½ × 업종 내 Composite 백분위 (Quality·Trend·Low Vol 각각의 업종 내 백분위 평균)
                    + ½ × 업종 내 목표가 상향 우위 백분위 (최근 3개월, 같은 증권사 직전 대비 상향 − 하향, ÷ 커버 증권사 수;
                          리포트 없으면 중간값)
@@ -40,12 +41,12 @@ F_MIN, M_MIN = 55, 50  # 시장 Fundamentals·Momentum 조건
 W_CONS = 0.5           # 목표가 신호 비중
 MIN_SEC = 5            # 업종 최소 종목 수
 COST = 0.0025          # 편도
-BACKTEST = dict(period="2012.1~2026.10", rows=[
-    ["상위 2업종 × 1종목 (이 규칙)", "10.7%", "0.6% / 22.0%", "−31%"],
-    ["같은 규칙, 하향 시 교체 없이", "10.3%", "0.3% / 21.5%", "−31%"],
-    ["같은 규칙, 목표가 신호 없이", "8.6%", "−2.0% / 20.8%", "−50%"],
-    ["코스피, 같은 시점 조건", "10.2%", "2.1% / 18.9%", "−19%"],
-    ["코스피 보유", "5.9%", "0.0% / 12.3%", "−46%"]])
+BACKTEST = dict(period="2012.1~2026.10", rows=[     # bt_entry.py (2026-12-03, 운영 함수로 다시 계산)
+    ["상위 2업종 × 1종목 (이 규칙)", "12.9%", "2.0% / 24.0%", "−35%"],
+    ["같은 규칙, 매수 때 하향 거르기 없이", "12.0%", "0.2% / 24.0%", "−35%"],
+    ["같은 규칙, 하향 교체도 없이", "11.5%", "−0.7% / 24.0%", "−38%"],
+    ["코스피, 같은 시점 조건", "11.4%", "1.8% / 20.7%", "−20%"],
+    ["코스피 보유", "8.2%", "1.6% / 14.5%", "−44%"]])
 
 
 def z(s):
@@ -149,9 +150,17 @@ def main():
     F, M, rx_asof, fm_hist = reflex_fm()
     active = F is not None and M is not None and F >= F_MIN and M >= M_MIN
 
-    top_secs = list(st.index[:K])
-    show_secs = list(st.index[:SHOW])
-    picks = [d[d.sec == s].score.idxmax() for s in top_secs if (d.sec == s).any()]
+    buyable = d[~(d.net_up < 0)]                   # 목표가 하향 우위 종목은 매수 대상에서 제외 (리포트 없는 종목은 남김)
+    picks = []
+    for s in st.index:                              # 업종 순위대로, K종목을 채울 때까지
+        if len(picks) >= K:
+            break
+        g = buyable[buyable.sec == s]
+        if len(g):
+            picks.append(g.score.idxmax())
+    top_secs = [d.at[t, "sec"] for t in picks]      # 매매 대상 업종 (보통 상위 K개)
+    show_secs = list(st.index[:SHOW]) + [s for s in top_secs if s not in list(st.index[:SHOW])]
+    show_secs.sort(key=lambda s: st.at[s, "rank"])
 
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     already = state.get("last_run") == str(today.date())
@@ -197,7 +206,7 @@ def main():
             if cons_exit:
                 keep = [t for t in prev if t not in cons_exit]
                 held_secs = {d.at[t, "sec"] for t in keep if t in d.index}
-                cand = d.drop(index=[t for t in prev if t in d.index])
+                cand = buyable.drop(index=[t for t in prev if t in buyable.index])
                 repl = []
                 for s_ in st.index:
                     if len(repl) >= len(cons_exit):

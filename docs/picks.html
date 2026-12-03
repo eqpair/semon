@@ -238,11 +238,11 @@ function stocks(f){
   const rankOf=Object.fromEntries((f.sectors_all||f.sectors||[]).map(s=>[s.s,s]));
   const cols=Object.entries(C).sort((a,b)=>((rankOf[a[0]]||{}).rank||99)-((rankOf[b[0]]||{}).rank||99)).map(([s,xs])=>{
     const si=rankOf[s]||{};
-    return `<div><div class="shead${si.pick?"":" sub"}"><b>${si.rank??""}. ${esc(s)}</b><span>${si.pick?"매매 대상 업종 · 1위 종목만 매매":"후보 업종 · 매매하지 않음"}</span></div>
+    return `<div><div class="shead${si.pick?"":" sub"}"><b>${si.rank??""}. ${esc(s)}</b><span>${si.pick?"매매 대상 업종 · 하향 우위가 아닌 1위 종목만 매매":"후보 업종 · 매매하지 않음"}</span></div>
     <div class="scroll"><table>
     <thead><tr><th>#</th><th class="l">Stock<span class="ko">종목</span></th><th>Score<span class="ko">점수</span></th><th>Composite<span class="ko">업종 내 종합</span></th><th>Revisions<span class="ko">목표가 ↑ ↓ / 증권사</span></th></tr></thead>
     <tbody>${xs.map((p,i)=>`<tr${tradeSet.has(p.t)?' class="fpick"':""}><td>${i+1}</td>
-      <td class="nm"><b>${esc(p.n)}</b><small>${esc(p.t)}</small>${heldSet.has(p.t)?'<span class="tag hold">보유</span>':tradeSet.has(p.t)?'<span class="tag trade">매매 대상</span>':""}</td>
+      <td class="nm"><b>${esc(p.n)}</b><small>${esc(p.t)}</small>${heldSet.has(p.t)?'<span class="tag hold">보유</span>':tradeSet.has(p.t)?'<span class="tag trade">매매 대상</span>':""}${p.net_up!=null&&p.net_up<0?'<span class="tag ex" title="최근 3개월 목표가 하향이 상향보다 많아 매수 대상에서 제외">하향 우위</span>':""}</td>
       <td><b>${r100(p.score)}</b></td><td>${r100(p.comp)}</td><td>${p.cov?`${p.n_up??0}↑ ${p.n_dn??0}↓ / ${p.cov}`:"—"}</td></tr>`).join("")}</tbody></table></div></div>`;}).join("");
   const lst=hold?H:PK;
   const card=(p,i)=>`<div class="fcard">
@@ -344,12 +344,12 @@ function method(f,r){
     <div class="method"><div>
         <p><b>① Market</b> <span class="text-gray-400">시장</span> — 주식 비중: Reflex 기준값 2,430개 조합 중 Risk-On(1~5단계) 비율(70% 이상 Risk-On, 30% 이하 Risk-Off). 매매 조건: Reflex 시장 Fundamentals ${g.F_min} 이상이고 Momentum ${g.M_min} 이상일 때만 보유, 아니면 현금.</p>
         <p><b>② Sector</b> <span class="text-gray-400">업종</span> — 거래대금 상위 600종목 중 ${P.min_sec||5}종목 이상인 업종을 6개월 상대강도(업종 시총가중 수익 − 시장) 순위와 업종 이익 증가율(1년) 순위의 합으로 매깁니다. 상위 ${P.show||3}곳의 후보를 보여 주고, 매매는 상위 ${P.k||2}곳.</p>
-        <p><b>③ Stock</b> <span class="text-gray-400">종목</span> — 업종 안에서 Score 1위. Composite는 Quality(흑자 여부·이익수익률·1년 EPS 증가율·60일 외국인+기관 순매수), Trend(52주 고점 근접·최근 1개월 급등 회피), Low Vol(60일 변동성 낮음)의 업종 내 백분위 평균. Target Revisions는 최근 3개월 같은 증권사 직전 대비 목표가 상향 − 하향 건수 ÷ 커버 증권사 수(리포트 없으면 중간값).</p>
-        <p><b>④ Rebalance</b> <span class="text-gray-400">교체</span> — 월 1회, 또는 조건이 새로 충족될 때. 보유 중 목표가가 하향 우위(최근 3개월 하향 건수 &gt; 상향 건수)로 바뀐 종목은 다음 거래일에 팔고, 같은 규칙으로 다음 업종의 1위 종목으로 바꿉니다(검증에서 연 +0.4%p, 최악 낙폭 −38% → −35%).</p></div>
+        <p><b>③ Stock</b> <span class="text-gray-400">종목</span> — 업종 안에서 Score 1위. 단 목표가 하향 우위(최근 3개월 하향 건수 &gt; 상향 건수)인 종목은 건너뛰고, 업종 전체가 하향 우위면 다음 순위 업종으로 내려갑니다. Composite는 Quality(흑자 여부·이익수익률·1년 EPS 증가율·60일 외국인+기관 순매수), Trend(52주 고점 근접·최근 1개월 급등 회피), Low Vol(60일 변동성 낮음)의 업종 내 백분위 평균. Target Revisions는 최근 3개월 같은 증권사 직전 대비 목표가 상향 − 하향 건수 ÷ 커버 증권사 수(리포트 없으면 중간값).</p>
+        <p><b>④ Rebalance</b> <span class="text-gray-400">교체</span> — 월 1회, 또는 조건이 새로 충족될 때. 보유 중 목표가가 하향 우위(최근 3개월 하향 건수 &gt; 상향 건수)로 바뀐 종목은 다음 거래일에 팔고, 같은 규칙으로 다음 업종의 1위 종목으로 바꿉니다(검증에서 연 +0.5%p, 교체 시작일 4가지 중 최악 낙폭 −44% → −36%).</p></div>
       <div><p><b>Backtest</b> <span class="text-gray-400">${esc(bt.period)}, 거래비용 포함, 교체 시작일 4가지 평균</span></p>
-        <table class="mt"><thead><tr><th class="l">전략</th><th>연수익</th><th>2011~18 / 2019~26</th><th>최대 낙폭</th></tr></thead><tbody>
+        <table class="mt"><thead><tr><th class="l">전략</th><th>연수익</th><th>2012~18 / 2019~26</th><th>최대 낙폭</th></tr></thead><tbody>
         ${bt.rows.map(r=>`<tr><td>${esc(String(r[0]).replace(/^Focus 2 \(이 규칙\)/,"상위 2업종 × 1종목 (이 규칙)").replace(/^Focus 2,/,"같은 규칙,"))}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table>
-        <p class="mt-2">목표가 상향 상위 20%는 하위 20%보다 60일 수익이 2011~18 +2.7%p, 2019~26 +3.5%p 높았습니다(상승장). 개별 거래 승률은 약 50%로, 이기는 종목이 크게 이겨서 수익이 나는 구조입니다. 2011~18 구간은 지수와 비슷했습니다.</p>
+        <p class="mt-2">목표가 상향 상위 20%는 하위 20%보다 60일 수익이 2011~18 +2.7%p, 2019~26 +3.5%p 높았습니다(상승장). 개별 거래 승률은 약 50%로, 이기는 종목이 크게 이겨서 수익이 나는 구조입니다. 2012~18 구간은 지수와 비슷했습니다. 매수 때 하향 우위 종목을 거르는 규칙은 15년 중 2년에서만 결과가 달랐고(평균 연 +0.9%p, 통계적으로 유의하지 않음), 사자마자 교체 규칙에 걸리는 일을 막으려고 둔 것입니다.</p>
         <p class="mt-2"><b>Market Regime</b> <span class="text-gray-400">주식 비중 검증 (사후 선택 없음, 2015~2026)</span></p>
         <table class="mt"><thead><tr><th class="l">방식</th><th>연수익</th><th>Sharpe</th><th>최대 낙폭</th></tr></thead><tbody>
         <tr><td>시장 보유</td><td>8.6%</td><td>0.48</td><td>−46%</td></tr>
