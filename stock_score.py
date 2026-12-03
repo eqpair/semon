@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-stock_score.py — 형세·기세 종목 엔진 (Picks)
+stock_score.py — 시장 국면(주식 비중)과 종목 점수 엔진 (Picks)
 
 매일 장 마감 데이터로:
   1) 시장 국면: Reflex 조합 평균 노출(docs/data/regime.json, reflex_ensemble.py) — 2,430개 기준값 조합 중
@@ -10,12 +10,10 @@ stock_score.py — 형세·기세 종목 엔진 (Picks)
        기세(Momentum) = 52주 고점 근접도, 최근 1개월 급등 회피(−1개월 수익률)
        안정성(Stability) = 60일 변동성 낮음
        종합 = 세 점수의 평균 (각 지표는 그날 600종목 안의 순위 백분위)
-  3) 포트폴리오: 매월 첫 거래일에 종합 상위 50종목으로 교체(기존 보유가 100위 안이면 유지).
-     Risk-On이면 업종 주도권 하위 5개 업종 종목 제외. 한 업종 최대 10종목(금융계는 하나로 묶음).
-     권장 배분: 주식 비중 × (코스피 200 ETF 50% + 50종목 50%), 나머지 현금(단기채)
-  4) 가상 운용 장부: 위 규칙을 그대로 따른 일별 성과를 data/picks/ledger.parquet에 누적
-  5) docs/data/picks.json 저장, --push면 GitHub에 반영. 리밸런싱·국면 전환 때 텔레그램 알림.
+  3) docs/data/picks.json 저장(시장 국면·데이터 기준일), --push면 GitHub에 반영. 주식 비중이 바뀔 때 텔레그램 알림.
+     업종 순위와 종목 선정은 focus.py가 이 점수(scores)를 받아서 만든다 (docs/data/focus.json).
 
+2026-12: 지수 ETF 권장 배분, 50종목 분산 포트폴리오와 그 가상 운용 장부는 없앴다. (data/picks/ledger.parquet는 더 쓰지 않는다)
 백테스트(2011~2026, 거래비용 왕복 0.5%)와 같은 계산식을 씁니다. 매매 신호가 아니라 참고용입니다.
 사용법: python stock_score.py [--push] [--no-telegram]
 """
@@ -38,23 +36,14 @@ ST = BASE / "data" / "stocks"
 KR_DAILY = BASE / "data" / "reflex" / "kr_daily.parquet"
 REFLEX_JSON = BASE / "docs" / "data" / "reflex.json"
 REGIME_JSON = BASE / "docs" / "data" / "regime.json"     # reflex_ensemble.py 산출 (조합 평균 노출)
-MACRO = BASE / "data" / "reflex" / "macro.parquet"        # 코스피 지수 (지수 ETF 성과 기준)
+MACRO = BASE / "data" / "reflex" / "macro.parquet"        # 코스피 지수 (focus.py 장부의 비교 기준)
 STATE_DIR = BASE / "data" / "picks"
 OUT_JSON = BASE / "docs" / "data" / "picks.json"
-VERSION = "picks_v2"
+VERSION = "picks_v3"
 
 UNIVERSE = 600
-N_HOLD = 50
-BUFFER = 2.0          # 기존 보유 종목은 순위 100위 안이면 유지
-EXCL_SECTORS = 5      # Risk-On일 때 주도권 하위 업종 수
-MAX_PER_GROUP = 10    # 한 업종(금융·보험·은행·증권은 하나로 묶음)에서 최대 10종목
-FIN = {'금융': '금융계', '보험': '금융계', '은행': '금융계', '증권': '금융계'}
-CORE = 0.5            # Risk-On 때 시장 지수 비중
-COST_STOCK = 0.0025   # 편도 (세금·수수료·슬리피지)
-COST_INDEX = 0.0005
 UP_STAGES = {1, 2, 3, 4, 5}
-EXP_BAND = 0.10       # 노출 비중은 10%p 이상 바뀔 때만 조정 (0%·100% 도달은 즉시)
-INDEX_ETF = [dict(t="069500", n="KODEX 200"), dict(t="102110", n="TIGER 200")]
+EXP_BAND = 0.10       # 주식 비중은 10%p 이상 바뀔 때만 조정 (0%·100% 도달은 즉시)
 LOOKBACK = 330        # 필요한 거래일 수 (252일 + 여유)
 
 UNI = {'반도체': '전기전자', 'IT부품': '전기전자', '통신장비': '전기전자', '정보기기': '전기전자', '전기·전자': '전기전자',
@@ -225,42 +214,10 @@ def reflex_stage():
         return None, None, None
 
 
-# ── 상태·장부 ────────────────────────────────────────────────────────
+# ── 상태 ─────────────────────────────────────────────────────────────
 def load_state():
     p = STATE_DIR / "state.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-
-
-def update_ledger(D, state):
-    """마지막 장부 날짜 이후의 거래일마다 어제까지 정한 비중으로 하루 성과를 계산."""
-    path = STATE_DIR / "ledger.parquet"
-    led = pd.read_parquet(path) if path.exists() else pd.DataFrame()
-    ret, cap = D["ret"], D["cap"]
-    w = cap.shift(1)
-    mret = ((ret * w).sum(axis=1) / w.where(ret.notna()).sum(axis=1)).fillna(0)
-    cd = (D["cd"] / 100 / 252).fillna(0) if D["cd"] is not None else pd.Series(0.0, index=ret.index)
-    kret = kospi_ret(ret.index).fillna(mret)      # 지수 ETF 부분 = 코스피 (없는 날은 시장 시총가중으로 대체)
-    if led.empty or not state:
-        return led, mret
-    last = pd.Timestamp(led.date.max())
-    new = [d for d in ret.index if d > last]
-    rows = []
-    nav_s, nav_m = float(led.nav_strat.iloc[-1]), float(led.nav_mkt.iloc[-1])
-    exp = float(state.get("exp", 0.0))
-    hold = state.get("holdings", [])
-    pend_cost = float(state.get("pending_cost", 0.0))
-    for d in new:
-        rs = ret.loc[d].reindex(hold).fillna(0).mean() if hold else 0.0
-        r = exp * (CORE * kret.loc[d] + (1 - CORE) * rs) + (1 - exp) * cd.loc[d] - pend_cost
-        pend_cost = 0.0
-        nav_s *= 1 + r
-        nav_m *= 1 + kret.loc[d]
-        rows.append(dict(date=d, exp=exp, n_hold=len(hold), r_strat=r, r_mkt=kret.loc[d], nav_strat=nav_s, nav_mkt=nav_m,
-                         stage=state.get("stage")))
-    if rows:
-        led = pd.concat([led, pd.DataFrame(rows)], ignore_index=True)
-    state["pending_cost"] = 0.0
-    return led, mret
 
 
 # ── 텔레그램·푸시 ─────────────────────────────────────────────────────
@@ -322,15 +279,11 @@ def main():
     today = dates[i]
     if i < 260:
         raise SystemExit("가격 데이터가 260거래일보다 짧습니다")
-    sc, sl, idx = scores(D, i)
+    scores(D, i)                                # 점수 계산이 되는지 확인 (결과는 focus.py가 따로 계산해 쓴다)
     stage, stage_name, reflex_asof = reflex_stage()
     state = load_state()
     msgs = []
-
-    # 이미 처리한 날이면 장부·포트폴리오는 그대로 두고 화면만 갱신
-    already = state.get("last_run") == str(today.date())
-    led, mret = update_ledger(D, state) if not already else (pd.read_parquet(STATE_DIR / "ledger.parquet")
-                                                             if (STATE_DIR / "ledger.parquet").exists() else pd.DataFrame(), None)
+    already = state.get("last_run") == str(today.date())   # 이미 처리한 날이면 화면만 갱신
 
     ens = ensemble()
     old_exp = float(state.get("exp", 0.0)) if state else None
@@ -342,113 +295,34 @@ def main():
     if old_exp is None or abs(target - old_exp) >= EXP_BAND or (target in (0.0, 1.0) and target != old_exp):
         exp_new = target
     else:
-        exp_new = old_exp                      # 작은 변화는 매매하지 않음
-    up = exp_new >= 0.5                         # 업종 하위 제외 등은 노출 50% 이상일 때
+        exp_new = old_exp                      # 작은 변화는 조정하지 않음
+    up = exp_new >= 0.5
     reg_label = "Risk-On" if exp_new >= 0.7 else "Risk-Off" if exp_new <= 0.3 else "Neutral"
-    prev_hold = state.get("holdings", [])
-    rebal_month = state.get("rebal_date", "")[:7]
-    need_rebal = (not prev_hold) or rebal_month != today.strftime("%Y-%m")
-    added, removed = state.get("added", []), state.get("removed", [])
-    hold = prev_hold
-    if not already and need_rebal:
-        cand = sc.copy()
-        if up:
-            cand = cand[~(cand.secrank <= EXCL_SECTORS)]
-        top = set(cand.index[:int(N_HOLD * BUFFER)])
-        keep = [t for t in prev_hold if t in top]
-        order = keep + [t for t in cand.index if t not in keep]
-        cnt, hold = {}, []
-        for t in order:
-            g = cand.sec.get(t) if t in cand.index else sc.sec.get(t)
-            g = FIN.get(g, g) if isinstance(g, str) else "기타"
-            if cnt.get(g, 0) >= MAX_PER_GROUP:
-                continue
-            cnt[g] = cnt.get(g, 0) + 1
-            hold.append(t)
-            if len(hold) >= N_HOLD:
-                break
-        added = [t for t in hold if t not in prev_hold]
-        removed = [t for t in prev_hold if t not in hold]
-        state["rebal_date"] = str(today.date())
-        if prev_hold:
-            msgs.append(f"🔄 Picks 월간 교체 ({today.date()}): 편입 {len(added)} · 편출 {len(removed)}")
-    # 비용: 종목 교체분 + 국면 전환에 따른 비중 변화 (다음 날 장부에서 차감)
     if not already:
-        old_exp = float(state.get("exp", 0.0)) if state else 0.0
-        churn = (len(added) / N_HOLD if (need_rebal and prev_hold) else 0.0)
-        cost = 0.0
-        if state:
-            cost += exp_new * (1 - CORE) * churn * 2 * COST_STOCK
-            cost += abs(exp_new - old_exp) * ((1 - CORE) * COST_STOCK + CORE * COST_INDEX)
-        if state and abs(exp_new - old_exp) >= EXP_BAND - 1e-9:
+        if state and old_exp is not None and exp_new != old_exp:
             icon = {"Risk-On": "🟢", "Neutral": "🟡", "Risk-Off": "🔵"}[reg_label]
-            msgs.append(f"{icon} Picks 주식 비중 {old_exp:.0%} → {exp_new:.0%} ({reg_label}) — "
-                        f"지수 ETF {exp_new * CORE:.0%} · 종목 {exp_new * (1 - CORE):.0%} · 현금 {1 - exp_new:.0%}"
+            msgs.append(f"{icon} 주식 비중 {old_exp:.0%} → {exp_new:.0%} ({reg_label}) — 현금 {1 - exp_new:.0%}"
                         + (f" / Reflex {stage} {stage_name or ''}" if stage else ""))
-        state.update(exp=exp_new, up=up, label=reg_label, stage=stage, holdings=hold, added=added, removed=removed,
-                     pending_cost=float(state.get("pending_cost", 0.0)) + cost, last_run=str(today.date()))
-        if led.empty:
-            led = pd.DataFrame([dict(date=today, exp=exp_new, n_hold=len(hold), r_strat=0.0, r_mkt=0.0,
-                                     nav_strat=1.0, nav_mkt=1.0, stage=stage)])
-            msgs.append(f"📒 Picks 가상 운용 시작 ({today.date()})")
-        led.to_parquet(STATE_DIR / "ledger.parquet")
+        state.update(exp=exp_new, up=up, label=reg_label, stage=stage, last_run=str(today.date()))
         atomic_write(STATE_DIR / "state.json", json.dumps(state, ensure_ascii=False, indent=1))
 
     # ── JSON ──
-    names = D["names"]
-    rb = pd.Timestamp(state.get("rebal_date") or today)
-    since = D["ret"].loc[D["ret"].index > rb].fillna(0)
-    cum = (1 + since).prod() - 1 if len(since) else pd.Series(0.0, index=D["ret"].columns)
-
-    def row(t, r):
-        return dict(t=t, n=names.get(t, t), s=r.get("sec") if isinstance(r.get("sec"), str) else None,
-                    rank=int(r["rank"]) if r is not None and pd.notna(r.get("rank")) else None,
-                    all=fnum(r.get("ALL")), hs=fnum(r.get("HS")), gs=fnum(r.get("GS")), rk=fnum(r.get("RK")),
-                    hi52=fnum(r.get("hi52")), r21=fnum(r.get("r21")), eg=fnum(r.get("eg1y")),
-                    ret=fnum(cum.get(t), 4) if t in hold else None)
-
-    holdings = []
-    for t in hold:
-        r = sc.loc[t] if t in sc.index else pd.Series(dtype=object)
-        holdings.append(row(t, r))
-    holdings.sort(key=lambda x: (x["rank"] is None, x["rank"] or 0))
-    ranking = [row(t, sc.loc[t]) for t in sc.index[:100]]
-    excl = set(sl.sort_values("lead").index[:EXCL_SECTORS])
-    sectors = [dict(s=s, rank=int(r["rank"]), n=int(r.n), r12=fnum(r.r, 4), nh=fnum(r.nh, 3), lead=fnum(r.lead, 3),
-                    excl=s in excl) for s, r in sl.iterrows()]
-    lg = led.copy()
-    lg["date"] = pd.to_datetime(lg["date"]).dt.strftime("%Y-%m-%d")
-    perf = None
-    if len(lg) > 1:
-        perf = dict(days=len(lg) - 1, strat=fnum(lg.nav_strat.iloc[-1] - 1, 4), mkt=fnum(lg.nav_mkt.iloc[-1] - 1, 4),
-                    mdd=fnum((lg.nav_strat / lg.nav_strat.cummax() - 1).min(), 4),
-                    mdd_mkt=fnum((lg.nav_mkt / lg.nav_mkt.cummax() - 1).min(), 4))
+    X = float(state.get("exp", exp_new))
     asof = {k: (str(pd.Timestamp(v).date()) if v is not None else None) for k, v in D["asof"].items()}
     stale = [k for k in ("flow", "fund") if asof[k] and (pd.Timestamp(asof["price"]) - pd.Timestamp(asof[k])).days > 10]
     out = dict(
         version=VERSION, as_of=str(today.date()), generated=datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
         data_asof=asof, stale=stale,
-        regime=dict(stage=stage, name=stage_name, reflex_asof=reflex_asof, up=up,
-                    exposure=fnum(float(state.get("exp", exp_new)), 2), target=fnum(target, 3),
+        regime=dict(stage=stage, name=stage_name, reflex_asof=reflex_asof, up=bool(state.get("up", up)),
+                    exposure=fnum(X, 2), cash=fnum(1 - X, 2), target=fnum(target, 3),
                     label=state.get("label", reg_label), source="ensemble" if ens is not None else "stage",
                     ens=dict(as_of=ens["as_of"], n_up=ens["n_up"], n=ens["n"],
-                             history=ens.get("history", [])[-120:]) if ens is not None else None,
-                    alloc=dict(index=fnum(float(state.get("exp", exp_new)) * CORE, 3),
-                               stocks=fnum(float(state.get("exp", exp_new)) * (1 - CORE), 3),
-                               cash=fnum(1 - float(state.get("exp", exp_new)), 3)),
-                    index_etf=INDEX_ETF),
-        portfolio=dict(rebal_date=state.get("rebal_date"), n=len(hold), holdings=holdings,
-                       added=[dict(t=t, n=names.get(t, t)) for t in added],
-                       removed=[dict(t=t, n=names.get(t, t)) for t in removed]),
-        ranking=ranking, sectors=sectors,
-        ledger=dict(start=lg.date.iloc[0] if len(lg) else None, perf=perf,
-                    series=[[d, fnum(s, 4), fnum(m, 4), fnum(e, 2)] for d, s, m, e in
-                            zip(lg.date, lg.nav_strat, lg.nav_mkt, lg.exp)]),
-        params=dict(universe=UNIVERSE, n=N_HOLD, buffer=int(N_HOLD * BUFFER), excl=EXCL_SECTORS, core=CORE, max_group=MAX_PER_GROUP),
+                             history=ens.get("history", [])[-120:]) if ens is not None else None),
+        params=dict(universe=UNIVERSE, band=EXP_BAND),
     )
     atomic_write(OUT_JSON, json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    log(f"picks: {today.date()} | Reflex {stage} {stage_name} | 노출 {float(state.get('exp', exp_new)):.0%} (목표 {target:.0%}, {state.get('label', reg_label)}) | 보유 {len(hold)} "
-        f"(리밸런싱 {state.get('rebal_date')}) | 1위 {ranking[0]['n'] if ranking else '-'}" + (f" | 오래된 데이터 {stale}" if stale else ""))
+    log(f"picks: {today.date()} | Reflex {stage} {stage_name} | 주식 비중 {X:.0%} (목표 {target:.0%}, {state.get('label', reg_label)})"
+        + (f" | 오래된 데이터 {stale}" if stale else ""))
     if stale:
         msgs.append(f"⚠️ Picks 데이터 지연: {', '.join(stale)} 기준일 {[asof[k] for k in stale]}")
     if msgs and not a.no_telegram:

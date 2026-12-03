@@ -8,8 +8,9 @@ EQAI(eqai.py)가 국내 판단에 쓰던 입력은 섹터 RRG 표 하나뿐이�
   1. 시장 국면  — docs/data/reflex.json (Reflexivity 9단계, 형세·기세·편향, 구성 요소)
   2. 시장 폭    — data/reflex/breadth.parquet (이평선 위 비율, 상승/하락, 신고/신저, 거래대금)
   3. 시장 수급  — data/reflex/flows.parquet (외국인·기관 순매수)
-  4. 섹터 현황  — docs/data/signals.json (5일 수익률, 상승 종목 비율, RRG 사분면)
-  5. 종목 후보  — stock_quality.py '추세의 질' 점수 상위 + (있으면) data/stocks/flow 종목별 수급
+  4. 시장 판정 → 업종 순위 → 종목 후보 — docs/data/picks.json, focus.json (stock_score.py, focus.py)
+     업종 순위 상위 3개 업종의 후보 종목(업종당 5개). 실제 매매 대상은 상위 2개 업종의 1위 종목.
+  5. (4가 실패할 때만) 섹터 현황과 '추세의 질' 점수 상위 후보 — signals.json, stock_quality.py
 
 모든 항목은 fail-open: 파일이 없거나 깨져도 그 블록만 빠지고 나머지는 동작한다.
 
@@ -203,92 +204,86 @@ def sectors_and_candidates():
     return "\n".join(sec_lines), note + "\n" + "\n".join(lines), set(picked), sig.get("updated_at", "")
 
 
-# ── 4·5'. Picks 엔진(형세·기세) 기반 업종·종목 후보 ─────────────────
+# ── 4·5'. 시장 판정 → 업종 순위 → 종목 후보 (stock_score.py, focus.py) ─────────────
 PICKS_JSON = BASE / "docs/data/picks.json"
-
-
-def picks_blocks():
-    """docs/data/picks.json(stock_score.py)에서 시장 관문·업종 주도권·종목 후보를 만든다.
-    picks.json이 없거나 5일 넘게 오래되면 예외 → 기존 sectors_and_candidates()로 대체."""
-    j = json.loads(PICKS_JSON.read_text(encoding="utf-8"))
-    asof = pd.Timestamp(j["as_of"])
-    if (pd.Timestamp.now() - asof).days > 5:
-        raise RuntimeError(f"picks.json 기준일 {j['as_of']} — 오래됨")
-    g, P, prm = j["regime"], j["portfolio"], j.get("params", {})
-    on = bool(g.get("up"))
-    al = g.get("alloc", {})
-    X = g.get("exposure")
-    X = float(X) if X is not None else (1.0 if on else 0.0)
-    lab = g.get("label") or ("Risk-On" if X >= 0.7 else "Risk-Off" if X <= 0.3 else "Neutral")
-    ens = g.get("ens") or {}
-    etf = " 또는 ".join(f"{e['n']}({e['t']})" for e in g.get("index_etf", [])) or "코스피 200 ETF"
-    gate = [f"기준일 {j['as_of']} 장 마감 / Reflex {g.get('stage')}단계({g.get('name')})",
-            f"판정: {lab} — Equity Exposure(주식 비중) {X:.0%}"
-            + (f" (Reflex 기준값 조합 {ens.get('n_up')}/{ens.get('n')}개가 Risk-On)" if ens else ""),
-            f"권장 배분: {etf} {al.get('index', 0):.0%} + Picks 종목 {al.get('stocks', 0):.0%} + 현금(단기채) {al.get('cash', 0):.0%}. "
-            "주식 비중은 10%p 이상 바뀔 때만 조정",
-            "근거(워크포워드 검증 2015~2026, 거래비용 포함): 기준값 2,430개 조합의 Risk-On 비율만큼 주식을 보유한 방식이 "
-            "연 12.6%, Sharpe 0.99, 최대 낙폭 −19%로 시장 보유(연 8.6%, Sharpe 0.48, −46%)보다 나았음. 모든 조합이 시장보다 낙폭이 작았음. "
-            "수익 우위는 2026년을 빼면 연 2~3%p이고 주된 효과는 하락장 방어."]
-    sec = ["순위 | 업종 | 12개월 상대수익(최근 1개월 제외) | 52주 신고가 근처 종목 비율 | 종목 수 | 비고"]
-    for x in j.get("sectors", []):
-        sec.append(f"{x['rank']} | {x['s']} | {_f((x.get('r12') or 0) * 100, 0, True)}% | {_f((x.get('nh') or 0) * 100, 0)}% | {x['n']} | "
-                   + ("하위 — Risk-On 때 제외" if x.get("excl") else ""))
-    sec.append("근거: Sector Momentum은 시장이 상승 국면일 때만 이후 60일 업종 초과수익을 설명했고(상위·하위 5개 차이 약 3%p), "
-               "하락 국면에서는 효과가 없었음. 단기 회전(RRG)은 효과가 없거나 반대였음.")
-    pct = lambda v: "—" if v is None else f"{(v + 0.5) * 100:.0f}"
-    lines = ["종목(코드) | 업종 | 오늘 순위(600종목 중) | Quality(실적·수급) | Trend(추세) | Low Vol(저변동성) | Composite(종합) | 52주 고점 대비 | 1개월 | 교체 후 수익"]
-    codes = []
-    for h in P.get("holdings", []):
-        codes.append(h["t"])
-        lines.append(f"{h['n']}({h['t']}) | {h.get('s') or '—'} | {h.get('rank') or '순위 밖'} | {pct(h.get('hs'))} | {pct(h.get('gs'))} | "
-                     f"{pct(h.get('rk'))} | {pct(h.get('all'))} | {_f(((h.get('hi52') or 1) - 1) * 100, 1, True)}% | "
-                     f"{_f((h.get('r21') or 0) * 100, 1, True)}% | {_f((h.get('ret') or 0) * 100, 1, True)}%")
-    note = (f"이번 달 엔진 포트폴리오 {len(codes)}종목 ({P.get('rebal_date')} 교체, 매월 첫 거래일 교체). "
-            f"거래대금 상위 {prm.get('universe', 600)}종목에서 Quality(흑자 여부·이익수익률·1년 EPS 증가율·60일 외국인+기관 순매수·Sector Momentum), "
-            "Trend(52주 고점 근접·최근 1개월 급등 회피), Low Vol(60일 변동성 낮음)의 백분위 평균 상위. 점수는 0~100 백분위. "
-            f"한 업종 최대 {prm.get('max_group', 10)}종목. "
-            "검증: Risk-On 구간에서 Quality와 Trend 점수가 모두 높은 종목이 이후 60일 가장 많이 올랐고, 최근 1~3개월 급등·거래량 급증 종목은 오히려 덜 올랐음. "
-            + (f"현재 주식 비중 {X:.0%}이므로 이 목록에는 자금의 {X * 0.5:.0%}만 배분됨"
-               + (" — 사실상 대기 명단이며 매수 권고가 아님." if X <= 0.3 else " — 비중 범위 안에서 분할로 다룰 것." if X < 0.7 else ".")))
-    return "\n".join(gate), "\n".join(sec), note + "\n" + "\n".join(lines), set(codes)
-
-
-# ── Focus 2 (focus.py) ───────────────────────────────────────────────
 FOCUS_JSON = BASE / "docs/data/focus.json"
 
 
-def focus_block():
-    """docs/data/focus.json → (텍스트, 종목코드 집합). 없거나 5일 넘게 오래되면 None."""
-    try:
-        j = json.loads(FOCUS_JSON.read_text(encoding="utf-8"))
-        if (pd.Timestamp.now() - pd.Timestamp(j["as_of"])).days > 5:
-            return None
-    except Exception as e:
-        logger.warning(f"focus.json 읽기 실패(생략): {e}")
-        return None
-    g = j.get("gate") or {}
-    hold = j.get("status") == "hold"
-    state = "보유 중" if hold else ("조건 충족 — 다음 거래일 매수" if g.get("active") else "대기 — 시장 조건 미충족, 현금 보유")
+def selection_blocks():
+    """시장 판정(picks.json) → 업종 순위 → 상위 업종의 종목 후보(focus.json).
+    반환: (시장 텍스트, 업종 텍스트, 종목 텍스트, 종목코드 집합).
+    두 파일 중 하나라도 없거나 5일 넘게 오래되면 예외 → 기존 sectors_and_candidates()로 대체."""
+    j = json.loads(PICKS_JSON.read_text(encoding="utf-8"))
+    f = json.loads(FOCUS_JSON.read_text(encoding="utf-8"))
+    for name, x in (("picks.json", j), ("focus.json", f)):
+        if (pd.Timestamp.now() - pd.Timestamp(x["as_of"])).days > 5:
+            raise RuntimeError(f"{name} 기준일 {x['as_of']} — 오래됨")
     pc = lambda v, nd=1: "—" if v is None else f"{v * 100:+.{nd}f}%"
-    out = [f"기준일 {j['as_of']} 장 마감 / 상태: {state}",
-           f"시장 조건: Fundamentals {g.get('F')} (기준 {g.get('F_min')} 이상), Momentum {g.get('M')} (기준 {g.get('M_min')} 이상)"]
-    secs = [s for s in j.get("sectors", []) if s.get("pick")]
-    out.append("선정 업종: " + ", ".join(f"{s['rank']}. {s['s']} (6개월 상대 {pc(s.get('rs6'))}, 업종 이익 1년 {pc(s.get('segE'), 0)})" for s in secs))
-    lst = j.get("holdings") if hold else j.get("picks")
-    out.append("종목(코드) | 업종 | Score | 업종 내 종합 | 목표가 상향↑·하향↓/증권사(3개월) | 52주 고점 대비 | 1개월 | 1년 EPS 증가"
-               + (" | 편입 후 수익" if hold else ""))
-    codes = set()
-    for p in lst or []:
-        codes.add(p["t"])
+    p100 = lambda v: "—" if v is None else f"{round(v * 100)}"
+
+    # 1) 시장
+    g, G = j["regime"], f.get("gate") or {}
+    X = g.get("exposure")
+    X = float(X) if X is not None else (1.0 if g.get("up") else 0.0)
+    lab = g.get("label") or ("Risk-On" if X >= 0.7 else "Risk-Off" if X <= 0.3 else "Neutral")
+    ens = g.get("ens") or {}
+    hold = f.get("status") == "hold"
+    state = "보유 중" if hold else ("조건 충족 — 다음 거래일 매수" if G.get("active") else "대기 — 시장 조건 미충족, 현금 보유")
+    market = [f"기준일 {j['as_of']} 장 마감 / Reflex {g.get('stage')}단계({g.get('name')})",
+              f"판정: {lab} — Equity Exposure(주식 비중) {X:.0%}, 현금 {1 - X:.0%}"
+              + (f" (Reflex 기준값 조합 {ens.get('n')}개 중 {ens.get('n_up')}개가 Risk-On)" if ens else "")
+              + ". 주식 비중은 10%p 이상 바뀔 때만 조정",
+              f"매매 조건: Fundamentals {G.get('F')} (기준 {G.get('F_min')} 이상), Momentum {G.get('M')} (기준 {G.get('M_min')} 이상) → 상태: {state}",
+              "근거(워크포워드 검증 2015~2026, 거래비용 포함): 기준값 2,430개 조합의 Risk-On 비율만큼 주식을 보유한 방식이 "
+              "연 12.6%, Sharpe 0.99, 최대 낙폭 −19%로 시장 보유(연 8.6%, Sharpe 0.48, −46%)보다 나았음. "
+              "수익 우위는 2026년을 빼면 연 2~3%p이고 주된 효과는 하락장 방어."]
+
+    # 2) 업종
+    prm = f.get("params") or {}
+    K, SHOW = prm.get("k", 2), prm.get("show", 3)
+    S = f.get("sectors_all") or f.get("sectors") or []
+    sec = ["순위 | 업종 | 6개월 상대강도(시장 대비) | 업종 이익 1년 증가 | 종목 수 | 구분"]
+    for x in S:
+        kind = "매매 대상 업종" if x.get("pick") else ("후보 업종" if x.get("show", x.get("rank", 99) <= SHOW) else "")
+        sec.append(f"{x['rank']} | {x['s']} | {pc(x.get('rs6'))} | {pc(x.get('segE'), 0)} | {x['n']} | {kind}")
+    sec.append(f"순위 = 6개월 상대강도(업종 시총가중 수익 − 거래대금 상위 600종목 시총가중 수익) 순위 + 업종 이익 증가율(1년) 순위. "
+               f"상위 {SHOW}개 업종에서 종목을 고르고, 실제 매매는 상위 {K}개 업종의 1위 종목만 함. "
+               "단기 회전(RRG)은 검증에서 효과가 없거나 반대였음.")
+
+    # 3) 종목
+    rank = {x["s"]: x.get("rank", 99) for x in S}
+    lst = (f.get("holdings") if hold else f.get("picks")) or []
+    trade = {x["t"] for x in lst if x.get("t")}
+    head = ("종목(코드) | 업종(업종 순위) | 업종 내 순위 | Score | 업종 내 종합 | Quality·Trend·Low Vol | 목표가 상향↑·하향↓/증권사(3개월) | "
+            "52주 고점 대비 | 1개월 | 1년 EPS 증가 | 구분")
+    lines, codes = [head], set()
+
+    def row(p, order):
         rv = f"{p.get('n_up') or 0}↑ {p.get('n_dn') or 0}↓ / {p.get('cov')}곳" if p.get("cov") else "리포트 없음"
-        out.append(f"{p['n']}({p['t']}) | {p.get('s') or '—'} | {round((p.get('score') or 0) * 100)} | {round((p.get('comp') or 0) * 100)} | {rv} | "
-                   f"{pc((p.get('hi52') or 1) - 1)} | {pc(p.get('r21'))} | {pc(p.get('eg'), 0)}" + (f" | {pc(p.get('since'))}" if hold else ""))
-    out.append("규칙: 시장 Fundamentals와 Momentum이 모두 기준 이상일 때만 보유. 6개월 상대강도와 업종 이익 증가율로 상위 2개 업종을 고르고, "
-               "업종마다 Score(업종 내 종합 ½ + 목표가 상향 우위 ½) 1위 종목. 월 1회 교체, 보유 종목의 목표가가 하향 우위로 바뀌면 교체, 조건이 깨지면 전량 매도. "
-               "검증(2012~2026, 거래비용 포함): 연 10.3%, 최대 낙폭 −31% (같은 조건의 코스피 연 10.2%, −19%). 개별 거래 승률 약 50%, "
-               "목표가 상향 상위 20%가 하위 20%보다 60일 수익 +2.7~3.5%p 높았음. 2011~18 구간은 지수와 비슷했음.")
-    return "\n".join(out), codes
+        kind = ("보유" + (f" (편입 후 {pc(p.get('since'))})" if p.get("since") is not None else "")) if (hold and p["t"] in trade) \
+            else ("매매 대상" if p["t"] in trade else "후보")
+        s_ = p.get("s") or "—"
+        return (f"{p['n']}({p['t']}) | {s_}({rank.get(s_, '—')}위) | {order} | {p100(p.get('score'))} | {p100(p.get('comp'))} | "
+                f"{p100(p.get('q'))}·{p100(p.get('tr'))}·{p100(p.get('lv'))} | {rv} | {pc((p.get('hi52') or 1) - 1)} | {pc(p.get('r21'))} | "
+                f"{pc(p.get('eg'), 0)} | {kind}")
+    cands = f.get("candidates") or {}
+    for s_ in sorted(cands, key=lambda k: rank.get(k, 99)):
+        for i, p in enumerate(cands[s_]):
+            codes.add(p["t"])
+            lines.append(row(p, i + 1))
+    for p in lst:                      # 업종 순위가 밀려 후보 표에 없는 보유 종목
+        if p.get("t") and p["t"] not in codes and "score" in p:
+            codes.add(p["t"])
+            lines.append(row(p, "—"))
+    note = (f"업종 순위 상위 {SHOW}개 업종의 업종 내 Score 상위 {prm.get('n_cand', 5)}종목씩. Score = 업종 내 종합 ½ + 목표가 상향 우위 ½ (0~100). "
+            "업종 내 종합은 Quality(흑자 여부·이익수익률·1년 EPS 증가율·60일 외국인+기관 순매수), Trend(52주 고점 근접·최근 1개월 급등 회피), "
+            "Low Vol(60일 변동성 낮음)의 업종 내 백분위 평균. 구분이 '매매 대상'인 종목(상위 2개 업종의 1위)만 실제 매매 대상이고 나머지는 차순위 후보. "
+            "규칙: 매매 조건이 충족될 때만 보유, 월 1회 교체, 보유 종목의 목표가가 하향 우위로 바뀌면 교체, 조건이 깨지면 전량 매도. "
+            "검증(2012~2026, 거래비용 포함): 연 10.3%, 최대 낙폭 −31% (같은 조건의 코스피 연 10.2%, −19%). 개별 거래 승률 약 50%, "
+            "목표가 상향 상위 20%가 하위 20%보다 60일 수익 +2.7~3.5%p 높았음. 2011~18 구간은 지수와 비슷했음. "
+            + (f"현재 주식 비중 {X:.0%}"
+               + (" — 이 목록은 대기 명단이며 매수 권고가 아님." if X <= 0.3 else " — 비중 범위 안에서 분할로 다룰 것." if X < 0.7 else ".")))
+    return "\n".join(market), "\n".join(sec), note + "\n" + "\n".join(lines), codes
 
 
 def domestic_context():
@@ -302,16 +297,12 @@ def domestic_context():
         except Exception as e:
             logger.warning(f"{title} 생성 실패(생략): {e}")
     try:
-        gate_text, sec_text, cand_text, codes = picks_blocks()
-        blocks.append(f"=== Market Regime Filter (Picks) ===\n{gate_text}")
-        blocks.append(f"=== Sector Momentum (Picks, KRX 업종) ===\n{sec_text}")
-        blocks.append(f"=== 종목 후보 (Picks 엔진 이번 달 포트폴리오) ===\n{cand_text}")
-        fb = focus_block()
-        if fb:
-            blocks.append(f"=== Focus 2 (실전 2종목, Sector → Stock) ===\n{fb[0]}")
-            codes = set(codes) | fb[1]
+        gate_text, sec_text, cand_text, codes = selection_blocks()
+        blocks.append(f"=== 시장 판정 (Market) ===\n{gate_text}")
+        blocks.append(f"=== 업종 순위 (Sector, KRX 업종) ===\n{sec_text}")
+        blocks.append(f"=== 종목 후보 (Stock, 상위 업종의 업종 내 Score 순) ===\n{cand_text}")
     except Exception as e:
-        logger.warning(f"Picks 블록 실패 → 기존 후보 방식 사용: {e}")
+        logger.warning(f"시장·업종·종목 블록 실패 → 기존 후보 방식 사용: {e}")
         try:
             sec_text, cand_text, codes, upd = sectors_and_candidates()
             blocks.append(f"=== 섹터 현황 (추세의 질 점수 순, signals.json {upd}) ===\n{sec_text}")

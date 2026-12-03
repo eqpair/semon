@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-focus.py — Focus 2: 실제 매매용 1~3종목 선정 (Picks 엔진의 집중 버전)
+focus.py — 업종 → 종목 선정 (Picks 페이지의 업종 순위·후보 종목·매매 대상)
 
 규칙 (백테스트 2012~2026과 같은 식):
   1) 시점   : Reflex 시장 Fundamentals ≥ 55 이고 Momentum ≥ 50 일 때만 보유. 아니면 전량 현금(대기).
@@ -13,7 +13,8 @@ focus.py — Focus 2: 실제 매매용 1~3종목 선정 (Picks 엔진의 집중 
                          리포트 없으면 중간값)
   4) 교체   : 월 1회(그 달 첫 실행) 또는 조건이 새로 충족될 때. 조건이 깨지면 다음 날 전량 매도.
   5) 장부   : data/picks/focus_ledger.parquet (종목 균등, 편도 0.25%, 현금은 CD 금리)
-산출: docs/data/focus.json (picks.html의 Focus 섹션), --push면 GitHub 반영, 매수·매도 때 텔레그램.
+  6) 표시   : 전체 업종 순위와 상위 3개 업종의 후보 종목(업종당 5개)을 함께 내보낸다. 매매는 위 규칙대로 상위 2개 업종 × 1종목.
+산출: docs/data/focus.json (picks.html의 업종·종목 섹션, EQAI 종목 후보), --push면 GitHub 반영, 매수·매도 때 텔레그램.
 사용법: python focus.py [--push] [--no-telegram]
 """
 import json
@@ -30,17 +31,19 @@ CONS = BASE / "data" / "consensus" / "opinions.parquet"
 OUT_JSON = BASE / "docs" / "data" / "focus.json"
 STATE = ss.STATE_DIR / "focus_state.json"
 LEDGER = ss.STATE_DIR / "focus_ledger.parquet"
-VERSION = "focus_v1"
+VERSION = "focus_v2"
 
-K = 2                  # 종목 수
+K = 2                  # 매매 종목 수 (상위 K개 업종 × 1종목)
+SHOW = 3               # 후보 종목을 보여 줄 업종 수 (매매 규칙과 무관)
+N_CAND = 5             # 업종당 후보 종목 수
 F_MIN, M_MIN = 55, 50  # 시장 Fundamentals·Momentum 조건
 W_CONS = 0.5           # 목표가 신호 비중
 MIN_SEC = 5            # 업종 최소 종목 수
 COST = 0.0025          # 편도
 BACKTEST = dict(period="2012.1~2026.10", rows=[
-    ["Focus 2 (이 규칙)", "10.7%", "0.6% / 22.0%", "−31%"],
-    ["Focus 2, 하향 시 교체 없이", "10.3%", "0.3% / 21.5%", "−31%"],
-    ["Focus 2, 목표가 신호 없이", "8.6%", "−2.0% / 20.8%", "−50%"],
+    ["상위 2업종 × 1종목 (이 규칙)", "10.7%", "0.6% / 22.0%", "−31%"],
+    ["같은 규칙, 하향 시 교체 없이", "10.3%", "0.3% / 21.5%", "−31%"],
+    ["같은 규칙, 목표가 신호 없이", "8.6%", "−2.0% / 20.8%", "−50%"],
     ["코스피, 같은 시점 조건", "10.2%", "2.1% / 18.9%", "−19%"],
     ["코스피 보유", "5.9%", "0.0% / 12.3%", "−46%"]])
 
@@ -147,6 +150,7 @@ def main():
     active = F is not None and M is not None and F >= F_MIN and M >= M_MIN
 
     top_secs = list(st.index[:K])
+    show_secs = list(st.index[:SHOW])
     picks = [d[d.sec == s].score.idxmax() for s in top_secs if (d.sec == s).any()]
 
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
@@ -214,22 +218,22 @@ def main():
             state["rebal_date"] = str(today.date()) if hold else state.get("rebal_date", "")
             nm = D["names"]
             if hold and not prev:
-                msgs.append(f"🎯 Focus 매수 ({today.date()}): " + ", ".join(nm.get(t, t) for t in hold)
+                msgs.append(f"🎯 매수 신호 ({today.date()}): " + ", ".join(nm.get(t, t) for t in hold)
                             + f" — Fundamentals {F:.0f} · Momentum {M:.0f}")
             elif not hold:
-                msgs.append(f"⏸ Focus 전량 매도 ({today.date()}): 시장 조건 해제 (Fundamentals {F:.0f} · Momentum {M:.0f})")
+                msgs.append(f"⏸ 전량 매도 신호 ({today.date()}): 시장 조건 해제 (Fundamentals {F:.0f} · Momentum {M:.0f})")
             elif cons_exit:
-                msgs.append(f"📉 Focus 교체 ({today.date()}): 목표가 하향 우위 — 매도 " + ", ".join(nm.get(t, t) for t in sells)
+                msgs.append(f"📉 종목 교체 ({today.date()}): 목표가 하향 우위 — 매도 " + ", ".join(nm.get(t, t) for t in sells)
                             + " / 매수 " + ", ".join(nm.get(t, t) for t in buys))
             else:
-                msgs.append(f"🔄 Focus 교체 ({today.date()}): 매수 " + ", ".join(nm.get(t, t) for t in buys)
+                msgs.append(f"🔄 종목 교체 ({today.date()}): 매수 " + ", ".join(nm.get(t, t) for t in buys)
                             + " / 매도 " + ", ".join(nm.get(t, t) for t in sells))
         state.update(holdings=hold, entry=entry, active=active, last_run=str(today.date()),
                      pending_cost=float(state.get("pending_cost", 0.0)) + cost, buys=buys, sells=sells)
         if led.empty:
             led = pd.DataFrame([dict(date=today, n=len(hold), r=0.0, nav=1.0, nav_kospi=1.0, nav_kospi_gated=1.0,
                                      active=bool(hold))])
-            msgs.append(f"📒 Focus 가상 운용 시작 ({today.date()})")
+            msgs.append(f"📒 매매 대상 가상 운용 시작 ({today.date()})")
         led.to_parquet(LEDGER)
         ss.atomic_write(STATE, json.dumps(state, ensure_ascii=False, indent=1))
 
@@ -251,13 +255,16 @@ def main():
                     n_up=None if pd.isna(r.n_up) else int(r.n_up), n_dn=None if pd.isna(r.n_dn) else int(r.n_dn),
                     cov=None if pd.isna(r["cov"]) else int(r["cov"]), rev=ss.fnum(r.rev_mean, 4), upside=ss.fnum(r.upside, 3),
                     hi52=ss.fnum(r.hi52), r21=ss.fnum(r.r21, 4), eg=ss.fnum(r.eg1y), cap=ss.fnum(r.cap / 1e12, 2),
-                    since=since(t), entry=entry.get(t))
+                    since=since(t), entry=entry.get(t), trade=t in picks, held=t in state.get("holdings", []))
 
-    sectors = [dict(s=s, rank=int(r["rank"]), n=int(r.n), rs6=ss.fnum(r.rs6, 4), segE=ss.fnum(r.segE, 3), pick=s in top_secs)
-               for s, r in st.head(10).iterrows()]
-    sectors_all = [dict(s=s, rank=int(r["rank"]), n=int(r.n), rs6=ss.fnum(r.rs6, 4), segE=ss.fnum(r.segE, 3), pick=s in top_secs)
-                   for s, r in st.iterrows()]
-    cands = {s: [stock(t) for t in d[d.sec == s].sort_values("score", ascending=False).index[:5]] for s in top_secs}
+    def sector(s, r):
+        return dict(s=s, rank=int(r["rank"]), n=int(r.n), rs6=ss.fnum(r.rs6, 4), segE=ss.fnum(r.segE, 3),
+                    score=ss.fnum(r.score), pick=s in top_secs, show=s in show_secs)
+
+    sectors = [sector(s, r) for s, r in st.head(10).iterrows()]
+    sectors_all = [sector(s, r) for s, r in st.iterrows()]
+    # 상위 SHOW개 업종의 후보 종목 (업종 순위 순서). 매매 대상은 상위 K개 업종의 1위 종목뿐이다.
+    cands = {s: [stock(t) for t in d[d.sec == s].sort_values("score", ascending=False).index[:N_CAND]] for s in show_secs}
     lg = led.copy()
     lg["date"] = pd.to_datetime(lg["date"]).dt.strftime("%Y-%m-%d")
     perf = None
@@ -275,7 +282,7 @@ def main():
         ledger=dict(start=lg.date.iloc[0] if len(lg) else None, perf=perf,
                     series=[[a_, ss.fnum(b_, 4), ss.fnum(c_, 4), ss.fnum(g_, 4), int(bool(h_))] for a_, b_, c_, g_, h_ in
                             zip(lg.date, lg.nav, lg.nav_kospi, lg.nav_kospi_gated, lg.active)]),
-        params=dict(k=K, F_min=F_MIN, M_min=M_MIN, w_cons=W_CONS, min_sec=MIN_SEC, cost=COST),
+        params=dict(k=K, show=SHOW, n_cand=N_CAND, F_min=F_MIN, M_min=M_MIN, w_cons=W_CONS, min_sec=MIN_SEC, cost=COST),
         backtest=BACKTEST,
     )
     ss.atomic_write(OUT_JSON, json.dumps(out, ensure_ascii=False, separators=(",", ":")))

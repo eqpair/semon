@@ -45,7 +45,7 @@ S3_KEY        = "rrg_latest.json"
 REPORT_PATH   = Path("/home/ubuntu/semon/docs/data/eqai_report.json")
 STOCK_MAP_PATH = Path("/home/ubuntu/semon/stock_map.json")
 
-# 국내 컨텍스트가 만든 종목 후보 코드 (top_picks는 이 안에서만 허용; 비어 있으면 RRG lagging 필터로 폴백)
+# 국내 컨텍스트가 만든 종목 후보 코드 — 상위 3개 업종의 후보 (top_picks는 이 안에서만 허용; 비어 있으면 RRG lagging 필터로 폴백)
 _CANDIDATE_CODES: set = set()
 
 # 종목명→코드 정답표 (Claude가 생성한 코드의 hallucination 교정용)
@@ -249,14 +249,15 @@ def claude_analyze(news_data: dict, rrg_data: dict) -> dict:
 === RRG 섹터 지표 (참고) ===
 {rrg_text}
 
-[종합 판단 원칙 — 글로벌에서 국내로, 국내에서 종목으로 / 매우 중요]
+[종합 판단 원칙 — 글로벌 → 국내 시장 → 업종 → 종목 순서 / 매우 중요]
 {final_check}
 - korea_impact의 positive/negative 요인은 반드시 위 글로벌 매크로·뉴스에서 직접 도출하세요. 각 요인은 "[글로벌 원인] → [국내 영향]" 형태로 인과를 드러내세요. (예: "필라델피아반도체 +2%·엔비디아 가이던스 상향 → 국내 반도체 투자심리 개선")
-- top_picks는 반드시 위 '종목 후보'(Picks 이번 달 포트폴리오) 목록 안에서만 고르세요. 주식 비중 70% 이상이면 3~6종목, 30~70%면 3~4종목, 30% 이하면 2~3종목입니다. 목록 밖 종목은 시스템이 자동 제외합니다.
-- 'Focus 2' 블록이 있으면 그 두 종목을 top_picks의 맨 앞에 두세요(목록 밖 제한의 예외). 실제 매매 후보는 이 두 종목입니다. 상태가 보유 중이거나 조건 충족이면 각 reason에 선정 업종 순위, Score와 업종 내 종합, 목표가 상향·하향 건수를 숫자로 쓰고 끝에 리스크: …를 붙이세요. 상태가 대기이면 reason은 대기 — 로 시작하고 끝에 전환 조건: Fundamentals 기준 이상과 Momentum 기준 이상(현재 값과 기준을 숫자로)을 쓰세요. 단, 출력의 어떤 필드에도 Focus 2 또는 Focus라는 이름을 쓰지 마세요. 이 두 종목의 reason은 선정 업종 1위·2위처럼 이름 없이 쓰고, 선정 규칙이나 상태를 따로 설명하지 마세요.
-- top_picks의 각 pick reason은 세 층을 한 문장에 엮으세요: (1) 글로벌→국내 판단(korea_impact의 어느 요인에서 파생됐는지), (2) 국내 Market Regime(Risk-On/Off)과 Sector Momentum 순위, (3) 종목 근거 두 가지 이상(Quality·Trend·Low Vol 점수, 오늘 순위, 52주 고점 대비, 수급 중). 많이 떨어져 반등 여력이 있다, 되돌림이 충분하다, 낙폭 과대처럼 하락폭 자체를 근거로 쓰지 마세요 — 검증에서 오르지 않은 종목은 이후에도 덜 올랐습니다. RRG 사분면은 근거로 쓰지 마세요.
-- 종목 후보는 Picks Composite 점수 순입니다(Quality: 흑자 여부·이익수익률·EPS 증가·외국인+기관 순매수·Sector Momentum / Trend: 52주 고점 근접·최근 1개월 급등 회피 / Low Vol: 낮은 변동성). 2011~2026 검증에서 Risk-On 구간의 Quality·Trend 상위 종목이 이후 60일 가장 많이 올랐고, 최근 1~3개월 급등·거래량 급증 종목은 오히려 덜 올랐습니다. 특별한 이유가 없으면 순위 상위 종목을 우선하세요.
-- Market Regime Filter(Equity Exposure, 주식 비중 0~100%) 판정을 모든 결론의 전제로 삼으세요. Risk-Off(주식 비중 30% 이하)일 때: 결론은 현금(단기채) 비중 유지와 신규 매수 보류입니다. 매수, 비중 확대, 선별 접근, 방어주로 대응 같은 표현을 쓰지 말고, top_picks는 주식 비중이 올라갈 때 먼저 늘릴 대기 명단(watchlist)으로 쓰세요. 각 pick reason은 대기 — 로 시작하고 끝에 전환 조건: …과 리스크: …를 따옴표 없이 붙이세요. Neutral(30~70%)일 때: 권장 배분 비율 안에서만 보유하고 분할로 접근한다고 쓰고, 비중을 더 늘릴 조건을 함께 쓰세요. Risk-On(70% 이상)일 때: 권장 배분(코스피 200 ETF와 Picks 종목 반반)을 전제로 Sector Momentum 상위이면서 Quality와 Trend 점수가 함께 높은 종목 위주로 쓰세요. 모든 경우 strategy_brief에 현재 주식 비중(%)과 권장 배분을 숫자로 밝히고, 하루 급반등만으로 국면 전환을 단정하지 마세요. 각 pick reason 끝에는 리스크: …를 붙이세요.
+- 판단은 시장 → 업종 → 종목 순서로 쓰세요. strategy_brief와 strategy_points에는 종목보다 먼저 업종 판단을 쓰세요: 위 '업종 순위'의 상위 3개 업종이 무엇이고 왜 앞서는지(6개월 상대강도와 업종 이익 증가율 숫자), 그것이 글로벌 요인과 어떻게 이어지거나 엇갈리는지. 주식 비중 30% 이하일 때는 이 업종들을 '비중이 올라갈 때 먼저 볼 업종'으로 쓰세요.
+- top_picks는 반드시 위 '종목 후보' 표(업종 순위 상위 3개 업종, 업종당 5종목) 안에서만 고르세요. pick의 sector에는 그 표의 업종 이름을 그대로 쓰세요. 구분이 '매매 대상'(보유 중이면 '보유')인 두 종목을 맨 앞에 두고, 이어서 업종 순위 순서로 업종마다 1~2종목을 더해 모두 4~6종목으로 쓰세요. 목록 밖 종목은 시스템이 자동 제외합니다.
+- 구분이 '매매 대상' 또는 '보유'인 두 종목이 실제 매매 후보입니다. 상태가 보유 중이거나 조건 충족이면 각 reason에 업종 순위, Score와 업종 내 종합, 목표가 상향·하향 건수를 숫자로 쓰고 끝에 리스크: …를 붙이세요. 상태가 대기이면 reason은 대기 — 로 시작하고 끝에 전환 조건: Fundamentals 기준 이상과 Momentum 기준 이상(현재 값과 기준을 숫자로)을 쓰세요. 나머지 종목은 매매 대상이 아니라 같은 업종의 차순위 후보이므로 reason에 업종 내 순위(예: 업종 내 2위)를 밝히세요. 단, 출력의 어떤 필드에도 Focus 2 또는 Focus라는 이름을 쓰지 말고, 선정 규칙이나 상태를 따로 설명하지 마세요.
+- top_picks의 각 pick reason은 세 층을 한 문장에 엮으세요: (1) 글로벌→국내 판단(korea_impact의 어느 요인에서 파생됐는지), (2) 시장 판정(Risk-On/Off)과 그 종목이 속한 업종의 순위, (3) 종목 근거 두 가지 이상(Score, 업종 내 종합, Quality·Trend·Low Vol, 목표가 상향·하향 건수, 52주 고점 대비 중). 많이 떨어져 반등 여력이 있다, 되돌림이 충분하다, 낙폭 과대처럼 하락폭 자체를 근거로 쓰지 마세요 — 검증에서 오르지 않은 종목은 이후에도 덜 올랐습니다. RRG 사분면은 근거로 쓰지 마세요.
+- 종목 후보는 업종 안에서 Score 순입니다(Score = 업종 내 종합 ½ + 목표가 상향 우위 ½. 업종 내 종합은 Quality: 흑자 여부·이익수익률·EPS 증가·외국인+기관 순매수 / Trend: 52주 고점 근접·최근 1개월 급등 회피 / Low Vol: 낮은 변동성). 2012~2026 검증에서 목표가 상향 상위 20%가 하위 20%보다 이후 60일 수익이 2.7~3.5%p 높았고, 최근 1~3개월 급등·거래량 급증 종목은 오히려 덜 올랐습니다. 특별한 이유가 없으면 업종 내 순위 상위 종목을 우선하세요.
+- 시장 판정(Equity Exposure, 주식 비중 0~100%)을 모든 결론의 전제로 삼으세요. Risk-Off(주식 비중 30% 이하)일 때: 결론은 현금 비중 유지와 신규 매수 보류입니다. 매수, 비중 확대, 선별 접근, 방어주로 대응 같은 표현을 쓰지 말고, top_picks는 주식 비중이 올라갈 때 먼저 볼 대기 명단(watchlist)으로 쓰세요. 각 pick reason은 대기 — 로 시작하고 끝에 전환 조건: …과 리스크: …를 따옴표 없이 붙이세요. Neutral(30~70%)일 때: 주식 비중 범위 안에서만 보유하고 분할로 접근한다고 쓰고, 비중을 더 늘릴 조건을 함께 쓰세요. Risk-On(70% 이상)일 때: 업종 순위 상위 업종의 Score 상위 종목 위주로 쓰세요. 모든 경우 strategy_brief에 현재 주식 비중(%)을 숫자로 밝히고, 하루 급반등만으로 국면 전환을 단정하지 마세요. 지수 ETF 보유 비중이나 여러 종목에 나눠 담는 분산 포트폴리오 배분은 권하지 마세요. 각 pick reason 끝에는 리스크: …를 붙이세요.
 - 수치는 위에 제공된 데이터와 뉴스 본문에 있는 것만 인용하세요. 금액 단위(억·조)를 그대로 옮기고 임의로 환산하지 마세요. 종목별 외국인·기관 매매 금액은 종목 후보 표에 수급 열이 있을 때만 언급하세요.
 - RRG 사분면과 최근 수익률·상승 종목 비율이 엇갈리면(예: RRG leading인데 5일 수익률이 크게 마이너스) 최근 데이터를 우선하고, 그 엇갈림을 판단에 반영하세요.
 - summary는 "글로벌 환경 → 국내 시장 한 줄 판단 → 핵심 진입 아이디어" 순서의 한 흐름으로 쓰세요.
@@ -557,27 +558,29 @@ def _parse_xml_response(text: str, rrg_data: dict) -> dict:
         })
     # lagging 제외로 종목이 0개가 된 섹터는 top_picks에서 제거
     top_picks = [tp for tp in top_picks_raw.values() if tp.get("stocks")]
-    # Focus 2(focus.py) 종목은 Focus가 고른 업종으로 묶어 Focus 업종 순위대로 맨 앞에 — 실제 매매 후보 (_focus_v2)
-    _focus = _focus_codes()            # {code: (업종, 순서)}
+    # 선정 엔진(focus.py)의 업종으로 묶어 업종 순위대로 — 업종 안에서는 매매 대상 먼저, 그다음 업종 내 순위 (_sector_first)
+    _eng = _engine_map()               # {code: (업종, 업종 순위, 업종 내 순서, 매매 대상 여부)}
     fgroups, rest = {}, []
     for tp in top_picks:
         keep = []
         for st in tp["stocks"]:
-            st["focus"] = st.get("code") in _focus
-            if st["focus"]:
-                sec, order = _focus[st["code"]]
-                g = fgroups.setdefault(sec, {"sector": sec, "rrg_quadrant": "", "reason": "", "stocks": [], "_o": order})
+            e = _eng.get(st.get("code"))
+            st["focus"] = bool(e and e[3])     # 페이지의 '매매 대상' 표시
+            if e:
+                sec, srank, order, _t = e
+                st["_o"] = (0 if _t else 1, order)
+                g = fgroups.setdefault(sec, {"sector": sec, "rrg_quadrant": "", "reason": "", "stocks": [], "_o": srank,
+                                             "sector_rank": srank})
                 if tp.get("sector") == sec:
                     g["rrg_quadrant"], g["reason"] = tp.get("rrg_quadrant", ""), tp.get("reason", "")
-                g["stocks"].append(st)
+                if st.get("code") not in {x.get("code") for x in g["stocks"]}:
+                    g["stocks"].append(st)
             else:
                 keep.append(st)
         if keep:
             rest.append(dict(tp, stocks=keep))
-    for tp in list(rest):              # 일반 종목이 Focus 업종과 같으면 그 묶음 뒤에
-        if tp.get("sector") in fgroups:
-            fgroups[tp["sector"]]["stocks"] += tp["stocks"]
-            rest.remove(tp)
+    for g in fgroups.values():
+        g["stocks"] = [{k: v for k, v in st.items() if k != "_o"} for st in sorted(g["stocks"], key=lambda x: x["_o"])]
     top_picks = [{k: v for k, v in g.items() if k != "_o"} for g in sorted(fgroups.values(), key=lambda g: g["_o"])] + rest
 
     return {
@@ -602,14 +605,25 @@ def _parse_xml_response(text: str, rrg_data: dict) -> dict:
 
 
 
-def _focus_codes() -> dict:
-    """docs/data/focus.json의 Focus 2 종목 {코드: (업종, 순서)} (보유 중이면 보유 종목, 아니면 후보)."""
+def _engine_map() -> dict:
+    """docs/data/focus.json의 후보 종목 {코드: (업종, 업종 순위, 업종 내 순서, 매매 대상 여부)}.
+    매매 대상 = 보유 중이면 보유 종목, 아니면 상위 2개 업종의 1위 종목."""
     try:
         j = json.loads((Path(__file__).resolve().parent / "docs" / "data" / "focus.json").read_text(encoding="utf-8"))
+        rank = {x["s"]: x.get("rank", 99) for x in (j.get("sectors_all") or j.get("sectors") or [])}
         lst = j.get("holdings") if j.get("status") == "hold" else j.get("picks")
-        return {x["t"]: (x.get("s") or "Focus", i) for i, x in enumerate(lst or []) if x.get("t")}
+        trade = {x["t"] for x in (lst or []) if x.get("t")}
+        out = {}
+        for sec, xs in (j.get("candidates") or {}).items():
+            for i, x in enumerate(xs):
+                out[x["t"]] = (sec, rank.get(sec, 99), i, x["t"] in trade)
+        for i, x in enumerate(lst or []):     # 후보 표 밖의 보유 종목(업종 순위가 밀린 경우)
+            if x.get("t") and x["t"] not in out:
+                sec = x.get("s") or "보유"
+                out[x["t"]] = (sec, rank.get(sec, 99), i, True)
+        return out
     except Exception as e:
-        logger.warning(f"focus.json 읽기 실패(Focus 표시 생략): {e}")
+        logger.warning(f"focus.json 읽기 실패(업종 묶음 생략): {e}")
         return {}
 
 
@@ -859,7 +873,7 @@ def _timeline_rules(session: str, asof: str, now=None, macro=None) -> str:
         return head + f"""- 지금은 {T} {hm}, {T} 한국장이 열려 있는 장중입니다.
 - 실제 시간 순서: (1) {K} 한국장 마감 → (2) {U} → (3) {T} 한국장 개장(09:00) → (4) 지금.
 - 코스피·코스닥·니케이·항셍 등락률은 {T} 장중 값입니다. {US}에 대한 실제 반응으로 서술할 수 있지만, 반드시 {T} {hm} 장중 기준임을 밝히고 마감 결과처럼 단정하지 마세요.
-- 그 밖의 국내 데이터(국면·시장 폭·수급·Sector Momentum·종목 점수)는 {K} 장 마감 기준으로 {US} '이전' 값입니다. {T} 장중 수급이나 {T}의 반응처럼 쓰지 말고, 인용할 때 {K} 기준임을 밝히세요.
+- 그 밖의 국내 데이터(국면·시장 폭·수급·업종 순위·종목 점수)는 {K} 장 마감 기준으로 {US} '이전' 값입니다. {T} 장중 수급이나 {T}의 반응처럼 쓰지 말고, 인용할 때 {K} 기준임을 밝히세요.
 - 전개 순서: ① {US} → ② {T} 장중 국내 시장의 현재 반응(개장 전 예상과 같은지 다른지) → ③ {T} 마감까지 확인할 포인트와 대응. 아래 지시문의 '오늘 국내 시장이 어떻게 전개될지'는 이 회차에서 '{T} 지금까지 어떻게 전개됐고 남은 장에서 무엇을 볼지'로 읽으세요."""
     us_line = (f"- 매크로 표의 미국 지수는 {U}의 시세입니다. {T} 한국장 마감 '이후'의 움직임이므로 {T} 한국장의 원인으로 쓰지 말고, {NK} 한국장에 줄 영향으로만 쓰세요(마감 전이라 단정 금지)."
                if c["us_live"] else
