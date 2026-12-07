@@ -485,6 +485,8 @@
                 if (!res.ok) return
                 const live = await res.json()
                 if (!live || !live.macro || !eqaiData || !eqaiData.macro) return
+                // 실시간 시세가 리포트보다 오래됐으면(주말 등) 리포트 값을 그대로 둔다
+                if (live.generated_at && eqaiData.generated_at && live.generated_at < eqaiData.generated_at) return
                 for (const [name, d] of Object.entries(live.macro)) {
                     if (eqaiData.macro[name]) {
                         eqaiData.macro[name].price = d.price
