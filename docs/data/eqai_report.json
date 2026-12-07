@@ -1,208 +1,207 @@
 {
-  "generated_at": "2026-12-07 07:02:36",
+  "generated_at": "2026-12-08 07:02:39",
   "edition": "pre",
   "edition_label": "개장 전 전망",
-  "domestic_asof": "2026-12-04",
+  "domestic_asof": "2026-12-07",
   "macro": {
     "S&P500": {
-      "price": 7297.07,
-      "change": -1.47,
-      "date": "2026-12-04",
-      "reason": "기술주와 AI 관련주 약세가 지수를 끌어내렸습니다. 엔비디아 수출 조사 보도와 브로드컴 실적 앞둔 경계가 배경으로 거론되나, 본문에서 단일 원인은 확인되지 않았습니다.",
+      "price": 7222.54,
+      "change": -1.02,
+      "date": "2026-12-07",
+      "reason": "엔비디아가 10-Q 제출 지연과 중국 연계 의혹 증언으로 약 5.7% 하락하고, 테슬라가 스페이스X 합병 논의 중단으로 10.36% 급락하며 지수를 끌어내렸습니다. 필요 시 방어 업종 강세는 하락폭을 일부 제한했습니다.",
       "drivers": [
-        "필라델피아반도체 -6.40%",
-        "엔비디아 수출 조사·브로드컴 실적 경계(배경)"
+        "NVDA 약 -5.7% (10-Q 지연·의회 증언)",
+        "TSLA -10.36% (합병 논의 중단)",
+        "현지 9일(수) FOMC 금리 인상 경계"
       ]
     },
     "NASDAQ": {
-      "price": 24186.78,
-      "change": -2.37,
-      "date": "2026-12-04",
-      "reason": "반도체 급락이 낙폭을 키웠고 S&P500(-1.47%)보다 하락폭이 컸습니다. 기술주 비중이 높은 구조가 반영됐습니다.",
+      "price": 23826.04,
+      "change": -1.49,
+      "date": "2026-12-07",
+      "reason": "엔비디아·테슬라 등 대형 기술주가 약세를 주도해 하락폭이 S&P500보다 컸습니다. 투자자 매체는 나스닥이 약세 신호에 근접했다고 전했습니다. 메타는 기술주 약세 속에서도 선방했습니다.",
       "drivers": [
-        "반도체 -6.40%",
-        "AI 트레이드 경계 심리"
+        "NVDA 약세·TSLA -10.36%",
+        "기술주 중 메타만 상대적 강세"
       ]
     },
     "DOW": {
-      "price": 50760.79,
-      "change": -0.77,
-      "date": "2026-12-04",
-      "reason": "-0.77%로 나스닥보다 낙폭이 작았습니다. 직접 촉매는 확인되지 않아 기술주 약세 동조로 봅니다.",
+      "price": 50420.61,
+      "change": -0.67,
+      "date": "2026-12-07",
+      "reason": "-0.67%로 나스닥보다 낙폭이 작았습니다. 기술주 비중이 낮은 지수 구성과 엔비디아 약세, 긴축 경계가 함께 작용한 것으로 보이며, 별도 직접 촉매는 뉴스에서 확인되지 않았습니다.",
       "drivers": [
-        "기술주 약세 동조"
+        "엔비디아 약세",
+        "금리 인상 경계"
       ]
     },
     "VIX": {
-      "price": 21.67,
-      "change": 17.39,
-      "date": "2026-12-04",
-      "reason": "주식 급락에 따라 변동성 지수가 +17.39% 올라 21.67이 됐습니다. 위험회피 심리가 커진 결과입니다.",
+      "price": 23.26,
+      "change": 7.34,
+      "date": "2026-12-07",
+      "reason": "증시 하락과 반도체·대형 기술주 급락으로 변동성 방어 수요가 늘어 23.26(+7.34%)으로 올랐습니다. 현지 9일(수) FOMC 직전의 불확실성도 반영됐습니다.",
       "drivers": [
-        "S&P500 -1.47%",
-        "NASDAQ -2.37%"
+        "필라델피아반도체 -3.96%",
+        "FOMC 금리 인상 경계"
       ]
     },
     "필라델피아반도체": {
-      "price": 9362.48,
-      "change": -6.4,
-      "date": "2026-12-04",
-      "reason": "-6.40% 급락의 단일 촉매는 본문에서 확인되지 않았습니다. 엔비디아 중국 수출 조사와 의회·CIA 우려, 브로드컴 실적 앞둔 AI 트레이드 점검, AI 혼란에 대비한 헤지펀드의 장기 옵션 포지션이 연관 이슈입니다.",
+      "price": 8991.85,
+      "change": -3.96,
+      "date": "2026-12-07",
+      "reason": "엔비디아 10-Q 제출 지연과 의회 증언 논란(중국 판매 차단 시점을 둘러싼 법무 책임자와 젠슨 황 CEO의 진술 불일치)으로 -3.96% 급락했습니다. 마이크론은 번스타인의 투자의견 하향(Outperform→Market Perform)과 다음 주 실적 부담이 겹쳤고, AMD도 중국 관련 점검 대상입니다.",
       "drivers": [
-        "엔비디아 수출 조사·CIA 우려",
-        "브로드컴 실적 경계",
-        "헤지펀드 AI 혼란 대비 옵션 포지션"
+        "NVDA 10-Q 지연·의회 증언 논란",
+        "마이크론 번스타인 투자의견 하향",
+        "AMD 중국 사업 점검"
       ]
     },
     "러셀2000": {
-      "price": 2772.91,
-      "change": -0.21,
-      "date": "2026-12-04",
-      "reason": "-0.21%로 소폭 하락했습니다. 하락이 대형 기술주와 반도체에 집중됐고 중소형주는 상대적으로 덜 흔들렸습니다.",
+      "price": 2725.26,
+      "change": -1.72,
+      "date": "2026-12-07",
+      "reason": "-1.72%로 대형주보다 낙폭이 컸습니다. 긴축 경계가 중소형주에 부담이 된 흐름으로 해석되나 직접 촉매는 뉴스에서 확인되지 않습니다. 주택 건설사 토llBrothers는 정규장 마감 후 가이던스 부진으로 -7.5%를 기록했습니다.",
       "drivers": [
-        "대형 기술주 중심 조정"
+        "금리 인상 경계 (직접 촉매는 불명확)",
+        "위험자산 회피 확산"
       ]
     },
     "영국FTSE": {
-      "price": 10976.26,
-      "change": 0.46,
-      "date": "2026-12-04",
-      "reason": "4일(금) 유럽장 시세로 5일(토) 새벽 마감한 미국장 마감 전에 끝났습니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "price": 10976.93,
+      "change": 0.01,
+      "date": "2026-12-07",
+      "reason": "+0.01%로 사실상 보합이며 직접 촉매는 확인되지 않았습니다. 미국장 마감 전에 끝난 시세입니다.",
       "drivers": [
         "직접 촉매 확인 안 됨"
       ]
     },
     "독일DAX": {
-      "price": 25917.05,
-      "change": 0.4,
-      "date": "2026-12-04",
-      "reason": "4일(금) 유럽장 시세로 미국장 급락 이전 값입니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "price": 25799.36,
+      "change": -0.45,
+      "date": "2026-12-07",
+      "reason": "-0.45%로 하락했으나 뉴스 본문에서 직접 촉매는 확인되지 않았습니다. 미국장 마감 전에 끝난 시세라 원인을 추정하지 않습니다.",
       "drivers": [
         "직접 촉매 확인 안 됨"
       ]
     },
     "니케이": {
-      "price": 59944.73,
-      "change": -2.7,
-      "date": "2026-12-04",
-      "reason": "4일(금) 아시아장 시세로 5일(토) 새벽 마감한 미국장보다 먼저 끝났습니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "price": 59623.36,
+      "change": -0.54,
+      "date": "2026-12-07",
+      "reason": "-0.54%로 하락했으나 뉴스 본문에서 직접 촉매는 확인되지 않았습니다. 8일(화) 새벽 마감한 미국장보다 먼저 끝난 시세이므로 원인을 추정하지 않습니다.",
       "drivers": [
         "직접 촉매 확인 안 됨"
       ]
     },
     "항셍": {
-      "price": 22272.52,
-      "change": -1.17,
-      "date": "2026-12-04",
-      "reason": "4일(금) 아시아장 시세로 미국장 결과가 반영되지 않았습니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "price": 22351.86,
+      "change": 0.36,
+      "date": "2026-12-07",
+      "reason": "+0.36%로 소폭 올랐으나 뉴스 본문에서 직접 촉매는 확인되지 않았습니다. 8일(화) 새벽 마감한 미국장보다 먼저 끝난 시세입니다.",
       "drivers": [
         "직접 촉매 확인 안 됨"
       ]
     },
     "달러인덱스": {
-      "price": 104.9,
-      "change": -0.13,
-      "date": "2026-12-04",
-      "reason": "-0.13%의 소폭 하락입니다. 직접 촉매 없음 — 금리 전망 혼조와 위험회피 흐름 동조입니다.",
+      "price": 104.65,
+      "change": -0.24,
+      "date": "2026-12-07",
+      "reason": "104.65(-0.24%)로 소폭 약세입니다. 뉴스에 직접 근거는 없으며 원달러 하락, 금 상승과 같은 방향의 움직임입니다.",
       "drivers": [
-        "직접 촉매 없음"
+        "직접 촉매 없음 — 원달러·금 흐름과 동조"
       ]
     },
     "국채2Y": {
-      "price": 4.22,
-      "change": 0.12,
-      "date": "2026-12-04",
-      "reason": "2년물 금리가 4.22%로 소폭 올랐습니다. 약한 고용지표에도 연준이 금리를 올릴 수 있다는 전망(Bloomberg)이 단기금리를 지지했습니다.",
+      "price": 4.23,
+      "change": 0.33,
+      "date": "2026-12-07",
+      "reason": "현지 9일(수) FOMC에서 0.25%p 인상이 시장에 전부 반영됐고 2027년 초 추가 인상 기대도 이어져 4.23%(+0.33%)로 소폭 올랐습니다.",
       "drivers": [
-        "연준 금리 인상 전망 우세",
-        "트럼프 대폭 인하 압박과의 엇갈림"
+        "FOMC 0.25%p 인상 전부 반영",
+        "2027년 초 추가 인상 기대"
       ]
     },
     "국채10Y": {
-      "price": 5.02,
-      "change": -1.06,
-      "date": "2026-12-04",
-      "reason": "10년물 금리는 5.02%로 -1.06% 내렸으나 여전히 높은 수준입니다. 본문에 직접 근거가 없어 주식 급락 국면의 위험회피 동조로 보며 근거는 약합니다.",
+      "price": 5.0,
+      "change": -0.36,
+      "date": "2026-12-07",
+      "reason": "5.0%(-0.36%)로 소폭 내렸습니다. 직접 촉매는 뉴스에서 확인되지 않으며, 증시 급락에 따른 위험회피가 장기물 일부 수요로 이어졌을 가능성이 있으나 근거는 약합니다.",
       "drivers": [
-        "직접 촉매 확인 안 됨",
-        "주식 급락 동조(근거 약함)"
+        "직접 촉매 없음 — 위험회피 흐름 동조 가능성"
       ]
     },
     "코스피": {
-      "price": 5241.55,
+      "price": 5223.94,
       "change": 0.0,
-      "reason": "5일(토) 새벽 마감한 미국장에서 필라델피아반도체 -6.40%, 나스닥 -2.37% 급락이 나와 7일(월) 한국장은 반도체 대형주 중심으로 하락 출발할 가능성이 큽니다.",
+      "reason": "8일(화) 한국장은 필라델피아반도체 -3.96%와 엔비디아 약세, 노무라의 삼성전자 목표가 하향(67만원→59만원)이 겹쳐 삼성전자·SK하이닉스 중심의 하락 출발 가능성이 큽니다. 외국인 매도 전환 여부를 확인해야 합니다.",
       "drivers": [
-        "필라델피아반도체 -6.40%",
-        "VIX +17.39% (21.67)"
+        "필라델피아반도체 -3.96%·엔비디아 약 -5.7%",
+        "노무라 삼성전자 목표가 67만원→59만원",
+        "현지 9일(수) FOMC 금리 인상 경계"
       ]
     },
     "코스닥": {
-      "price": 711.39,
+      "price": 707.27,
       "change": 0.0,
-      "reason": "나스닥 -2.37%로 성장주 투자심리가 위축돼 7일(월) 하락 출발 가능성이 있습니다. 러셀2000은 -0.21%에 그쳐 중소형주 낙폭은 상대적으로 작았습니다.",
+      "reason": "나스닥 -1.49%와 러셀2000 -1.72%로 위험자산 회피가 확산돼 8일(화) 한국장에서 중소형 성장주에 부담이 될 전망입니다. 7일(월) 기준 외국인 -866억·기관 -1,428억 순매도가 출발 조건입니다.",
       "drivers": [
-        "NASDAQ -2.37%",
-        "러셀2000 -0.21%"
+        "러셀2000 -1.72%",
+        "나스닥 -1.49%·VIX +7.34%"
       ]
     },
     "금": {
-      "price": 3783.3,
-      "change": 0.33,
-      "date": "2026-12-04",
-      "reason": "+0.33% 소폭 상승했습니다. 직접 촉매 없음 — 주식 급락과 VIX 상승에 따른 위험회피 동조입니다.",
+      "price": 3802.7,
+      "change": 0.51,
+      "date": "2026-12-07",
+      "reason": "+0.51%로 상승했습니다. 직접 촉매는 뉴스에서 확인되지 않으며, 증시 급락과 VIX 상승 국면의 안전자산 선호와 동조한 것으로 보입니다.",
       "drivers": [
-        "위험회피 동조"
+        "직접 촉매 없음 — 위험회피 동조",
+        "달러 약세"
       ]
     },
     "WTI유가": {
-      "price": 83.15,
-      "change": -1.43,
-      "date": "2026-12-04",
-      "reason": "-1.43%로 하락했습니다. 직접 촉매 없음 — 주식 급락에 따른 성장 우려 동조이며 이스라엘 정권 교체 뉴스의 영향은 본문에서 확인되지 않았습니다.",
+      "price": 81.2,
+      "change": -2.35,
+      "date": "2026-12-07",
+      "reason": "-2.35%로 하락했으나 뉴스 본문에서 직접 촉매는 확인되지 않았습니다. 증시 급락에 따른 위험자산 약세와 같은 방향입니다.",
       "drivers": [
-        "직접 촉매 없음",
-        "위험회피 동조"
+        "직접 촉매 없음 — 위험자산 약세 동조"
       ]
     },
     "원달러": {
-      "price": 1318.08,
-      "change": 0.13,
-      "date": "2026-12-07",
-      "reason": "1318.08원으로 +0.13% 소폭 올랐습니다. 직접 촉매 없음 — 위험회피 분위기에 동조했습니다.",
+      "price": 1312.1,
+      "change": -0.33,
+      "date": "2026-12-08",
+      "reason": "1312.1원(-0.33%)으로 하락했으며 달러인덱스 -0.24%와 같은 방향입니다. 뉴스에는 별도의 직접 촉매가 없습니다.",
       "drivers": [
-        "위험회피 동조"
+        "직접 촉매 없음 — 달러 약세 동조"
       ]
     },
     "알루미늄": {
-      "price": 2879.25,
-      "change": -1.85,
-      "date": "2026-12-04",
-      "reason": "-1.85% 하락했습니다. 직접 촉매 없음 — 경기민감 원자재의 약세 동조입니다.",
+      "price": 2779.0,
+      "change": -5.13,
+      "date": "2026-12-07",
+      "reason": "-5.13%로 큰 폭 하락했으나 뉴스 본문에 관련 근거가 없어 원인은 확인되지 않았습니다. 위험자산 약세 흐름과 같은 방향이라는 정도만 말할 수 있습니다.",
       "drivers": [
-        "직접 촉매 없음"
+        "직접 촉매 확인 안 됨"
       ]
     },
     "구리": {
-      "price": 5.66,
-      "change": 0.67,
-      "date": "2026-12-04",
-      "reason": "+0.67% 상승해 알루미늄과 엇갈렸습니다. 직접 촉매 없음이며 근거는 약합니다.",
+      "price": 5.57,
+      "change": -0.05,
+      "date": "2026-12-07",
+      "reason": "-0.05%로 사실상 보합이며 직접 촉매는 확인되지 않았습니다. 증시 급락과 달리 구리는 큰 반응이 없었습니다.",
       "drivers": [
-        "직접 촉매 없음"
+        "직접 촉매 없음 — 보합"
       ]
     }
   },
   "sector_rrg": {
     "전기전자": {
-      "rs_ratio": 95.327,
-      "rs_momentum": 97.537,
-      "quadrant": "lagging",
+      "rs_ratio": 97.404,
+      "rs_momentum": 100.012,
+      "quadrant": "improving",
       "tail": [
-        {
-          "rs_ratio": 104.327,
-          "rs_momentum": 105.49
-        },
         {
           "rs_ratio": 104.539,
           "rs_momentum": 105.358
@@ -358,22 +357,22 @@
         {
           "rs_ratio": 93.403,
           "rs_momentum": 99.48
+        },
+        {
+          "rs_ratio": 94.245,
+          "rs_momentum": 100.671
         }
       ],
-      "sector_ret_5d": 9.54,
+      "sector_ret_5d": -1.19,
       "improving_count": 6,
       "watch_count": 1,
       "total": 124
     },
     "기계·장비": {
-      "rs_ratio": 96.975,
-      "rs_momentum": 97.842,
-      "quadrant": "lagging",
+      "rs_ratio": 99.696,
+      "rs_momentum": 100.913,
+      "quadrant": "improving",
       "tail": [
-        {
-          "rs_ratio": 106.932,
-          "rs_momentum": 102.686
-        },
         {
           "rs_ratio": 108.167,
           "rs_momentum": 103.68
@@ -529,193 +528,22 @@
         {
           "rs_ratio": 95.13,
           "rs_momentum": 99.821
+        },
+        {
+          "rs_ratio": 96.473,
+          "rs_momentum": 101.572
         }
       ],
-      "sector_ret_5d": 5.23,
-      "improving_count": 3,
-      "watch_count": 1,
-      "total": 71
-    },
-    "화학": {
-      "rs_ratio": 99.199,
-      "rs_momentum": 97.208,
-      "quadrant": "lagging",
-      "tail": [
-        {
-          "rs_ratio": 102.523,
-          "rs_momentum": 97.734
-        },
-        {
-          "rs_ratio": 104.206,
-          "rs_momentum": 99.556
-        },
-        {
-          "rs_ratio": 105.196,
-          "rs_momentum": 100.676
-        },
-        {
-          "rs_ratio": 106.649,
-          "rs_momentum": 102.186
-        },
-        {
-          "rs_ratio": 107.701,
-          "rs_momentum": 103.299
-        },
-        {
-          "rs_ratio": 108.892,
-          "rs_momentum": 104.51
-        },
-        {
-          "rs_ratio": 110.953,
-          "rs_momentum": 106.518
-        },
-        {
-          "rs_ratio": 111.575,
-          "rs_momentum": 107.128
-        },
-        {
-          "rs_ratio": 112.186,
-          "rs_momentum": 107.689
-        },
-        {
-          "rs_ratio": 112.066,
-          "rs_momentum": 107.522
-        },
-        {
-          "rs_ratio": 111.532,
-          "rs_momentum": 106.94
-        },
-        {
-          "rs_ratio": 110.456,
-          "rs_momentum": 105.832
-        },
-        {
-          "rs_ratio": 109.07,
-          "rs_momentum": 104.436
-        },
-        {
-          "rs_ratio": 105.825,
-          "rs_momentum": 101.713
-        },
-        {
-          "rs_ratio": 100.095,
-          "rs_momentum": 96.992
-        },
-        {
-          "rs_ratio": 104.987,
-          "rs_momentum": 101.267
-        },
-        {
-          "rs_ratio": 103.607,
-          "rs_momentum": 99.593
-        },
-        {
-          "rs_ratio": 101.613,
-          "rs_momentum": 97.745
-        },
-        {
-          "rs_ratio": 100.606,
-          "rs_momentum": 96.969
-        },
-        {
-          "rs_ratio": 99.311,
-          "rs_momentum": 95.94
-        },
-        {
-          "rs_ratio": 99.261,
-          "rs_momentum": 96.448
-        },
-        {
-          "rs_ratio": 99.207,
-          "rs_momentum": 96.166
-        },
-        {
-          "rs_ratio": 98.788,
-          "rs_momentum": 95.881
-        },
-        {
-          "rs_ratio": 98.724,
-          "rs_momentum": 96.285
-        },
-        {
-          "rs_ratio": 98.999,
-          "rs_momentum": 96.587
-        },
-        {
-          "rs_ratio": 95.292,
-          "rs_momentum": 94.263
-        },
-        {
-          "rs_ratio": 99.938,
-          "rs_momentum": 97.587
-        },
-        {
-          "rs_ratio": 100.308,
-          "rs_momentum": 98.009
-        },
-        {
-          "rs_ratio": 100.875,
-          "rs_momentum": 98.572
-        },
-        {
-          "rs_ratio": 101.087,
-          "rs_momentum": 98.756
-        },
-        {
-          "rs_ratio": 100.959,
-          "rs_momentum": 98.69
-        },
-        {
-          "rs_ratio": 100.618,
-          "rs_momentum": 97.92
-        },
-        {
-          "rs_ratio": 100.051,
-          "rs_momentum": 97.534
-        },
-        {
-          "rs_ratio": 101.311,
-          "rs_momentum": 98.818
-        },
-        {
-          "rs_ratio": 96.304,
-          "rs_momentum": 96.904
-        },
-        {
-          "rs_ratio": 96.248,
-          "rs_momentum": 97.286
-        },
-        {
-          "rs_ratio": 95.837,
-          "rs_momentum": 97.147
-        },
-        {
-          "rs_ratio": 96.649,
-          "rs_momentum": 97.816
-        },
-        {
-          "rs_ratio": 96.936,
-          "rs_momentum": 98.462
-        },
-        {
-          "rs_ratio": 97.339,
-          "rs_momentum": 99.21
-        }
-      ],
-      "sector_ret_5d": 0.98,
-      "improving_count": 1,
-      "watch_count": 1,
-      "total": 55
+      "sector_ret_5d": -1.48,
+      "improving_count": 4,
+      "watch_count": 3,
+      "total": 70
     },
     "IT서비스": {
-      "rs_ratio": 105.388,
-      "rs_momentum": 98.339,
+      "rs_ratio": 106.758,
+      "rs_momentum": 99.528,
       "quadrant": "weakening",
       "tail": [
-        {
-          "rs_ratio": 94.065,
-          "rs_momentum": 85.825
-        },
         {
           "rs_ratio": 93.037,
           "rs_momentum": 84.855
@@ -871,22 +699,193 @@
         {
           "rs_ratio": 103.453,
           "rs_momentum": 100.476
+        },
+        {
+          "rs_ratio": 103.611,
+          "rs_momentum": 100.357
         }
       ],
-      "sector_ret_5d": 4.69,
-      "improving_count": 5,
-      "watch_count": 0,
-      "total": 44
+      "sector_ret_5d": 6.53,
+      "improving_count": 1,
+      "watch_count": 1,
+      "total": 50
     },
-    "일반서비스": {
-      "rs_ratio": 105.822,
-      "rs_momentum": 98.467,
+    "화학": {
+      "rs_ratio": 100.653,
+      "rs_momentum": 98.669,
       "quadrant": "weakening",
       "tail": [
         {
-          "rs_ratio": 98.939,
-          "rs_momentum": 95.371
+          "rs_ratio": 104.206,
+          "rs_momentum": 99.556
         },
+        {
+          "rs_ratio": 105.196,
+          "rs_momentum": 100.676
+        },
+        {
+          "rs_ratio": 106.649,
+          "rs_momentum": 102.186
+        },
+        {
+          "rs_ratio": 107.701,
+          "rs_momentum": 103.299
+        },
+        {
+          "rs_ratio": 108.892,
+          "rs_momentum": 104.51
+        },
+        {
+          "rs_ratio": 110.953,
+          "rs_momentum": 106.518
+        },
+        {
+          "rs_ratio": 111.575,
+          "rs_momentum": 107.128
+        },
+        {
+          "rs_ratio": 112.186,
+          "rs_momentum": 107.689
+        },
+        {
+          "rs_ratio": 112.066,
+          "rs_momentum": 107.522
+        },
+        {
+          "rs_ratio": 111.532,
+          "rs_momentum": 106.94
+        },
+        {
+          "rs_ratio": 110.456,
+          "rs_momentum": 105.832
+        },
+        {
+          "rs_ratio": 109.07,
+          "rs_momentum": 104.436
+        },
+        {
+          "rs_ratio": 105.825,
+          "rs_momentum": 101.713
+        },
+        {
+          "rs_ratio": 100.095,
+          "rs_momentum": 96.992
+        },
+        {
+          "rs_ratio": 104.987,
+          "rs_momentum": 101.267
+        },
+        {
+          "rs_ratio": 103.607,
+          "rs_momentum": 99.593
+        },
+        {
+          "rs_ratio": 101.613,
+          "rs_momentum": 97.745
+        },
+        {
+          "rs_ratio": 100.606,
+          "rs_momentum": 96.969
+        },
+        {
+          "rs_ratio": 99.311,
+          "rs_momentum": 95.94
+        },
+        {
+          "rs_ratio": 99.261,
+          "rs_momentum": 96.448
+        },
+        {
+          "rs_ratio": 99.207,
+          "rs_momentum": 96.166
+        },
+        {
+          "rs_ratio": 98.788,
+          "rs_momentum": 95.881
+        },
+        {
+          "rs_ratio": 98.724,
+          "rs_momentum": 96.285
+        },
+        {
+          "rs_ratio": 98.999,
+          "rs_momentum": 96.587
+        },
+        {
+          "rs_ratio": 95.292,
+          "rs_momentum": 94.263
+        },
+        {
+          "rs_ratio": 99.938,
+          "rs_momentum": 97.587
+        },
+        {
+          "rs_ratio": 100.308,
+          "rs_momentum": 98.009
+        },
+        {
+          "rs_ratio": 100.875,
+          "rs_momentum": 98.572
+        },
+        {
+          "rs_ratio": 101.087,
+          "rs_momentum": 98.756
+        },
+        {
+          "rs_ratio": 100.959,
+          "rs_momentum": 98.69
+        },
+        {
+          "rs_ratio": 100.618,
+          "rs_momentum": 97.92
+        },
+        {
+          "rs_ratio": 100.051,
+          "rs_momentum": 97.534
+        },
+        {
+          "rs_ratio": 101.311,
+          "rs_momentum": 98.818
+        },
+        {
+          "rs_ratio": 96.304,
+          "rs_momentum": 96.904
+        },
+        {
+          "rs_ratio": 96.248,
+          "rs_momentum": 97.286
+        },
+        {
+          "rs_ratio": 95.837,
+          "rs_momentum": 97.147
+        },
+        {
+          "rs_ratio": 96.649,
+          "rs_momentum": 97.816
+        },
+        {
+          "rs_ratio": 96.936,
+          "rs_momentum": 98.462
+        },
+        {
+          "rs_ratio": 97.339,
+          "rs_momentum": 99.21
+        },
+        {
+          "rs_ratio": 97.344,
+          "rs_momentum": 99.18
+        }
+      ],
+      "sector_ret_5d": 0.87,
+      "improving_count": 3,
+      "watch_count": 0,
+      "total": 52
+    },
+    "일반서비스": {
+      "rs_ratio": 107.171,
+      "rs_momentum": 99.49,
+      "quadrant": "weakening",
+      "tail": [
         {
           "rs_ratio": 100.208,
           "rs_momentum": 96.876
@@ -1042,22 +1041,22 @@
         {
           "rs_ratio": 104.03,
           "rs_momentum": 100.436
+        },
+        {
+          "rs_ratio": 103.897,
+          "rs_momentum": 100.368
         }
       ],
-      "sector_ret_5d": 1.8,
-      "improving_count": 1,
+      "sector_ret_5d": 0.62,
+      "improving_count": 2,
       "watch_count": 0,
-      "total": 43
+      "total": 42
     },
     "제약": {
-      "rs_ratio": 107.378,
-      "rs_momentum": 97.521,
+      "rs_ratio": 107.87,
+      "rs_momentum": 97.817,
       "quadrant": "weakening",
       "tail": [
-        {
-          "rs_ratio": 101.222,
-          "rs_momentum": 94.418
-        },
         {
           "rs_ratio": 100.613,
           "rs_momentum": 93.909
@@ -1213,364 +1212,22 @@
         {
           "rs_ratio": 105.458,
           "rs_momentum": 99.515
+        },
+        {
+          "rs_ratio": 104.702,
+          "rs_momentum": 98.542
         }
       ],
-      "sector_ret_5d": -3.39,
-      "improving_count": 0,
-      "watch_count": 1,
-      "total": 34
-    },
-    "의료·정밀기기": {
-      "rs_ratio": 96.984,
-      "rs_momentum": 91.854,
-      "quadrant": "lagging",
-      "tail": [
-        {
-          "rs_ratio": 111.438,
-          "rs_momentum": 110.438
-        },
-        {
-          "rs_ratio": 114.084,
-          "rs_momentum": 112.731
-        },
-        {
-          "rs_ratio": 116.317,
-          "rs_momentum": 114.537
-        },
-        {
-          "rs_ratio": 118.733,
-          "rs_momentum": 116.456
-        },
-        {
-          "rs_ratio": 119.716,
-          "rs_momentum": 116.995
-        },
-        {
-          "rs_ratio": 121.576,
-          "rs_momentum": 118.342
-        },
-        {
-          "rs_ratio": 123.011,
-          "rs_momentum": 119.242
-        },
-        {
-          "rs_ratio": 123.378,
-          "rs_momentum": 119.092
-        },
-        {
-          "rs_ratio": 123.432,
-          "rs_momentum": 118.609
-        },
-        {
-          "rs_ratio": 122.4,
-          "rs_momentum": 117.082
-        },
-        {
-          "rs_ratio": 121.351,
-          "rs_momentum": 115.556
-        },
-        {
-          "rs_ratio": 119.433,
-          "rs_momentum": 113.232
-        },
-        {
-          "rs_ratio": 117.001,
-          "rs_momentum": 110.469
-        },
-        {
-          "rs_ratio": 113.592,
-          "rs_momentum": 107.297
-        },
-        {
-          "rs_ratio": 108.385,
-          "rs_momentum": 102.921
-        },
-        {
-          "rs_ratio": 113.436,
-          "rs_momentum": 107.162
-        },
-        {
-          "rs_ratio": 110.806,
-          "rs_momentum": 104.36
-        },
-        {
-          "rs_ratio": 108.614,
-          "rs_momentum": 102.072
-        },
-        {
-          "rs_ratio": 107.206,
-          "rs_momentum": 100.661
-        },
-        {
-          "rs_ratio": 104.949,
-          "rs_momentum": 98.772
-        },
-        {
-          "rs_ratio": 103.655,
-          "rs_momentum": 98.094
-        },
-        {
-          "rs_ratio": 101.521,
-          "rs_momentum": 95.609
-        },
-        {
-          "rs_ratio": 99.751,
-          "rs_momentum": 93.65
-        },
-        {
-          "rs_ratio": 97.552,
-          "rs_momentum": 91.763
-        },
-        {
-          "rs_ratio": 96.127,
-          "rs_momentum": 89.981
-        },
-        {
-          "rs_ratio": 90.769,
-          "rs_momentum": 85.939
-        },
-        {
-          "rs_ratio": 94.685,
-          "rs_momentum": 88.716
-        },
-        {
-          "rs_ratio": 96.108,
-          "rs_momentum": 90.235
-        },
-        {
-          "rs_ratio": 95.606,
-          "rs_momentum": 89.826
-        },
-        {
-          "rs_ratio": 95.365,
-          "rs_momentum": 89.634
-        },
-        {
-          "rs_ratio": 95.141,
-          "rs_momentum": 89.499
-        },
-        {
-          "rs_ratio": 95.776,
-          "rs_momentum": 90.197
-        },
-        {
-          "rs_ratio": 95.219,
-          "rs_momentum": 89.281
-        },
-        {
-          "rs_ratio": 96.259,
-          "rs_momentum": 90.676
-        },
-        {
-          "rs_ratio": 90.204,
-          "rs_momentum": 87.675
-        },
-        {
-          "rs_ratio": 89.632,
-          "rs_momentum": 87.524
-        },
-        {
-          "rs_ratio": 92.147,
-          "rs_momentum": 89.908
-        },
-        {
-          "rs_ratio": 93.048,
-          "rs_momentum": 90.96
-        },
-        {
-          "rs_ratio": 94.136,
-          "rs_momentum": 92.41
-        },
-        {
-          "rs_ratio": 95.024,
-          "rs_momentum": 93.486
-        }
-      ],
-      "sector_ret_5d": 3.69,
-      "improving_count": 0,
+      "sector_ret_5d": -2.42,
+      "improving_count": 1,
       "watch_count": 0,
-      "total": 22
-    },
-    "금속": {
-      "rs_ratio": 97.264,
-      "rs_momentum": 98.957,
-      "quadrant": "lagging",
-      "tail": [
-        {
-          "rs_ratio": 96.018,
-          "rs_momentum": 92.722
-        },
-        {
-          "rs_ratio": 97.014,
-          "rs_momentum": 94.027
-        },
-        {
-          "rs_ratio": 97.611,
-          "rs_momentum": 94.93
-        },
-        {
-          "rs_ratio": 98.817,
-          "rs_momentum": 96.41
-        },
-        {
-          "rs_ratio": 99.608,
-          "rs_momentum": 97.506
-        },
-        {
-          "rs_ratio": 100.589,
-          "rs_momentum": 98.774
-        },
-        {
-          "rs_ratio": 102.265,
-          "rs_momentum": 100.706
-        },
-        {
-          "rs_ratio": 102.668,
-          "rs_momentum": 101.375
-        },
-        {
-          "rs_ratio": 103.037,
-          "rs_momentum": 101.974
-        },
-        {
-          "rs_ratio": 103.249,
-          "rs_momentum": 102.376
-        },
-        {
-          "rs_ratio": 103.273,
-          "rs_momentum": 102.567
-        },
-        {
-          "rs_ratio": 102.569,
-          "rs_momentum": 102.01
-        },
-        {
-          "rs_ratio": 101.601,
-          "rs_momentum": 101.189
-        },
-        {
-          "rs_ratio": 99.002,
-          "rs_momentum": 99.164
-        },
-        {
-          "rs_ratio": 94.075,
-          "rs_momentum": 95.119
-        },
-        {
-          "rs_ratio": 98.087,
-          "rs_momentum": 99.22
-        },
-        {
-          "rs_ratio": 96.671,
-          "rs_momentum": 97.791
-        },
-        {
-          "rs_ratio": 96.099,
-          "rs_momentum": 96.854
-        },
-        {
-          "rs_ratio": 95.276,
-          "rs_momentum": 96.267
-        },
-        {
-          "rs_ratio": 95.542,
-          "rs_momentum": 96.475
-        },
-        {
-          "rs_ratio": 95.303,
-          "rs_momentum": 97.176
-        },
-        {
-          "rs_ratio": 95.981,
-          "rs_momentum": 97.783
-        },
-        {
-          "rs_ratio": 96.563,
-          "rs_momentum": 98.398
-        },
-        {
-          "rs_ratio": 96.824,
-          "rs_momentum": 99.227
-        },
-        {
-          "rs_ratio": 98.165,
-          "rs_momentum": 100.134
-        },
-        {
-          "rs_ratio": 94.861,
-          "rs_momentum": 98.493
-        },
-        {
-          "rs_ratio": 98.319,
-          "rs_momentum": 100.315
-        },
-        {
-          "rs_ratio": 100.039,
-          "rs_momentum": 102.298
-        },
-        {
-          "rs_ratio": 100.369,
-          "rs_momentum": 102.899
-        },
-        {
-          "rs_ratio": 100.55,
-          "rs_momentum": 102.958
-        },
-        {
-          "rs_ratio": 99.894,
-          "rs_momentum": 102.408
-        },
-        {
-          "rs_ratio": 99.478,
-          "rs_momentum": 101.871
-        },
-        {
-          "rs_ratio": 97.155,
-          "rs_momentum": 100.131
-        },
-        {
-          "rs_ratio": 98.795,
-          "rs_momentum": 100.734
-        },
-        {
-          "rs_ratio": 93.583,
-          "rs_momentum": 98.242
-        },
-        {
-          "rs_ratio": 93.599,
-          "rs_momentum": 98.47
-        },
-        {
-          "rs_ratio": 93.184,
-          "rs_momentum": 99.657
-        },
-        {
-          "rs_ratio": 94.058,
-          "rs_momentum": 99.182
-        },
-        {
-          "rs_ratio": 94.536,
-          "rs_momentum": 99.943
-        },
-        {
-          "rs_ratio": 95.44,
-          "rs_momentum": 101.082
-        }
-      ],
-      "sector_ret_5d": 5.77,
-      "improving_count": 2,
-      "watch_count": 1,
-      "total": 24
+      "total": 36
     },
     "운송장비·부품": {
-      "rs_ratio": 99.839,
-      "rs_momentum": 101.843,
-      "quadrant": "improving",
+      "rs_ratio": 102.233,
+      "rs_momentum": 104.087,
+      "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 91.153,
-          "rs_momentum": 93.889
-        },
         {
           "rs_ratio": 91.961,
           "rs_momentum": 95.041
@@ -1726,193 +1383,193 @@
         {
           "rs_ratio": 97.93,
           "rs_momentum": 104.027
+        },
+        {
+          "rs_ratio": 99.067,
+          "rs_momentum": 104.948
         }
       ],
-      "sector_ret_5d": 4.06,
-      "improving_count": 3,
+      "sector_ret_5d": 0.16,
+      "improving_count": 5,
       "watch_count": 0,
-      "total": 24
+      "total": 25
     },
-    "지주": {
-      "rs_ratio": 101.571,
-      "rs_momentum": 102.343,
-      "quadrant": "leading",
+    "금속": {
+      "rs_ratio": 99.491,
+      "rs_momentum": 101.208,
+      "quadrant": "improving",
       "tail": [
         {
-          "rs_ratio": 103.613,
-          "rs_momentum": 108.758
+          "rs_ratio": 97.014,
+          "rs_momentum": 94.027
         },
         {
-          "rs_ratio": 102.613,
-          "rs_momentum": 106.698
-        },
-        {
-          "rs_ratio": 101.932,
-          "rs_momentum": 105.578
-        },
-        {
-          "rs_ratio": 100.373,
-          "rs_momentum": 103.575
-        },
-        {
-          "rs_ratio": 99.541,
-          "rs_momentum": 102.43
-        },
-        {
-          "rs_ratio": 98.358,
-          "rs_momentum": 100.939
-        },
-        {
-          "rs_ratio": 97.132,
-          "rs_momentum": 99.517
-        },
-        {
-          "rs_ratio": 88.723,
-          "rs_momentum": 91.574
-        },
-        {
-          "rs_ratio": 91.074,
-          "rs_momentum": 93.187
-        },
-        {
-          "rs_ratio": 92.806,
-          "rs_momentum": 94.807
-        },
-        {
-          "rs_ratio": 86.844,
-          "rs_momentum": 89.704
-        },
-        {
-          "rs_ratio": 90.708,
-          "rs_momentum": 92.722
-        },
-        {
-          "rs_ratio": 90.26,
-          "rs_momentum": 92.328
-        },
-        {
-          "rs_ratio": 90.605,
-          "rs_momentum": 92.833
-        },
-        {
-          "rs_ratio": 89.65,
-          "rs_momentum": 91.967
-        },
-        {
-          "rs_ratio": 93.97,
-          "rs_momentum": 96.071
-        },
-        {
-          "rs_ratio": 95.031,
-          "rs_momentum": 96.874
-        },
-        {
-          "rs_ratio": 95.747,
-          "rs_momentum": 97.685
-        },
-        {
-          "rs_ratio": 97.332,
-          "rs_momentum": 99.24
-        },
-        {
-          "rs_ratio": 98.607,
-          "rs_momentum": 100.294
-        },
-        {
-          "rs_ratio": 99.785,
-          "rs_momentum": 101.881
-        },
-        {
-          "rs_ratio": 100.89,
-          "rs_momentum": 102.544
-        },
-        {
-          "rs_ratio": 101.679,
-          "rs_momentum": 103.244
-        },
-        {
-          "rs_ratio": 102.32,
-          "rs_momentum": 104.112
-        },
-        {
-          "rs_ratio": 102.408,
-          "rs_momentum": 104.157
-        },
-        {
-          "rs_ratio": 97.592,
-          "rs_momentum": 100.337
-        },
-        {
-          "rs_ratio": 102.266,
-          "rs_momentum": 103.801
-        },
-        {
-          "rs_ratio": 102.003,
-          "rs_momentum": 103.366
-        },
-        {
-          "rs_ratio": 101.536,
-          "rs_momentum": 102.829
-        },
-        {
-          "rs_ratio": 101.214,
-          "rs_momentum": 102.402
-        },
-        {
-          "rs_ratio": 99.162,
-          "rs_momentum": 100.743
-        },
-        {
-          "rs_ratio": 101.341,
-          "rs_momentum": 102.428
-        },
-        {
-          "rs_ratio": 100.449,
-          "rs_momentum": 101.283
-        },
-        {
-          "rs_ratio": 101.378,
-          "rs_momentum": 102.011
-        },
-        {
-          "rs_ratio": 95.387,
-          "rs_momentum": 99.081
-        },
-        {
-          "rs_ratio": 95.397,
-          "rs_momentum": 99.254
-        },
-        {
-          "rs_ratio": 96.501,
-          "rs_momentum": 100.457
-        },
-        {
-          "rs_ratio": 97.737,
-          "rs_momentum": 101.968
+          "rs_ratio": 97.611,
+          "rs_momentum": 94.93
         },
         {
           "rs_ratio": 98.817,
-          "rs_momentum": 103.397
+          "rs_momentum": 96.41
         },
         {
-          "rs_ratio": 99.745,
-          "rs_momentum": 104.612
+          "rs_ratio": 99.608,
+          "rs_momentum": 97.506
+        },
+        {
+          "rs_ratio": 100.589,
+          "rs_momentum": 98.774
+        },
+        {
+          "rs_ratio": 102.265,
+          "rs_momentum": 100.706
+        },
+        {
+          "rs_ratio": 102.668,
+          "rs_momentum": 101.375
+        },
+        {
+          "rs_ratio": 103.037,
+          "rs_momentum": 101.974
+        },
+        {
+          "rs_ratio": 103.249,
+          "rs_momentum": 102.376
+        },
+        {
+          "rs_ratio": 103.273,
+          "rs_momentum": 102.567
+        },
+        {
+          "rs_ratio": 102.569,
+          "rs_momentum": 102.01
+        },
+        {
+          "rs_ratio": 101.601,
+          "rs_momentum": 101.189
+        },
+        {
+          "rs_ratio": 99.002,
+          "rs_momentum": 99.164
+        },
+        {
+          "rs_ratio": 94.075,
+          "rs_momentum": 95.119
+        },
+        {
+          "rs_ratio": 98.087,
+          "rs_momentum": 99.22
+        },
+        {
+          "rs_ratio": 96.671,
+          "rs_momentum": 97.791
+        },
+        {
+          "rs_ratio": 96.099,
+          "rs_momentum": 96.854
+        },
+        {
+          "rs_ratio": 95.276,
+          "rs_momentum": 96.267
+        },
+        {
+          "rs_ratio": 95.542,
+          "rs_momentum": 96.475
+        },
+        {
+          "rs_ratio": 95.303,
+          "rs_momentum": 97.176
+        },
+        {
+          "rs_ratio": 95.981,
+          "rs_momentum": 97.783
+        },
+        {
+          "rs_ratio": 96.563,
+          "rs_momentum": 98.398
+        },
+        {
+          "rs_ratio": 96.824,
+          "rs_momentum": 99.227
+        },
+        {
+          "rs_ratio": 98.165,
+          "rs_momentum": 100.134
+        },
+        {
+          "rs_ratio": 94.861,
+          "rs_momentum": 98.493
+        },
+        {
+          "rs_ratio": 98.319,
+          "rs_momentum": 100.315
+        },
+        {
+          "rs_ratio": 100.039,
+          "rs_momentum": 102.298
+        },
+        {
+          "rs_ratio": 100.369,
+          "rs_momentum": 102.899
+        },
+        {
+          "rs_ratio": 100.55,
+          "rs_momentum": 102.958
+        },
+        {
+          "rs_ratio": 99.894,
+          "rs_momentum": 102.408
+        },
+        {
+          "rs_ratio": 99.478,
+          "rs_momentum": 101.871
+        },
+        {
+          "rs_ratio": 97.155,
+          "rs_momentum": 100.131
+        },
+        {
+          "rs_ratio": 98.795,
+          "rs_momentum": 100.734
+        },
+        {
+          "rs_ratio": 93.583,
+          "rs_momentum": 98.242
+        },
+        {
+          "rs_ratio": 93.599,
+          "rs_momentum": 98.47
+        },
+        {
+          "rs_ratio": 93.184,
+          "rs_momentum": 99.657
+        },
+        {
+          "rs_ratio": 94.058,
+          "rs_momentum": 99.182
+        },
+        {
+          "rs_ratio": 94.536,
+          "rs_momentum": 99.943
+        },
+        {
+          "rs_ratio": 95.44,
+          "rs_momentum": 101.082
+        },
+        {
+          "rs_ratio": 96.405,
+          "rs_momentum": 102.0
         }
       ],
-      "sector_ret_5d": 10.56,
-      "improving_count": 4,
-      "watch_count": 0,
-      "total": 21
+      "sector_ret_5d": 8.87,
+      "improving_count": 1,
+      "watch_count": 1,
+      "total": 22
     },
     "유통": {
-      "rs_ratio": 99.07,
-      "rs_momentum": 98.179,
-      "quadrant": "lagging",
+      "rs_ratio": 100.707,
+      "rs_momentum": 99.963,
+      "quadrant": "weakening",
       "tail": [
-        {
-          "rs_ratio": 91.673,
-          "rs_momentum": 100.692
-        },
         {
           "rs_ratio": 91.239,
           "rs_momentum": 99.912
@@ -2068,22 +1725,364 @@
         {
           "rs_ratio": 97.19,
           "rs_momentum": 100.245
+        },
+        {
+          "rs_ratio": 97.504,
+          "rs_momentum": 100.668
         }
       ],
-      "sector_ret_5d": 7.38,
-      "improving_count": 0,
+      "sector_ret_5d": 6.35,
+      "improving_count": 1,
       "watch_count": 0,
       "total": 22
     },
-    "금융": {
-      "rs_ratio": 103.677,
-      "rs_momentum": 99.475,
-      "quadrant": "weakening",
+    "의료·정밀기기": {
+      "rs_ratio": 99.203,
+      "rs_momentum": 93.924,
+      "quadrant": "lagging",
       "tail": [
         {
-          "rs_ratio": 101.625,
-          "rs_momentum": 103.197
+          "rs_ratio": 114.084,
+          "rs_momentum": 112.731
         },
+        {
+          "rs_ratio": 116.317,
+          "rs_momentum": 114.537
+        },
+        {
+          "rs_ratio": 118.733,
+          "rs_momentum": 116.456
+        },
+        {
+          "rs_ratio": 119.716,
+          "rs_momentum": 116.995
+        },
+        {
+          "rs_ratio": 121.576,
+          "rs_momentum": 118.342
+        },
+        {
+          "rs_ratio": 123.011,
+          "rs_momentum": 119.242
+        },
+        {
+          "rs_ratio": 123.378,
+          "rs_momentum": 119.092
+        },
+        {
+          "rs_ratio": 123.432,
+          "rs_momentum": 118.609
+        },
+        {
+          "rs_ratio": 122.4,
+          "rs_momentum": 117.082
+        },
+        {
+          "rs_ratio": 121.351,
+          "rs_momentum": 115.556
+        },
+        {
+          "rs_ratio": 119.433,
+          "rs_momentum": 113.232
+        },
+        {
+          "rs_ratio": 117.001,
+          "rs_momentum": 110.469
+        },
+        {
+          "rs_ratio": 113.592,
+          "rs_momentum": 107.297
+        },
+        {
+          "rs_ratio": 108.385,
+          "rs_momentum": 102.921
+        },
+        {
+          "rs_ratio": 113.436,
+          "rs_momentum": 107.162
+        },
+        {
+          "rs_ratio": 110.806,
+          "rs_momentum": 104.36
+        },
+        {
+          "rs_ratio": 108.614,
+          "rs_momentum": 102.072
+        },
+        {
+          "rs_ratio": 107.206,
+          "rs_momentum": 100.661
+        },
+        {
+          "rs_ratio": 104.949,
+          "rs_momentum": 98.772
+        },
+        {
+          "rs_ratio": 103.655,
+          "rs_momentum": 98.094
+        },
+        {
+          "rs_ratio": 101.521,
+          "rs_momentum": 95.609
+        },
+        {
+          "rs_ratio": 99.751,
+          "rs_momentum": 93.65
+        },
+        {
+          "rs_ratio": 97.552,
+          "rs_momentum": 91.763
+        },
+        {
+          "rs_ratio": 96.127,
+          "rs_momentum": 89.981
+        },
+        {
+          "rs_ratio": 90.769,
+          "rs_momentum": 85.939
+        },
+        {
+          "rs_ratio": 94.685,
+          "rs_momentum": 88.716
+        },
+        {
+          "rs_ratio": 96.108,
+          "rs_momentum": 90.235
+        },
+        {
+          "rs_ratio": 95.606,
+          "rs_momentum": 89.826
+        },
+        {
+          "rs_ratio": 95.365,
+          "rs_momentum": 89.634
+        },
+        {
+          "rs_ratio": 95.141,
+          "rs_momentum": 89.499
+        },
+        {
+          "rs_ratio": 95.776,
+          "rs_momentum": 90.197
+        },
+        {
+          "rs_ratio": 95.219,
+          "rs_momentum": 89.281
+        },
+        {
+          "rs_ratio": 96.259,
+          "rs_momentum": 90.676
+        },
+        {
+          "rs_ratio": 90.204,
+          "rs_momentum": 87.675
+        },
+        {
+          "rs_ratio": 89.632,
+          "rs_momentum": 87.524
+        },
+        {
+          "rs_ratio": 92.147,
+          "rs_momentum": 89.908
+        },
+        {
+          "rs_ratio": 93.048,
+          "rs_momentum": 90.96
+        },
+        {
+          "rs_ratio": 94.136,
+          "rs_momentum": 92.41
+        },
+        {
+          "rs_ratio": 95.024,
+          "rs_momentum": 93.486
+        },
+        {
+          "rs_ratio": 95.698,
+          "rs_momentum": 94.115
+        }
+      ],
+      "sector_ret_5d": -4.01,
+      "improving_count": 0,
+      "watch_count": 0,
+      "total": 19
+    },
+    "지주": {
+      "rs_ratio": 103.87,
+      "rs_momentum": 104.846,
+      "quadrant": "leading",
+      "tail": [
+        {
+          "rs_ratio": 102.613,
+          "rs_momentum": 106.698
+        },
+        {
+          "rs_ratio": 101.932,
+          "rs_momentum": 105.578
+        },
+        {
+          "rs_ratio": 100.373,
+          "rs_momentum": 103.575
+        },
+        {
+          "rs_ratio": 99.541,
+          "rs_momentum": 102.43
+        },
+        {
+          "rs_ratio": 98.358,
+          "rs_momentum": 100.939
+        },
+        {
+          "rs_ratio": 97.132,
+          "rs_momentum": 99.517
+        },
+        {
+          "rs_ratio": 88.723,
+          "rs_momentum": 91.574
+        },
+        {
+          "rs_ratio": 91.074,
+          "rs_momentum": 93.187
+        },
+        {
+          "rs_ratio": 92.806,
+          "rs_momentum": 94.807
+        },
+        {
+          "rs_ratio": 86.844,
+          "rs_momentum": 89.704
+        },
+        {
+          "rs_ratio": 90.708,
+          "rs_momentum": 92.722
+        },
+        {
+          "rs_ratio": 90.26,
+          "rs_momentum": 92.328
+        },
+        {
+          "rs_ratio": 90.605,
+          "rs_momentum": 92.833
+        },
+        {
+          "rs_ratio": 89.65,
+          "rs_momentum": 91.967
+        },
+        {
+          "rs_ratio": 93.97,
+          "rs_momentum": 96.071
+        },
+        {
+          "rs_ratio": 95.031,
+          "rs_momentum": 96.874
+        },
+        {
+          "rs_ratio": 95.747,
+          "rs_momentum": 97.685
+        },
+        {
+          "rs_ratio": 97.332,
+          "rs_momentum": 99.24
+        },
+        {
+          "rs_ratio": 98.607,
+          "rs_momentum": 100.294
+        },
+        {
+          "rs_ratio": 99.785,
+          "rs_momentum": 101.881
+        },
+        {
+          "rs_ratio": 100.89,
+          "rs_momentum": 102.544
+        },
+        {
+          "rs_ratio": 101.679,
+          "rs_momentum": 103.244
+        },
+        {
+          "rs_ratio": 102.32,
+          "rs_momentum": 104.112
+        },
+        {
+          "rs_ratio": 102.408,
+          "rs_momentum": 104.157
+        },
+        {
+          "rs_ratio": 97.592,
+          "rs_momentum": 100.337
+        },
+        {
+          "rs_ratio": 102.266,
+          "rs_momentum": 103.801
+        },
+        {
+          "rs_ratio": 102.003,
+          "rs_momentum": 103.366
+        },
+        {
+          "rs_ratio": 101.536,
+          "rs_momentum": 102.829
+        },
+        {
+          "rs_ratio": 101.214,
+          "rs_momentum": 102.402
+        },
+        {
+          "rs_ratio": 99.162,
+          "rs_momentum": 100.743
+        },
+        {
+          "rs_ratio": 101.341,
+          "rs_momentum": 102.428
+        },
+        {
+          "rs_ratio": 100.449,
+          "rs_momentum": 101.283
+        },
+        {
+          "rs_ratio": 101.378,
+          "rs_momentum": 102.011
+        },
+        {
+          "rs_ratio": 95.387,
+          "rs_momentum": 99.081
+        },
+        {
+          "rs_ratio": 95.397,
+          "rs_momentum": 99.254
+        },
+        {
+          "rs_ratio": 96.501,
+          "rs_momentum": 100.457
+        },
+        {
+          "rs_ratio": 97.737,
+          "rs_momentum": 101.968
+        },
+        {
+          "rs_ratio": 98.817,
+          "rs_momentum": 103.397
+        },
+        {
+          "rs_ratio": 99.745,
+          "rs_momentum": 104.612
+        },
+        {
+          "rs_ratio": 100.754,
+          "rs_momentum": 105.757
+        }
+      ],
+      "sector_ret_5d": 3.82,
+      "improving_count": 2,
+      "watch_count": 0,
+      "total": 20
+    },
+    "금융": {
+      "rs_ratio": 104.434,
+      "rs_momentum": 100.232,
+      "quadrant": "leading",
+      "tail": [
         {
           "rs_ratio": 102.017,
           "rs_momentum": 103.492
@@ -2239,193 +2238,22 @@
         {
           "rs_ratio": 101.75,
           "rs_momentum": 101.56
+        },
+        {
+          "rs_ratio": 101.288,
+          "rs_momentum": 101.038
         }
       ],
-      "sector_ret_5d": 3.9,
+      "sector_ret_5d": 2.25,
       "improving_count": 0,
       "watch_count": 0,
       "total": 20
     },
-    "운송·창고": {
-      "rs_ratio": 107.632,
-      "rs_momentum": 97.405,
-      "quadrant": "weakening",
-      "tail": [
-        {
-          "rs_ratio": 99.749,
-          "rs_momentum": 97.145
-        },
-        {
-          "rs_ratio": 101.167,
-          "rs_momentum": 98.919
-        },
-        {
-          "rs_ratio": 102.392,
-          "rs_momentum": 100.448
-        },
-        {
-          "rs_ratio": 104.391,
-          "rs_momentum": 102.648
-        },
-        {
-          "rs_ratio": 105.914,
-          "rs_momentum": 104.335
-        },
-        {
-          "rs_ratio": 107.558,
-          "rs_momentum": 106.07
-        },
-        {
-          "rs_ratio": 109.892,
-          "rs_momentum": 108.413
-        },
-        {
-          "rs_ratio": 111.218,
-          "rs_momentum": 109.705
-        },
-        {
-          "rs_ratio": 112.621,
-          "rs_momentum": 110.983
-        },
-        {
-          "rs_ratio": 113.733,
-          "rs_momentum": 111.89
-        },
-        {
-          "rs_ratio": 114.741,
-          "rs_momentum": 112.622
-        },
-        {
-          "rs_ratio": 114.664,
-          "rs_momentum": 112.257
-        },
-        {
-          "rs_ratio": 114.021,
-          "rs_momentum": 111.329
-        },
-        {
-          "rs_ratio": 111.156,
-          "rs_momentum": 108.728
-        },
-        {
-          "rs_ratio": 105.383,
-          "rs_momentum": 103.694
-        },
-        {
-          "rs_ratio": 110.426,
-          "rs_momentum": 108.138
-        },
-        {
-          "rs_ratio": 110.464,
-          "rs_momentum": 107.561
-        },
-        {
-          "rs_ratio": 109.461,
-          "rs_momentum": 106.479
-        },
-        {
-          "rs_ratio": 108.881,
-          "rs_momentum": 105.676
-        },
-        {
-          "rs_ratio": 109.258,
-          "rs_momentum": 105.862
-        },
-        {
-          "rs_ratio": 110.105,
-          "rs_momentum": 106.801
-        },
-        {
-          "rs_ratio": 110.94,
-          "rs_momentum": 107.088
-        },
-        {
-          "rs_ratio": 111.018,
-          "rs_momentum": 106.869
-        },
-        {
-          "rs_ratio": 111.42,
-          "rs_momentum": 107.362
-        },
-        {
-          "rs_ratio": 112.115,
-          "rs_momentum": 107.73
-        },
-        {
-          "rs_ratio": 108.765,
-          "rs_momentum": 104.885
-        },
-        {
-          "rs_ratio": 113.653,
-          "rs_momentum": 108.509
-        },
-        {
-          "rs_ratio": 114.225,
-          "rs_momentum": 108.684
-        },
-        {
-          "rs_ratio": 114.583,
-          "rs_momentum": 108.584
-        },
-        {
-          "rs_ratio": 114.486,
-          "rs_momentum": 107.743
-        },
-        {
-          "rs_ratio": 114.453,
-          "rs_momentum": 107.646
-        },
-        {
-          "rs_ratio": 114.137,
-          "rs_momentum": 106.933
-        },
-        {
-          "rs_ratio": 113.793,
-          "rs_momentum": 105.894
-        },
-        {
-          "rs_ratio": 114.338,
-          "rs_momentum": 105.53
-        },
-        {
-          "rs_ratio": 108.985,
-          "rs_momentum": 103.555
-        },
-        {
-          "rs_ratio": 108.34,
-          "rs_momentum": 102.598
-        },
-        {
-          "rs_ratio": 107.443,
-          "rs_momentum": 101.368
-        },
-        {
-          "rs_ratio": 107.027,
-          "rs_momentum": 100.988
-        },
-        {
-          "rs_ratio": 106.745,
-          "rs_momentum": 100.734
-        },
-        {
-          "rs_ratio": 105.712,
-          "rs_momentum": 99.382
-        }
-      ],
-      "sector_ret_5d": 2.78,
-      "improving_count": 0,
-      "watch_count": 0,
-      "total": 12
-    },
     "건설": {
-      "rs_ratio": 92.596,
-      "rs_momentum": 98.114,
-      "quadrant": "lagging",
+      "rs_ratio": 94.807,
+      "rs_momentum": 100.468,
+      "quadrant": "improving",
       "tail": [
-        {
-          "rs_ratio": 97.991,
-          "rs_momentum": 91.971
-        },
         {
           "rs_ratio": 96.915,
           "rs_momentum": 90.663
@@ -2581,22 +2409,193 @@
         {
           "rs_ratio": 90.772,
           "rs_momentum": 100.225
+        },
+        {
+          "rs_ratio": 91.581,
+          "rs_momentum": 101.21
         }
       ],
-      "sector_ret_5d": 9.92,
-      "improving_count": 1,
+      "sector_ret_5d": 7.14,
+      "improving_count": 2,
       "watch_count": 1,
+      "total": 14
+    },
+    "운송·창고": {
+      "rs_ratio": 108.143,
+      "rs_momentum": 97.877,
+      "quadrant": "weakening",
+      "tail": [
+        {
+          "rs_ratio": 101.167,
+          "rs_momentum": 98.919
+        },
+        {
+          "rs_ratio": 102.392,
+          "rs_momentum": 100.448
+        },
+        {
+          "rs_ratio": 104.391,
+          "rs_momentum": 102.648
+        },
+        {
+          "rs_ratio": 105.914,
+          "rs_momentum": 104.335
+        },
+        {
+          "rs_ratio": 107.558,
+          "rs_momentum": 106.07
+        },
+        {
+          "rs_ratio": 109.892,
+          "rs_momentum": 108.413
+        },
+        {
+          "rs_ratio": 111.218,
+          "rs_momentum": 109.705
+        },
+        {
+          "rs_ratio": 112.621,
+          "rs_momentum": 110.983
+        },
+        {
+          "rs_ratio": 113.733,
+          "rs_momentum": 111.89
+        },
+        {
+          "rs_ratio": 114.741,
+          "rs_momentum": 112.622
+        },
+        {
+          "rs_ratio": 114.664,
+          "rs_momentum": 112.257
+        },
+        {
+          "rs_ratio": 114.021,
+          "rs_momentum": 111.329
+        },
+        {
+          "rs_ratio": 111.156,
+          "rs_momentum": 108.728
+        },
+        {
+          "rs_ratio": 105.383,
+          "rs_momentum": 103.694
+        },
+        {
+          "rs_ratio": 110.426,
+          "rs_momentum": 108.138
+        },
+        {
+          "rs_ratio": 110.464,
+          "rs_momentum": 107.561
+        },
+        {
+          "rs_ratio": 109.461,
+          "rs_momentum": 106.479
+        },
+        {
+          "rs_ratio": 108.881,
+          "rs_momentum": 105.676
+        },
+        {
+          "rs_ratio": 109.258,
+          "rs_momentum": 105.862
+        },
+        {
+          "rs_ratio": 110.105,
+          "rs_momentum": 106.801
+        },
+        {
+          "rs_ratio": 110.94,
+          "rs_momentum": 107.088
+        },
+        {
+          "rs_ratio": 111.018,
+          "rs_momentum": 106.869
+        },
+        {
+          "rs_ratio": 111.42,
+          "rs_momentum": 107.362
+        },
+        {
+          "rs_ratio": 112.115,
+          "rs_momentum": 107.73
+        },
+        {
+          "rs_ratio": 108.765,
+          "rs_momentum": 104.885
+        },
+        {
+          "rs_ratio": 113.653,
+          "rs_momentum": 108.509
+        },
+        {
+          "rs_ratio": 114.225,
+          "rs_momentum": 108.684
+        },
+        {
+          "rs_ratio": 114.583,
+          "rs_momentum": 108.584
+        },
+        {
+          "rs_ratio": 114.486,
+          "rs_momentum": 107.743
+        },
+        {
+          "rs_ratio": 114.453,
+          "rs_momentum": 107.646
+        },
+        {
+          "rs_ratio": 114.137,
+          "rs_momentum": 106.933
+        },
+        {
+          "rs_ratio": 113.793,
+          "rs_momentum": 105.894
+        },
+        {
+          "rs_ratio": 114.338,
+          "rs_momentum": 105.53
+        },
+        {
+          "rs_ratio": 108.985,
+          "rs_momentum": 103.555
+        },
+        {
+          "rs_ratio": 108.34,
+          "rs_momentum": 102.598
+        },
+        {
+          "rs_ratio": 107.443,
+          "rs_momentum": 101.368
+        },
+        {
+          "rs_ratio": 107.027,
+          "rs_momentum": 100.988
+        },
+        {
+          "rs_ratio": 106.745,
+          "rs_momentum": 100.734
+        },
+        {
+          "rs_ratio": 105.712,
+          "rs_momentum": 99.382
+        },
+        {
+          "rs_ratio": 104.942,
+          "rs_momentum": 98.604
+        }
+      ],
+      "sector_ret_5d": 4.14,
+      "improving_count": 0,
+      "watch_count": 0,
       "total": 12
     },
     "오락·문화": {
-      "rs_ratio": 115.607,
-      "rs_momentum": 104.223,
+      "rs_ratio": 115.314,
+      "rs_momentum": 103.662,
       "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 96.255,
-          "rs_momentum": 99.023
-        },
         {
           "rs_ratio": 97.844,
           "rs_momentum": 100.904
@@ -2752,193 +2751,22 @@
         {
           "rs_ratio": 113.596,
           "rs_momentum": 106.373
+        },
+        {
+          "rs_ratio": 111.982,
+          "rs_momentum": 104.475
         }
       ],
-      "sector_ret_5d": -6.65,
+      "sector_ret_5d": -7.61,
       "improving_count": 0,
       "watch_count": 0,
-      "total": 9
-    },
-    "음식료·담배": {
-      "rs_ratio": 104.652,
-      "rs_momentum": 95.283,
-      "quadrant": "weakening",
-      "tail": [
-        {
-          "rs_ratio": 97.13,
-          "rs_momentum": 96.215
-        },
-        {
-          "rs_ratio": 98.782,
-          "rs_momentum": 98.356
-        },
-        {
-          "rs_ratio": 100.205,
-          "rs_momentum": 100.192
-        },
-        {
-          "rs_ratio": 102.012,
-          "rs_momentum": 102.3
-        },
-        {
-          "rs_ratio": 103.647,
-          "rs_momentum": 104.16
-        },
-        {
-          "rs_ratio": 105.676,
-          "rs_momentum": 106.327
-        },
-        {
-          "rs_ratio": 108.392,
-          "rs_momentum": 109.097
-        },
-        {
-          "rs_ratio": 110.476,
-          "rs_momentum": 111.151
-        },
-        {
-          "rs_ratio": 112.703,
-          "rs_momentum": 113.243
-        },
-        {
-          "rs_ratio": 114.5,
-          "rs_momentum": 114.796
-        },
-        {
-          "rs_ratio": 116.107,
-          "rs_momentum": 116.05
-        },
-        {
-          "rs_ratio": 116.535,
-          "rs_momentum": 116.065
-        },
-        {
-          "rs_ratio": 116.363,
-          "rs_momentum": 115.464
-        },
-        {
-          "rs_ratio": 114.548,
-          "rs_momentum": 113.74
-        },
-        {
-          "rs_ratio": 109.839,
-          "rs_momentum": 109.587
-        },
-        {
-          "rs_ratio": 113.491,
-          "rs_momentum": 112.805
-        },
-        {
-          "rs_ratio": 113.389,
-          "rs_momentum": 111.935
-        },
-        {
-          "rs_ratio": 113.274,
-          "rs_momentum": 111.451
-        },
-        {
-          "rs_ratio": 111.944,
-          "rs_momentum": 110.147
-        },
-        {
-          "rs_ratio": 111.336,
-          "rs_momentum": 109.414
-        },
-        {
-          "rs_ratio": 111.769,
-          "rs_momentum": 109.953
-        },
-        {
-          "rs_ratio": 112.483,
-          "rs_momentum": 109.953
-        },
-        {
-          "rs_ratio": 112.597,
-          "rs_momentum": 109.733
-        },
-        {
-          "rs_ratio": 112.328,
-          "rs_momentum": 109.657
-        },
-        {
-          "rs_ratio": 112.431,
-          "rs_momentum": 109.45
-        },
-        {
-          "rs_ratio": 107.938,
-          "rs_momentum": 105.545
-        },
-        {
-          "rs_ratio": 112.612,
-          "rs_momentum": 108.58
-        },
-        {
-          "rs_ratio": 113.175,
-          "rs_momentum": 108.659
-        },
-        {
-          "rs_ratio": 113.391,
-          "rs_momentum": 107.928
-        },
-        {
-          "rs_ratio": 113.591,
-          "rs_momentum": 107.617
-        },
-        {
-          "rs_ratio": 112.74,
-          "rs_momentum": 106.354
-        },
-        {
-          "rs_ratio": 111.75,
-          "rs_momentum": 104.968
-        },
-        {
-          "rs_ratio": 110.644,
-          "rs_momentum": 103.156
-        },
-        {
-          "rs_ratio": 112.044,
-          "rs_momentum": 103.692
-        },
-        {
-          "rs_ratio": 106.731,
-          "rs_momentum": 101.521
-        },
-        {
-          "rs_ratio": 106.675,
-          "rs_momentum": 101.56
-        },
-        {
-          "rs_ratio": 105.835,
-          "rs_momentum": 100.495
-        },
-        {
-          "rs_ratio": 104.807,
-          "rs_momentum": 99.384
-        },
-        {
-          "rs_ratio": 103.392,
-          "rs_momentum": 97.723
-        },
-        {
-          "rs_ratio": 102.666,
-          "rs_momentum": 97.077
-        }
-      ],
-      "sector_ret_5d": -2.26,
-      "improving_count": 0,
-      "watch_count": 0,
-      "total": 8
+      "total": 10
     },
     "보험": {
-      "rs_ratio": 101.57,
-      "rs_momentum": 98.308,
-      "quadrant": "weakening",
+      "rs_ratio": 103.629,
+      "rs_momentum": 100.282,
+      "quadrant": "leading",
       "tail": [
-        {
-          "rs_ratio": 96.614,
-          "rs_momentum": 97.39
-        },
         {
           "rs_ratio": 96.091,
           "rs_momentum": 96.51
@@ -3094,22 +2922,193 @@
         {
           "rs_ratio": 99.7,
           "rs_momentum": 100.372
+        },
+        {
+          "rs_ratio": 100.122,
+          "rs_momentum": 100.725
         }
       ],
-      "sector_ret_5d": 10.44,
+      "sector_ret_5d": 4.11,
       "improving_count": 1,
       "watch_count": 0,
-      "total": 7
+      "total": 8
     },
-    "증권": {
-      "rs_ratio": 102.449,
-      "rs_momentum": 103.167,
-      "quadrant": "leading",
+    "음식료·담배": {
+      "rs_ratio": 104.905,
+      "rs_momentum": 95.466,
+      "quadrant": "weakening",
       "tail": [
         {
-          "rs_ratio": 94.31,
-          "rs_momentum": 97.716
+          "rs_ratio": 98.782,
+          "rs_momentum": 98.356
         },
+        {
+          "rs_ratio": 100.205,
+          "rs_momentum": 100.192
+        },
+        {
+          "rs_ratio": 102.012,
+          "rs_momentum": 102.3
+        },
+        {
+          "rs_ratio": 103.647,
+          "rs_momentum": 104.16
+        },
+        {
+          "rs_ratio": 105.676,
+          "rs_momentum": 106.327
+        },
+        {
+          "rs_ratio": 108.392,
+          "rs_momentum": 109.097
+        },
+        {
+          "rs_ratio": 110.476,
+          "rs_momentum": 111.151
+        },
+        {
+          "rs_ratio": 112.703,
+          "rs_momentum": 113.243
+        },
+        {
+          "rs_ratio": 114.5,
+          "rs_momentum": 114.796
+        },
+        {
+          "rs_ratio": 116.107,
+          "rs_momentum": 116.05
+        },
+        {
+          "rs_ratio": 116.535,
+          "rs_momentum": 116.065
+        },
+        {
+          "rs_ratio": 116.363,
+          "rs_momentum": 115.464
+        },
+        {
+          "rs_ratio": 114.548,
+          "rs_momentum": 113.74
+        },
+        {
+          "rs_ratio": 109.839,
+          "rs_momentum": 109.587
+        },
+        {
+          "rs_ratio": 113.491,
+          "rs_momentum": 112.805
+        },
+        {
+          "rs_ratio": 113.389,
+          "rs_momentum": 111.935
+        },
+        {
+          "rs_ratio": 113.274,
+          "rs_momentum": 111.451
+        },
+        {
+          "rs_ratio": 111.944,
+          "rs_momentum": 110.147
+        },
+        {
+          "rs_ratio": 111.336,
+          "rs_momentum": 109.414
+        },
+        {
+          "rs_ratio": 111.769,
+          "rs_momentum": 109.953
+        },
+        {
+          "rs_ratio": 112.483,
+          "rs_momentum": 109.953
+        },
+        {
+          "rs_ratio": 112.597,
+          "rs_momentum": 109.733
+        },
+        {
+          "rs_ratio": 112.328,
+          "rs_momentum": 109.657
+        },
+        {
+          "rs_ratio": 112.431,
+          "rs_momentum": 109.45
+        },
+        {
+          "rs_ratio": 107.938,
+          "rs_momentum": 105.545
+        },
+        {
+          "rs_ratio": 112.612,
+          "rs_momentum": 108.58
+        },
+        {
+          "rs_ratio": 113.175,
+          "rs_momentum": 108.659
+        },
+        {
+          "rs_ratio": 113.391,
+          "rs_momentum": 107.928
+        },
+        {
+          "rs_ratio": 113.591,
+          "rs_momentum": 107.617
+        },
+        {
+          "rs_ratio": 112.74,
+          "rs_momentum": 106.354
+        },
+        {
+          "rs_ratio": 111.75,
+          "rs_momentum": 104.968
+        },
+        {
+          "rs_ratio": 110.644,
+          "rs_momentum": 103.156
+        },
+        {
+          "rs_ratio": 112.044,
+          "rs_momentum": 103.692
+        },
+        {
+          "rs_ratio": 106.731,
+          "rs_momentum": 101.521
+        },
+        {
+          "rs_ratio": 106.675,
+          "rs_momentum": 101.56
+        },
+        {
+          "rs_ratio": 105.835,
+          "rs_momentum": 100.495
+        },
+        {
+          "rs_ratio": 104.807,
+          "rs_momentum": 99.384
+        },
+        {
+          "rs_ratio": 103.392,
+          "rs_momentum": 97.723
+        },
+        {
+          "rs_ratio": 102.666,
+          "rs_momentum": 97.077
+        },
+        {
+          "rs_ratio": 101.725,
+          "rs_momentum": 96.09
+        }
+      ],
+      "sector_ret_5d": -1.07,
+      "improving_count": 0,
+      "watch_count": 0,
+      "total": 8
+    },
+    "증권": {
+      "rs_ratio": 105.109,
+      "rs_momentum": 106.261,
+      "quadrant": "leading",
+      "tail": [
         {
           "rs_ratio": 93.784,
           "rs_momentum": 97.038
@@ -3265,22 +3264,22 @@
         {
           "rs_ratio": 100.586,
           "rs_momentum": 105.432
+        },
+        {
+          "rs_ratio": 101.84,
+          "rs_momentum": 107.136
         }
       ],
-      "sector_ret_5d": 4.84,
-      "improving_count": 1,
+      "sector_ret_5d": -2.0,
+      "improving_count": 0,
       "watch_count": 0,
-      "total": 6
+      "total": 7
     },
     "비금속": {
-      "rs_ratio": 96.678,
-      "rs_momentum": 97.835,
-      "quadrant": "lagging",
+      "rs_ratio": 98.367,
+      "rs_momentum": 100.431,
+      "quadrant": "improving",
       "tail": [
-        {
-          "rs_ratio": 109.24,
-          "rs_momentum": 102.487
-        },
         {
           "rs_ratio": 110.994,
           "rs_momentum": 103.729
@@ -3436,22 +3435,22 @@
         {
           "rs_ratio": 94.765,
           "rs_momentum": 99.743
+        },
+        {
+          "rs_ratio": 95.115,
+          "rs_momentum": 100.984
         }
       ],
-      "sector_ret_5d": 1.17,
-      "improving_count": 0,
+      "sector_ret_5d": -3.4,
+      "improving_count": 1,
       "watch_count": 0,
       "total": 4
     },
     "통신": {
-      "rs_ratio": 96.795,
-      "rs_momentum": 92.009,
+      "rs_ratio": 97.755,
+      "rs_momentum": 92.849,
       "quadrant": "lagging",
       "tail": [
-        {
-          "rs_ratio": 91.057,
-          "rs_momentum": 98.978
-        },
         {
           "rs_ratio": 92.289,
           "rs_momentum": 100.601
@@ -3607,22 +3606,22 @@
         {
           "rs_ratio": 95.094,
           "rs_momentum": 93.951
+        },
+        {
+          "rs_ratio": 94.683,
+          "rs_momentum": 93.495
         }
       ],
-      "sector_ret_5d": 3.77,
+      "sector_ret_5d": 6.44,
       "improving_count": 0,
       "watch_count": 0,
       "total": 3
     },
     "유틸리티": {
-      "rs_ratio": 98.292,
-      "rs_momentum": 93.829,
+      "rs_ratio": 99.038,
+      "rs_momentum": 94.532,
       "quadrant": "lagging",
       "tail": [
-        {
-          "rs_ratio": 94.246,
-          "rs_momentum": 95.76
-        },
         {
           "rs_ratio": 94.274,
           "rs_momentum": 95.717
@@ -3778,22 +3777,22 @@
         {
           "rs_ratio": 96.444,
           "rs_momentum": 95.719
+        },
+        {
+          "rs_ratio": 95.915,
+          "rs_momentum": 95.137
         }
       ],
-      "sector_ret_5d": -1.63,
-      "improving_count": 1,
-      "watch_count": 0,
+      "sector_ret_5d": -1.97,
+      "improving_count": 0,
+      "watch_count": 1,
       "total": 3
     },
     "은행": {
-      "rs_ratio": 107.252,
-      "rs_momentum": 99.206,
+      "rs_ratio": 107.759,
+      "rs_momentum": 99.561,
       "quadrant": "weakening",
       "tail": [
-        {
-          "rs_ratio": 98.183,
-          "rs_momentum": 95.879
-        },
         {
           "rs_ratio": 97.578,
           "rs_momentum": 95.336
@@ -3949,22 +3948,22 @@
         {
           "rs_ratio": 105.339,
           "rs_momentum": 101.263
+        },
+        {
+          "rs_ratio": 104.543,
+          "rs_momentum": 100.292
         }
       ],
-      "sector_ret_5d": 0.84,
+      "sector_ret_5d": -0.4,
       "improving_count": 0,
       "watch_count": 0,
       "total": 3
     },
     "섬유·의류": {
-      "rs_ratio": 98.415,
-      "rs_momentum": 92.981,
+      "rs_ratio": 99.411,
+      "rs_momentum": 94.326,
       "quadrant": "lagging",
       "tail": [
-        {
-          "rs_ratio": 108.584,
-          "rs_momentum": 112.431
-        },
         {
           "rs_ratio": 110.626,
           "rs_momentum": 114.442
@@ -4120,9 +4119,13 @@
         {
           "rs_ratio": 96.515,
           "rs_momentum": 94.781
+        },
+        {
+          "rs_ratio": 96.197,
+          "rs_momentum": 94.84
         }
       ],
-      "sector_ret_5d": 3.4,
+      "sector_ret_5d": 7.52,
       "improving_count": 0,
       "watch_count": 0,
       "total": 3
@@ -4130,123 +4133,119 @@
   },
   "sources": [
     {
-      "source": "yonhap",
-      "title": "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
-      "link": "https://www.yna.co.kr/view/AKR20261207001500071",
-      "published": "Mon, 7 Dec 2026 01:38:43 +0900"
-    },
-    {
       "source": "benzinga",
-      "title": "Earnings Volatility Watch: Broadcom Tests The AI Trade, But 5 Stocks Are Priced Fo Bigger Swings This Week",
-      "link": "https://www.benzinga.com/markets/earnings/26/12/63901683/earnings-volatility-watch-broadcom-ai-test-sailpoint-ciena-lululemon",
-      "published": "Sun, 06 Dec 2026 13:30:06 +0000"
-    },
-    {
-      "source": "benzinga",
-      "title": "Broadcom Could Swing $139 Billion In Value After Earnings",
-      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/63902109/broadcom-could-swing-139-billion-in-value-after-earnings-2",
-      "published": "Sun, 06 Dec 2026 18:51:41 +0000"
+      "title": "Tesla Tumbles 10.7% as SpaceX Merger Talks End, Nvidia Slides Again: Stock Market Today",
+      "link": "https://www.benzinga.com/markets/equities/26/12/63926426/stock-market-today-tesla-spacex-merger-talks-end-nvidia-10q",
+      "published": "Mon, 07 Dec 2026 17:34:30 +0000"
     },
     {
       "source": "maeil",
-      "title": "[단독] 스마트폰 D램 다이어트…SK하이닉스, 고용량 칩 안 만든다",
-      "link": "https://www.mk.co.kr/news/business/12227327",
-      "published": "Sun, 06 Dec 2026 19:56:35 +09:00"
+      "title": "[속보] 테슬라-스페이스X 합병 논의 중단…테슬라 “기업가치 평가 합의 안 돼”",
+      "link": "https://www.mk.co.kr/news/world/12228232",
+      "published": "Mon, 07 Dec 2026 21:17:27 +09:00"
     },
     {
-      "source": "yonhap",
-      "title": "중소기업 대출 변동금리 80% 육박…이자 부담 커지나",
-      "link": "https://www.yna.co.kr/view/AKR20261206038500002",
-      "published": "Mon, 7 Dec 2026 06:13:01 +0900"
+      "source": "maeil",
+      "title": "‘대책없는 긍정왕’ 노무라마저…삼성전자 목표가 낮췄다",
+      "link": "https://www.mk.co.kr/news/stock/12228364",
+      "published": "Tue, 08 Dec 2026 05:52:04 +09:00"
     },
     {
-      "source": "bloomberg",
-      "title": "Congress Examines Gaps in Nvidia Chip Oversight",
-      "link": "https://www.bloomberg.com/news/videos/2026-12-06/congress-examines-gaps-in-nvidia-chip-oversight-video",
-      "published": "Sun, 06 Dec 2026 13:31:28 GMT"
-    },
-    {
-      "source": "cnbc_world",
-      "title": "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks",
-      "link": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
-      "published": "Sun, 06 Dec 2026 10:24:14 GMT"
+      "source": "benzinga",
+      "title": "Michael Burry Favors Microsoft Over Nvidia, Palantir: What AI ETF Investors Should Know",
+      "link": "https://www.benzinga.com/etfs/sector-etfs/26/12/63931285/michael-burry-favors-microsoft-over-nvidia-palantir-what-ai-etf-investors-should-know",
+      "published": "Mon, 07 Dec 2026 19:03:05 +0000"
     },
     {
       "source": "cnbc_world",
-      "title": "Jensen Huang’s congressional testimony deepens the Nvidia quandary. This is my plan for the stock",
-      "link": "https://www.cnbc.com/investingclub/2026/12/06/jim-cramer-jensen-huang-trump.html",
-      "published": "Sun, 06 Dec 2026 20:36:32 GMT"
+      "title": "SpaceX and Tesla terminate merger talks after valuation clash",
+      "link": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+      "published": "Mon, 07 Dec 2026 21:44:32 GMT"
+    },
+    {
+      "source": "investors",
+      "title": "Dow Jones Futures: Nasdaq Nears Bearish Signal; Tesla, Nvidia, Anthropic, CrowdStrike Lead Big Losers",
+      "link": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-nasdaq-bearish-signal-tesla-nvidia-anthropic-crowdstrike-big-losers/",
+      "published": "Mon, 07 Dec 2026 21:31:42 +0000"
+    },
+    {
+      "source": "marketwatch",
+      "title": "Micron is ‘the canary in the AI coal mine,’ raising the stakes for next week’s earnings",
+      "link": "https://www.marketwatch.com/story/micron-is-the-canary-in-the-ai-coal-mine-raising-the-stakes-for-next-weeks-earnings-3c619dd3?mod=mw_rss_topstories",
+      "published": "Mon, 07 Dec 2026 21:30:00 GMT"
+    },
+    {
+      "source": "marketwatch",
+      "title": "Tesla’s stock slides as SpaceX merger talks are called off, but one analyst sees a ‘silver lining’",
+      "link": "https://www.marketwatch.com/story/teslas-stock-slides-as-spacex-merger-talks-are-called-off-f67d7d6a?mod=mw_rss_topstories",
+      "published": "Mon, 07 Dec 2026 21:20:00 GMT"
+    },
+    {
+      "source": "benzinga",
+      "title": "Tesla, SpaceX Merger Collapse Exposes the Risks of Elon Musk-Linked Stock ETFs",
+      "link": "https://www.benzinga.com/etfs/sector-etfs/26/12/63938014/tesla-spacex-merger-collapse-exposes-the-risks-of-elon-musk-linked-stock-etfs",
+      "published": "Mon, 07 Dec 2026 21:09:06 +0000"
     },
     {
       "source": "cnbc_world",
-      "title": "No evidence Huang, Nvidia committed a crime but investigation continues, Attorney General Todd Blanche says",
-      "link": "https://www.cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html",
-      "published": "Sun, 06 Dec 2026 20:23:06 GMT"
+      "title": "Kalshi traders caught holding ‘worthless’ Tesla-SpaceX merger tickets after deal talks fail",
+      "link": "https://www.cnbc.com/2026/12/07/tesla-spacex-merger-talks-kalshi-odds.html",
+      "published": "Mon, 07 Dec 2026 19:34:54 GMT"
     },
     {
-      "source": "bloomberg",
-      "title": "Bracing for Round-the-Clock Trading, CIA Director on Nvidia Scandal",
-      "link": "https://www.bloomberg.com/news/videos/2026-12-06/bloomberg-this-weekend-12-6-2026-video",
-      "published": "Sun, 06 Dec 2026 16:43:45 GMT"
+      "source": "cnbc_world",
+      "title": "AMD is under scrutiny over China, but analysts say it’s not another Nvidia",
+      "link": "https://www.cnbc.com/2026/12/07/amd-china-export-controls-nvidia.html",
+      "published": "Mon, 07 Dec 2026 19:34:51 GMT"
     },
     {
-      "source": "bloomberg",
-      "title": "Nvidia CEO Faces Bipartisan Scrutiny Over China",
-      "link": "https://www.bloomberg.com/news/videos/2026-12-06/nvidia-ceo-faces-bipartisan-scrutiny-over-china-video",
-      "published": "Sun, 06 Dec 2026 15:41:01 GMT"
+      "source": "investors",
+      "title": "This Tesla Spread Trade Pays Off If EV Stock Keeps Sliding After Collapsed SpaceX Merger Talks",
+      "link": "https://www.investors.com/research/options/tesla-stock-tsla-spacex-spcx-merger-talks-options-markets-trade-strategy/",
+      "published": "Mon, 07 Dec 2026 19:23:45 +0000"
     },
     {
-      "source": "bloomberg",
-      "title": "CIA Says It Flagged Nvidia Security Concerns",
-      "link": "https://www.bloomberg.com/news/videos/2026-12-06/cia-says-it-flagged-nvidia-security-concerns-video",
-      "published": "Sun, 06 Dec 2026 14:00:50 GMT"
+      "source": "maeil",
+      "title": "테슬라 몸값 놓고 시각차 커… 머스크의 'AI 제국' 구상 타격",
+      "link": "https://www.mk.co.kr/news/world/12228307",
+      "published": "Mon, 07 Dec 2026 23:12:38 +09:00"
     },
     {
-      "source": "bloomberg",
-      "title": "CIA Director Flags China Risks in Nvidia Scandal",
-      "link": "https://www.bloomberg.com/news/videos/2026-12-06/cia-director-flags-china-risks-in-nvidia-scandal-video",
-      "published": "Sun, 06 Dec 2026 13:24:40 GMT"
+      "source": "maeil",
+      "title": "“일부 일본 경유”…타이완 엔비디아 직원, AI 서버 74대 중국 밀수출",
+      "link": "https://www.mk.co.kr/news/business/12228247",
+      "published": "Mon, 07 Dec 2026 21:52:43 +09:00"
     },
     {
-      "source": "bloomberg",
-      "title": "Weak Jobs Data Unlikely to Deter Fed Rate Hike",
-      "link": "https://www.bloomberg.com/news/videos/2026-12-06/weak-jobs-data-unlikely-to-deter-fed-rate-hike-video",
-      "published": "Sun, 06 Dec 2026 14:23:08 GMT"
-    },
-    {
-      "source": "seeking_alpha",
-      "title": "NSA weighs curbs on AI encryption research, Reuters reports",
-      "link": "https://seekingalpha.com/news/4679800-nsa-weighs-curbs-on-ai-encryption-research-reuters-reports?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-      "published": "Sun, 06 Dec 2026 15:53:27 -0500"
+      "source": "investors",
+      "title": "Tesla, SpaceX Call Off Negotiations For Elon Musk's Megamerger",
+      "link": "https://www.investors.com/news/tesla-spacex-merger-elon-musk-ai-wall-street/",
+      "published": "Mon, 07 Dec 2026 12:42:55 +0000"
     }
   ],
   "global_sentiment": "risk_off",
-  "sentiment_reason": "5일(토) 새벽 마감한 미국장에서 필라델피아반도체 -6.40%, 나스닥 -2.37%, VIX +17.39%로 위험회피가 확산됐고, 4일(금) 기준 국내 시장 판정은 Risk-Off(주식 비중 0%, 현금 100%)입니다.",
+  "sentiment_reason": "8일(화) 새벽 마감한 미국장에서 필라델피아반도체가 -3.96%, 나스닥이 -1.49% 하락하고 VIX가 +7.34% 올랐습니다. 현지 9일(수) 연준 금리 인상 경계까지 겹쳤고, 국내 시장 판정도 7일(월) 기준 Risk-Off(주식 비중 0%)입니다.",
   "key_factors": [
-    "5일(토) 새벽 마감한 미국장에서 필라델피아반도체 -6.40%, 나스닥 -2.37%, S&P500 -1.47% 급락. 7일(월) 한국장은 반도체 중심 약세 압력이 예상됩니다.",
-    "트럼프 대통령의 연준 대폭 인하 압박(6일 현지시간)과 시장의 FOMC 금리 인상 전망 우세가 엇갈립니다. 미국 10년물 금리는 5.02%로 높은 수준입니다.",
-    "4일(금) 기준 국내는 Reflexivity 9단계 Capitulation(투매) 31거래일째이고 Momentum 19.2(기준 50 이상)로 매매 조건이 미충족입니다. 현금 100% 유지가 전제입니다."
+    "엔비디아 10-Q(분기보고서) 제출 지연과 의회 증언 논란으로 8일(화) 새벽 마감한 미국장에서 엔비디아가 약 5.7% 하락하고 필라델피아반도체가 -3.96%를 기록했습니다.",
+    "현지 9일(수) FOMC에서 0.25%p 금리 인상이 시장에 전부 반영됐고, 2년물 국채금리가 4.23%(+0.33%)로 올라 긴축 경계가 이어지고 있습니다.",
+    "테슬라-스페이스X 합병 논의 중단으로 테슬라가 -10.36% 급락하고 러셀2000이 -1.72%를 기록하는 등 위험자산 전반이 약세입니다."
   ],
-  "news_summary": "트럼프 대통령이 연준의 올해 마지막 기준금리 결정을 앞두고 6일(현지시간) 미국 금리가 너무 높은 것은 연준 잘못이라며 소폭이 아닌 대폭 인하가 필요하고 시간이 없다고 압박했습니다. 시장은 금리 인하가 아니라 인상 전망이 우세합니다.\nBloomberg는 약한 고용지표에도 연준의 금리 인상 기조를 꺾기 어렵다고 전했습니다. 정치권의 인하 압박과 시장의 인상 전망이 정면으로 엇갈립니다.\nBloomberg에 따르면 헤지펀드들이 AI 관련 혼란이 커질 경우에 대비해 만기가 더 긴 옵션 포지션을 쌓고 있습니다. 5일(토) 새벽 마감한 미국장 급락과 같은 방향의 경계 심리입니다.\nCNBC는 ChatGPT 출시 4년이 지났지만 AI가 미국 고용시장의 대규모 위축을 일으키지는 않았다고 전했습니다. 다만 기업이 채용에서 중시하는 자질이 바뀌는 등 작은 변화가 다수 나타나고 있습니다.\n엔비디아의 수출 관행을 둘러싼 조사가 이어지고 있습니다. 토드 블랑쉬 법무장관은 6일(일) 엔비디아와 젠슨 황 CEO가 미국 법을 위반했다는 증거는 없지만 조사는 계속된다고 밝혔습니다. 제한 대상 서버의 전용 가능성이 조사 대상이며, 의회는 중국 관련 초당적 검증에 나섰고 CIA도 보안 우려를 제기했습니다.\n미국 NSA가 AI 기반 암호 연구가 암호체계의 약점을 드러낼 수 있다는 우려로 관련 연구 제한을 검토 중이라고 Reuters가 보도했습니다. 보안 인가 요구 등이 제안에 포함됐습니다.\n이스라엘 야권 지도자 가디 아이젠코트 대표가 6일(현지시간) 새 정부 구성을 마쳤다고 대통령에게 통보했습니다. 19년 가까이 집권한 네타냐후 총리가 물러날 가능성이 커졌고, 의회 신임 표결을 앞두고 중동 정책 변화 가능성이 거론됩니다.\n매일경제에 따르면 SK하이닉스는 2023년 세계 최초로 양산한 24GB LPDDR5X D램을 내년에는 생산하지 않고 수요가 높은 16GB 생산에 집중하기로 했습니다. D램 공급 부족 속에 기업들이 D램 사용량을 줄이고 있으며, AI 기업은 HBM 대신 파운드리에서 만드는 SRAM을 쓰는 흐름도 빨라지고 있습니다.\nBenzinga는 브로드컴이 이번 주 실적 발표에서 AI 트레이드를 시험받게 되며 실적 이후 시가총액 변동폭이 최대 1,390억 달러에 이를 수 있다고 추정했습니다. 5일(토) 새벽 마감한 미국장 반도체 급락 이후라 AI 업종 전반의 방향성에 영향을 줄 변수입니다.\nOpenAI와 Anthropic은 최근 발견된 기밀 데이터 보호 체계의 약점에 대응해 자사 시스템의 고급 암호 표준 이전을 앞당기겠다고 밝혔습니다.\nBloomberg에 따르면 헤지펀드들이 AI 업종 혼란에 대비한 장기 옵션 베팅을 늘리고 있습니다. AI 기술주의 변동성 확대 가능성을 시장이 가격에 반영하는 신호입니다.\nSeeking Alpha는 지난주 실적 발표와 매도세를 거친 세일즈포스(CRM)를 두고 애널리스트들 사이에서 매수·보유·매도 의견이 갈린다고 전했습니다.",
+  "news_summary": "연준이 현지 9일(수) FOMC에서 0.25%p 금리 인상을 단행할 것으로 널리 예상됩니다(한국시간 10일(목) 새벽 결과 예상). 시장은 인상을 전부 반영했고, 2027년 초 추가 인상도 거론됩니다. 11월 25일 발표된 연준 선호 물가지표 PCE 근원물가가 인플레이션 억제 압박의 배경입니다.\nCNBC는 이번 인상이 연준이 앞으로 내릴 결정 중 가장 쉬운 부분이라고 평가했습니다. 인상 이후 경로 설정이 더 어렵다는 취지로, 정책 경로 불확실성이 위험자산에 부담입니다.\n8일(화) 새벽 CNBC 브리핑은 엔비디아 하락과 함께 비트코인이 3년 저점 부근까지 갔다가 반등했다고 전했습니다. 위험자산 전반의 변동성이 커진 상태입니다.\n엔비디아 법무 책임자 팀 테터는 지난주 의회 증언에서, 2025년 10월 메가스피드(Megaspeed) 판매 차단 사실을 젠슨 황이 언제 알았는지에 대해 황 CEO의 설명과 다르게 진술했습니다. 황 CEO는 한참 뒤에야 알았다고 말했습니다. 중국 연계 의혹으로 엔비디아가 7일(월) 현지 장에서 약 5.7% 하락했습니다.\n타이완 검찰은 8월 엔비디아·슈퍼마이크로 타이완 법인 직원 등 8명을 밀수 공모·배임·문서위조 혐의로 기소했습니다. 교도통신 보도에 따르면 엔비디아 AI 서버 74대가 대중 수출 규제를 피해 중국으로 빼돌려졌고, 일부는 일본을 경유했습니다.\n엔비디아가 의회 질의를 받은 직후 AMD 재무책임자 진 후는 UBS 투자자 콘퍼런스에서 중국·동남아 사업에 대한 질문을 받았습니다. 애널리스트들은 AMD가 엔비디아와 같은 상황은 아니라고 평가했습니다.\n일론 머스크는 스페이스X 지분 일부가 일주일 안팎에 트럼프 계좌(미국 어린이 대상 계좌)로 분배될 수 있다고 밝혔습니다.\n테슬라와 스페이스X가 기업가치 평가 등에서 합의하지 못해 합병 논의를 종료했다고 7일(월) SEC 공시로 밝혔습니다. 두 회사는 10월부터 협상했습니다. 테슬라는 정규장에서 10.36% 급락했고 스페이스X는 2.89% 하락했습니다. 예측시장 칼시에서는 합병 가능성이 한때 97%였습니다.\n엔비디아가 10-Q(분기보고서) 제출을 지연하면서 FT는 6% 하락, 블룸버그는 종가 기준 5.7% 하락이라고 보도했습니다. 의회 증언에서 드러난 중국 연계 의혹으로 투자자 불안이 커졌고 이 영향으로 필라델피아반도체가 -3.96%를 기록했습니다.\n번스타인이 7일(월) 마이크론 투자의견을 Outperform에서 Market Perform으로 낮췄습니다. 마켓워치는 다음 주 실적이 AI 열기의 가늠자라는 의미로 마이크론을 ‘AI 탄광의 카나리아’라고 불렀습니다. CNBC는 이익 체력이 얼마나 지속될지를 두고 시각이 갈린다고 전했습니다.\n노무라증권이 삼성전자 목표가를 67만원에서 59만원으로 낮췄습니다. 미국발 AI 수익성 우려와 추가 긴축 경계가 배경입니다. 7일(월) 코스피는 0.34% 내린 5223.94였고 삼성전자는 -1.75%, SK하이닉스는 -1.52%를 기록했습니다. 10일 브로드컴 실적이 반도체 투자심리의 단기 가늠자로 거론됩니다.\nLG에너지솔루션이 7일(일) 사이버 공격으로 글로벌 생산을 중단했습니다. 테슬라·GM 등 미국 완성차와 에너지저장장치 업체에 납품하는 회사라 공급망 파급 여부를 확인해야 합니다.",
   "news_categories": [
     {
       "name": "macro",
       "label": "매크로·금리",
       "items": [
         {
-          "text": "트럼프 대통령이 연준의 올해 마지막 기준금리 결정을 앞두고 6일(현지시간) 미국 금리가 너무 높은 것은 연준 잘못이라며 소폭이 아닌 대폭 인하가 필요하고 시간이 없다고 압박했습니다. 시장은 금리 인하가 아니라 인상 전망이 우세합니다.",
+          "text": "연준이 현지 9일(수) FOMC에서 0.25%p 금리 인상을 단행할 것으로 널리 예상됩니다(한국시간 10일(목) 새벽 결과 예상). 시장은 인상을 전부 반영했고, 2027년 초 추가 인상도 거론됩니다. 11월 25일 발표된 연준 선호 물가지표 PCE 근원물가가 인플레이션 억제 압박의 배경입니다.",
           "impact": "high"
         },
         {
-          "text": "Bloomberg는 약한 고용지표에도 연준의 금리 인상 기조를 꺾기 어렵다고 전했습니다. 정치권의 인하 압박과 시장의 인상 전망이 정면으로 엇갈립니다.",
-          "impact": "high"
-        },
-        {
-          "text": "Bloomberg에 따르면 헤지펀드들이 AI 관련 혼란이 커질 경우에 대비해 만기가 더 긴 옵션 포지션을 쌓고 있습니다. 5일(토) 새벽 마감한 미국장 급락과 같은 방향의 경계 심리입니다.",
+          "text": "CNBC는 이번 인상이 연준이 앞으로 내릴 결정 중 가장 쉬운 부분이라고 평가했습니다. 인상 이후 경로 설정이 더 어렵다는 취지로, 정책 경로 불확실성이 위험자산에 부담입니다.",
           "impact": "mid"
         },
         {
-          "text": "CNBC는 ChatGPT 출시 4년이 지났지만 AI가 미국 고용시장의 대규모 위축을 일으키지는 않았다고 전했습니다. 다만 기업이 채용에서 중시하는 자질이 바뀌는 등 작은 변화가 다수 나타나고 있습니다.",
+          "text": "8일(화) 새벽 CNBC 브리핑은 엔비디아 하락과 함께 비트코인이 3년 저점 부근까지 갔다가 반등했다고 전했습니다. 위험자산 전반의 변동성이 커진 상태입니다.",
           "impact": "mid"
         }
       ]
@@ -4256,15 +4255,19 @@
       "label": "지정학·정책",
       "items": [
         {
-          "text": "엔비디아의 수출 관행을 둘러싼 조사가 이어지고 있습니다. 토드 블랑쉬 법무장관은 6일(일) 엔비디아와 젠슨 황 CEO가 미국 법을 위반했다는 증거는 없지만 조사는 계속된다고 밝혔습니다. 제한 대상 서버의 전용 가능성이 조사 대상이며, 의회는 중국 관련 초당적 검증에 나섰고 CIA도 보안 우려를 제기했습니다.",
+          "text": "엔비디아 법무 책임자 팀 테터는 지난주 의회 증언에서, 2025년 10월 메가스피드(Megaspeed) 판매 차단 사실을 젠슨 황이 언제 알았는지에 대해 황 CEO의 설명과 다르게 진술했습니다. 황 CEO는 한참 뒤에야 알았다고 말했습니다. 중국 연계 의혹으로 엔비디아가 7일(월) 현지 장에서 약 5.7% 하락했습니다.",
           "impact": "high"
         },
         {
-          "text": "미국 NSA가 AI 기반 암호 연구가 암호체계의 약점을 드러낼 수 있다는 우려로 관련 연구 제한을 검토 중이라고 Reuters가 보도했습니다. 보안 인가 요구 등이 제안에 포함됐습니다.",
+          "text": "타이완 검찰은 8월 엔비디아·슈퍼마이크로 타이완 법인 직원 등 8명을 밀수 공모·배임·문서위조 혐의로 기소했습니다. 교도통신 보도에 따르면 엔비디아 AI 서버 74대가 대중 수출 규제를 피해 중국으로 빼돌려졌고, 일부는 일본을 경유했습니다.",
           "impact": "mid"
         },
         {
-          "text": "이스라엘 야권 지도자 가디 아이젠코트 대표가 6일(현지시간) 새 정부 구성을 마쳤다고 대통령에게 통보했습니다. 19년 가까이 집권한 네타냐후 총리가 물러날 가능성이 커졌고, 의회 신임 표결을 앞두고 중동 정책 변화 가능성이 거론됩니다.",
+          "text": "엔비디아가 의회 질의를 받은 직후 AMD 재무책임자 진 후는 UBS 투자자 콘퍼런스에서 중국·동남아 사업에 대한 질문을 받았습니다. 애널리스트들은 AMD가 엔비디아와 같은 상황은 아니라고 평가했습니다.",
+          "impact": "mid"
+        },
+        {
+          "text": "일론 머스크는 스페이스X 지분 일부가 일주일 안팎에 트럼프 계좌(미국 어린이 대상 계좌)로 분배될 수 있다고 밝혔습니다.",
           "impact": "mid"
         }
       ]
@@ -4274,23 +4277,23 @@
       "label": "기업·실적",
       "items": [
         {
-          "text": "매일경제에 따르면 SK하이닉스는 2023년 세계 최초로 양산한 24GB LPDDR5X D램을 내년에는 생산하지 않고 수요가 높은 16GB 생산에 집중하기로 했습니다. D램 공급 부족 속에 기업들이 D램 사용량을 줄이고 있으며, AI 기업은 HBM 대신 파운드리에서 만드는 SRAM을 쓰는 흐름도 빨라지고 있습니다.",
+          "text": "테슬라와 스페이스X가 기업가치 평가 등에서 합의하지 못해 합병 논의를 종료했다고 7일(월) SEC 공시로 밝혔습니다. 두 회사는 10월부터 협상했습니다. 테슬라는 정규장에서 10.36% 급락했고 스페이스X는 2.89% 하락했습니다. 예측시장 칼시에서는 합병 가능성이 한때 97%였습니다.",
           "impact": "high"
         },
         {
-          "text": "Benzinga는 브로드컴이 이번 주 실적 발표에서 AI 트레이드를 시험받게 되며 실적 이후 시가총액 변동폭이 최대 1,390억 달러에 이를 수 있다고 추정했습니다. 5일(토) 새벽 마감한 미국장 반도체 급락 이후라 AI 업종 전반의 방향성에 영향을 줄 변수입니다.",
+          "text": "엔비디아가 10-Q(분기보고서) 제출을 지연하면서 FT는 6% 하락, 블룸버그는 종가 기준 5.7% 하락이라고 보도했습니다. 의회 증언에서 드러난 중국 연계 의혹으로 투자자 불안이 커졌고 이 영향으로 필라델피아반도체가 -3.96%를 기록했습니다.",
           "impact": "high"
         },
         {
-          "text": "OpenAI와 Anthropic은 최근 발견된 기밀 데이터 보호 체계의 약점에 대응해 자사 시스템의 고급 암호 표준 이전을 앞당기겠다고 밝혔습니다.",
-          "impact": "mid"
+          "text": "번스타인이 7일(월) 마이크론 투자의견을 Outperform에서 Market Perform으로 낮췄습니다. 마켓워치는 다음 주 실적이 AI 열기의 가늠자라는 의미로 마이크론을 ‘AI 탄광의 카나리아’라고 불렀습니다. CNBC는 이익 체력이 얼마나 지속될지를 두고 시각이 갈린다고 전했습니다.",
+          "impact": "high"
         },
         {
-          "text": "Bloomberg에 따르면 헤지펀드들이 AI 업종 혼란에 대비한 장기 옵션 베팅을 늘리고 있습니다. AI 기술주의 변동성 확대 가능성을 시장이 가격에 반영하는 신호입니다.",
-          "impact": "mid"
+          "text": "노무라증권이 삼성전자 목표가를 67만원에서 59만원으로 낮췄습니다. 미국발 AI 수익성 우려와 추가 긴축 경계가 배경입니다. 7일(월) 코스피는 0.34% 내린 5223.94였고 삼성전자는 -1.75%, SK하이닉스는 -1.52%를 기록했습니다. 10일 브로드컴 실적이 반도체 투자심리의 단기 가늠자로 거론됩니다.",
+          "impact": "high"
         },
         {
-          "text": "Seeking Alpha는 지난주 실적 발표와 매도세를 거친 세일즈포스(CRM)를 두고 애널리스트들 사이에서 매수·보유·매도 의견이 갈린다고 전했습니다.",
+          "text": "LG에너지솔루션이 7일(일) 사이버 공격으로 글로벌 생산을 중단했습니다. 테슬라·GM 등 미국 완성차와 에너지저장장치 업체에 납품하는 회사라 공급망 파급 여부를 확인해야 합니다.",
           "impact": "mid"
         }
       ]
@@ -4298,178 +4301,180 @@
   ],
   "macro_reasons": {
     "코스피": {
-      "reason": "5일(토) 새벽 마감한 미국장에서 필라델피아반도체 -6.40%, 나스닥 -2.37% 급락이 나와 7일(월) 한국장은 반도체 대형주 중심으로 하락 출발할 가능성이 큽니다.",
+      "reason": "8일(화) 한국장은 필라델피아반도체 -3.96%와 엔비디아 약세, 노무라의 삼성전자 목표가 하향(67만원→59만원)이 겹쳐 삼성전자·SK하이닉스 중심의 하락 출발 가능성이 큽니다. 외국인 매도 전환 여부를 확인해야 합니다.",
       "drivers": [
-        "필라델피아반도체 -6.40%",
-        "VIX +17.39% (21.67)"
+        "필라델피아반도체 -3.96%·엔비디아 약 -5.7%",
+        "노무라 삼성전자 목표가 67만원→59만원",
+        "현지 9일(수) FOMC 금리 인상 경계"
       ]
     },
     "코스닥": {
-      "reason": "나스닥 -2.37%로 성장주 투자심리가 위축돼 7일(월) 하락 출발 가능성이 있습니다. 러셀2000은 -0.21%에 그쳐 중소형주 낙폭은 상대적으로 작았습니다.",
+      "reason": "나스닥 -1.49%와 러셀2000 -1.72%로 위험자산 회피가 확산돼 8일(화) 한국장에서 중소형 성장주에 부담이 될 전망입니다. 7일(월) 기준 외국인 -866억·기관 -1,428억 순매도가 출발 조건입니다.",
       "drivers": [
-        "NASDAQ -2.37%",
-        "러셀2000 -0.21%"
+        "러셀2000 -1.72%",
+        "나스닥 -1.49%·VIX +7.34%"
       ]
     },
     "니케이": {
-      "reason": "4일(금) 아시아장 시세로 5일(토) 새벽 마감한 미국장보다 먼저 끝났습니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "reason": "-0.54%로 하락했으나 뉴스 본문에서 직접 촉매는 확인되지 않았습니다. 8일(화) 새벽 마감한 미국장보다 먼저 끝난 시세이므로 원인을 추정하지 않습니다.",
       "drivers": [
         "직접 촉매 확인 안 됨"
       ]
     },
     "항셍": {
-      "reason": "4일(금) 아시아장 시세로 미국장 결과가 반영되지 않았습니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "reason": "+0.36%로 소폭 올랐으나 뉴스 본문에서 직접 촉매는 확인되지 않았습니다. 8일(화) 새벽 마감한 미국장보다 먼저 끝난 시세입니다.",
       "drivers": [
         "직접 촉매 확인 안 됨"
       ]
     },
     "영국FTSE": {
-      "reason": "4일(금) 유럽장 시세로 5일(토) 새벽 마감한 미국장 마감 전에 끝났습니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "reason": "+0.01%로 사실상 보합이며 직접 촉매는 확인되지 않았습니다. 미국장 마감 전에 끝난 시세입니다.",
       "drivers": [
         "직접 촉매 확인 안 됨"
       ]
     },
     "독일DAX": {
-      "reason": "4일(금) 유럽장 시세로 미국장 급락 이전 값입니다. 뉴스 본문에서 직접 촉매는 확인되지 않았습니다.",
+      "reason": "-0.45%로 하락했으나 뉴스 본문에서 직접 촉매는 확인되지 않았습니다. 미국장 마감 전에 끝난 시세라 원인을 추정하지 않습니다.",
       "drivers": [
         "직접 촉매 확인 안 됨"
       ]
     },
     "S&P500": {
-      "reason": "기술주와 AI 관련주 약세가 지수를 끌어내렸습니다. 엔비디아 수출 조사 보도와 브로드컴 실적 앞둔 경계가 배경으로 거론되나, 본문에서 단일 원인은 확인되지 않았습니다.",
+      "reason": "엔비디아가 10-Q 제출 지연과 중국 연계 의혹 증언으로 약 5.7% 하락하고, 테슬라가 스페이스X 합병 논의 중단으로 10.36% 급락하며 지수를 끌어내렸습니다. 필요 시 방어 업종 강세는 하락폭을 일부 제한했습니다.",
       "drivers": [
-        "필라델피아반도체 -6.40%",
-        "엔비디아 수출 조사·브로드컴 실적 경계(배경)"
+        "NVDA 약 -5.7% (10-Q 지연·의회 증언)",
+        "TSLA -10.36% (합병 논의 중단)",
+        "현지 9일(수) FOMC 금리 인상 경계"
       ]
     },
     "NASDAQ": {
-      "reason": "반도체 급락이 낙폭을 키웠고 S&P500(-1.47%)보다 하락폭이 컸습니다. 기술주 비중이 높은 구조가 반영됐습니다.",
+      "reason": "엔비디아·테슬라 등 대형 기술주가 약세를 주도해 하락폭이 S&P500보다 컸습니다. 투자자 매체는 나스닥이 약세 신호에 근접했다고 전했습니다. 메타는 기술주 약세 속에서도 선방했습니다.",
       "drivers": [
-        "반도체 -6.40%",
-        "AI 트레이드 경계 심리"
+        "NVDA 약세·TSLA -10.36%",
+        "기술주 중 메타만 상대적 강세"
       ]
     },
     "DOW": {
-      "reason": "-0.77%로 나스닥보다 낙폭이 작았습니다. 직접 촉매는 확인되지 않아 기술주 약세 동조로 봅니다.",
+      "reason": "-0.67%로 나스닥보다 낙폭이 작았습니다. 기술주 비중이 낮은 지수 구성과 엔비디아 약세, 긴축 경계가 함께 작용한 것으로 보이며, 별도 직접 촉매는 뉴스에서 확인되지 않았습니다.",
       "drivers": [
-        "기술주 약세 동조"
+        "엔비디아 약세",
+        "금리 인상 경계"
       ]
     },
     "VIX": {
-      "reason": "주식 급락에 따라 변동성 지수가 +17.39% 올라 21.67이 됐습니다. 위험회피 심리가 커진 결과입니다.",
+      "reason": "증시 하락과 반도체·대형 기술주 급락으로 변동성 방어 수요가 늘어 23.26(+7.34%)으로 올랐습니다. 현지 9일(수) FOMC 직전의 불확실성도 반영됐습니다.",
       "drivers": [
-        "S&P500 -1.47%",
-        "NASDAQ -2.37%"
+        "필라델피아반도체 -3.96%",
+        "FOMC 금리 인상 경계"
       ]
     },
     "필라델피아반도체": {
-      "reason": "-6.40% 급락의 단일 촉매는 본문에서 확인되지 않았습니다. 엔비디아 중국 수출 조사와 의회·CIA 우려, 브로드컴 실적 앞둔 AI 트레이드 점검, AI 혼란에 대비한 헤지펀드의 장기 옵션 포지션이 연관 이슈입니다.",
+      "reason": "엔비디아 10-Q 제출 지연과 의회 증언 논란(중국 판매 차단 시점을 둘러싼 법무 책임자와 젠슨 황 CEO의 진술 불일치)으로 -3.96% 급락했습니다. 마이크론은 번스타인의 투자의견 하향(Outperform→Market Perform)과 다음 주 실적 부담이 겹쳤고, AMD도 중국 관련 점검 대상입니다.",
       "drivers": [
-        "엔비디아 수출 조사·CIA 우려",
-        "브로드컴 실적 경계",
-        "헤지펀드 AI 혼란 대비 옵션 포지션"
+        "NVDA 10-Q 지연·의회 증언 논란",
+        "마이크론 번스타인 투자의견 하향",
+        "AMD 중국 사업 점검"
       ]
     },
     "러셀2000": {
-      "reason": "-0.21%로 소폭 하락했습니다. 하락이 대형 기술주와 반도체에 집중됐고 중소형주는 상대적으로 덜 흔들렸습니다.",
+      "reason": "-1.72%로 대형주보다 낙폭이 컸습니다. 긴축 경계가 중소형주에 부담이 된 흐름으로 해석되나 직접 촉매는 뉴스에서 확인되지 않습니다. 주택 건설사 토llBrothers는 정규장 마감 후 가이던스 부진으로 -7.5%를 기록했습니다.",
       "drivers": [
-        "대형 기술주 중심 조정"
+        "금리 인상 경계 (직접 촉매는 불명확)",
+        "위험자산 회피 확산"
       ]
     },
     "국채2Y": {
-      "reason": "2년물 금리가 4.22%로 소폭 올랐습니다. 약한 고용지표에도 연준이 금리를 올릴 수 있다는 전망(Bloomberg)이 단기금리를 지지했습니다.",
+      "reason": "현지 9일(수) FOMC에서 0.25%p 인상이 시장에 전부 반영됐고 2027년 초 추가 인상 기대도 이어져 4.23%(+0.33%)로 소폭 올랐습니다.",
       "drivers": [
-        "연준 금리 인상 전망 우세",
-        "트럼프 대폭 인하 압박과의 엇갈림"
+        "FOMC 0.25%p 인상 전부 반영",
+        "2027년 초 추가 인상 기대"
       ]
     },
     "국채10Y": {
-      "reason": "10년물 금리는 5.02%로 -1.06% 내렸으나 여전히 높은 수준입니다. 본문에 직접 근거가 없어 주식 급락 국면의 위험회피 동조로 보며 근거는 약합니다.",
+      "reason": "5.0%(-0.36%)로 소폭 내렸습니다. 직접 촉매는 뉴스에서 확인되지 않으며, 증시 급락에 따른 위험회피가 장기물 일부 수요로 이어졌을 가능성이 있으나 근거는 약합니다.",
       "drivers": [
-        "직접 촉매 확인 안 됨",
-        "주식 급락 동조(근거 약함)"
+        "직접 촉매 없음 — 위험회피 흐름 동조 가능성"
       ]
     },
     "달러인덱스": {
-      "reason": "-0.13%의 소폭 하락입니다. 직접 촉매 없음 — 금리 전망 혼조와 위험회피 흐름 동조입니다.",
+      "reason": "104.65(-0.24%)로 소폭 약세입니다. 뉴스에 직접 근거는 없으며 원달러 하락, 금 상승과 같은 방향의 움직임입니다.",
       "drivers": [
-        "직접 촉매 없음"
+        "직접 촉매 없음 — 원달러·금 흐름과 동조"
       ]
     },
     "금": {
-      "reason": "+0.33% 소폭 상승했습니다. 직접 촉매 없음 — 주식 급락과 VIX 상승에 따른 위험회피 동조입니다.",
+      "reason": "+0.51%로 상승했습니다. 직접 촉매는 뉴스에서 확인되지 않으며, 증시 급락과 VIX 상승 국면의 안전자산 선호와 동조한 것으로 보입니다.",
       "drivers": [
-        "위험회피 동조"
+        "직접 촉매 없음 — 위험회피 동조",
+        "달러 약세"
       ]
     },
     "WTI유가": {
-      "reason": "-1.43%로 하락했습니다. 직접 촉매 없음 — 주식 급락에 따른 성장 우려 동조이며 이스라엘 정권 교체 뉴스의 영향은 본문에서 확인되지 않았습니다.",
+      "reason": "-2.35%로 하락했으나 뉴스 본문에서 직접 촉매는 확인되지 않았습니다. 증시 급락에 따른 위험자산 약세와 같은 방향입니다.",
       "drivers": [
-        "직접 촉매 없음",
-        "위험회피 동조"
+        "직접 촉매 없음 — 위험자산 약세 동조"
       ]
     },
     "원달러": {
-      "reason": "1318.08원으로 +0.13% 소폭 올랐습니다. 직접 촉매 없음 — 위험회피 분위기에 동조했습니다.",
+      "reason": "1312.1원(-0.33%)으로 하락했으며 달러인덱스 -0.24%와 같은 방향입니다. 뉴스에는 별도의 직접 촉매가 없습니다.",
       "drivers": [
-        "위험회피 동조"
+        "직접 촉매 없음 — 달러 약세 동조"
       ]
     },
     "알루미늄": {
-      "reason": "-1.85% 하락했습니다. 직접 촉매 없음 — 경기민감 원자재의 약세 동조입니다.",
+      "reason": "-5.13%로 큰 폭 하락했으나 뉴스 본문에 관련 근거가 없어 원인은 확인되지 않았습니다. 위험자산 약세 흐름과 같은 방향이라는 정도만 말할 수 있습니다.",
       "drivers": [
-        "직접 촉매 없음"
+        "직접 촉매 확인 안 됨"
       ]
     },
     "구리": {
-      "reason": "+0.67% 상승해 알루미늄과 엇갈렸습니다. 직접 촉매 없음이며 근거는 약합니다.",
+      "reason": "-0.05%로 사실상 보합이며 직접 촉매는 확인되지 않았습니다. 증시 급락과 달리 구리는 큰 반응이 없었습니다.",
       "drivers": [
-        "직접 촉매 없음"
+        "직접 촉매 없음 — 보합"
       ]
     }
   },
   "korea_market_impact": {
-    "summary": "5일(토) 새벽 마감한 미국장에서 필라델피아반도체가 -6.40% 급락해 7일(월) 코스피는 반도체 대형주 중심의 하락 출발 압력이 큽니다.",
+    "summary": "필라델피아반도체 -3.96%와 엔비디아 약세로 8일(화) 한국장은 삼성전자·SK하이닉스 중심의 하락 출발 압력이 클 것으로 예상되며, 7일(월) 기준 Risk-Off 판정이 유지되고 있습니다.",
     "positive_factors": [
-      "러셀2000 -0.21%에 그치며 미국 중소형주 낙폭이 제한됨 → 위험회피가 반도체와 대형 기술주에 집중돼 국내 시장 전반으로의 확산 여부를 가를 확인 지점이 됩니다.",
-      "WTI 83.15 (-1.43%)와 달러인덱스 104.9 (-0.13%)의 소폭 하락 → 국내 원자재 비용과 환율 부담이 급격히 커질 가능성은 제한적입니다."
+      "달러인덱스 -0.24%·원달러 1312.1원(-0.33%) → 환율 부담이 소폭 줄어 8일(화) 외국인 수급 악화를 일부 제한할 수 있습니다.",
+      "WTI유가 -2.35% → 에너지 수입 부담이 줄어 국내 물가·기업 비용 압박이 다소 완화됩니다."
     ],
     "negative_factors": [
-      "필라델피아반도체 -6.40%, 나스닥 -2.37%, VIX +17.39% → 7일(월) 국내 반도체 대형주 약세와 변동성 확대가 예상됩니다.",
-      "FOMC 금리 인상 전망 우세와 미국 10년물 5.02% → 성장주 밸류에이션 부담과 외국인 위험자산 선호 약화 가능성이 있습니다.",
-      "SK하이닉스의 24GB 모바일 D램 생산 중단과 AI 가속기의 SRAM 전환 보도 → 메모리 업체의 제품 구성 변화 뉴스가 반도체 투자심리에 부담으로 작용할 수 있습니다."
+      "필라델피아반도체 -3.96%·엔비디아 10-Q 제출 지연 → 8일(화) 삼성전자·SK하이닉스 등 반도체 대형주 약세 압력이 예상됩니다. 노무라의 삼성전자 목표가 하향도 부담입니다.",
+      "현지 9일(수) FOMC 금리 인상 경계·VIX +7.34% → 위험자산 회피로 8일(화) 외국인 순매도 전환과 코스닥 중소형주 약세 가능성이 있습니다."
     ],
-    "key_watch": "7일(월) 개장 직후 반도체 대형주 낙폭과 외국인 KOSPI 수급 방향(4일(금) 외국인 -9,792억), 원달러 1318.08 부근 움직임, 이번 주 브로드컴 실적과 FOMC 결정, 엔비디아 수출 조사 경과를 확인해야 합니다."
+    "key_watch": "8일(화) 한국장 개장 직후 삼성전자·SK하이닉스 낙폭과 외국인 매도 전환 여부, 10일 브로드컴 실적, 현지 9일(수) FOMC 결과(한국시간 10일(목) 새벽)를 확인해야 합니다."
   },
   "sector_impact": {},
   "strong_buy": [],
   "watch": [
     {
       "sector": "제약",
-      "reason": "업종 순위 1위. 6개월 상대강도 +28.0%, 업종 이익 1년 증가 +57%입니다. 시장 판정이 Risk-Off(주식 비중 0%)라 비중이 올라갈 때 먼저 볼 업종으로만 둡니다."
-    },
-    {
-      "sector": "오락·문화",
-      "reason": "업종 순위 2위. 6개월 상대강도 +28.7%, 업종 이익 1년 증가 +36%입니다. 1년 최대 낙폭 -55%로 변동성이 커 대기 명단에 둡니다."
+      "reason": "업종 순위 1위. 6개월 상대강도 +28.4%, 업종 이익 1년 증가 +57%로 앞서 있으며 비중이 올라갈 때 먼저 볼 업종입니다. 다만 과거 2018년 10월 급락 구간에서 -29.0% 손실이 났던 만큼 급락 시 방어가 보장되지 않습니다."
     },
     {
       "sector": "금융",
-      "reason": "업종 순위 3위. 6개월 상대강도 +32.6%, 업종 이익 1년 증가 +17%입니다. 금리 인상 전망과 급락 구간 민감도(과거 급락 때 시장만큼 빠진 정도)가 변수입니다."
+      "reason": "업종 순위 2위. 6개월 상대강도 +29.0%, 업종 이익 1년 증가 +17%입니다. 금리 인상 국면과 이어질 수 있으나 2020년 코로나 구간에서 -37.6%로 시장보다 더 빠진 적이 있어 급락 민감도가 높습니다."
+    },
+    {
+      "sector": "오락·문화",
+      "reason": "업종 순위 3위. 6개월 상대강도 +26.4%, 업종 이익 1년 증가 +36%입니다. 다만 변동성이 43%이고 1년 최대 낙폭이 -55%로 높아 변동 폭이 큽니다."
     },
     {
       "sector": "전기전자",
-      "reason": "업종 순위 9위. 6개월 상대강도 -9.7%이나 업종 이익 1년 증가는 +59%입니다. 5일(토) 새벽 마감한 미국 반도체 급락의 국내 전이 정도를 7일(월) 한국장에서 확인할 업종입니다."
+      "reason": "업종 순위 8위. 업종 이익 1년 증가는 +59%이나 6개월 상대강도가 -9.7%로 부진합니다. 미국 반도체 급락의 직접 영향권이라 관망이 필요합니다."
     }
   ],
   "avoid": [],
-  "summary": "5일(토) 새벽 마감한 미국장의 반도체 -6.40%, 나스닥 -2.37% 급락과 금리 인상 전망 속에 7일(월) 한국장은 약세 압력이 예상되며, 국내는 Risk-Off(주식 비중 0%)라 현금 유지가 결론이고 제약·오락·문화·금융 대기 명단은 조건 충족 뒤 재검토합니다.",
-  "strategy_brief": "5일(토) 새벽 마감한 미국장에서 반도체와 기술주가 급락했고 금리 인상 전망까지 겹쳐, 7일(월) 한국장은 반도체 대형주 중심의 약세 압력이 예상됩니다. 4일(금) 기준 국내는 Fundamentals(수출·경기·금리 등 실물 환경 점수) 55.3으로 기준 55를 넘었지만 Momentum이 19.2로 기준 50에 못 미쳐 현재 주식 비중은 0%이고 현금 100%를 유지합니다. 비중이 올라갈 때 먼저 볼 업종은 제약(6개월 상대강도 +28.0%, 업종 이익 1년 증가 +57%), 오락·문화(+28.7%, +36%), 금융(+32.6%, +17%) 순입니다. 반도체가 속한 전기전자(업종 순위 9위, 6개월 상대강도 -9.7%)와 직접 겹치진 않지만, 시장 전체가 급락하면 함께 빠질 수 있습니다. 대기 명단 상위 2종목을 같은 금액으로 담았을 때 1일 VaR 95%(하루 손실 한도 추정)는 -3.7%이고, 과거 2020 코로나 급락 구간에서는 -33.8%까지 밀렸습니다.",
-  "strategy_headline": "미국 반도체 급락 → 7일(월) 국내 약세 압력, 현금 유지",
+  "summary": "8일(화) 새벽 마감한 미국장의 엔비디아 약세와 필라델피아반도체 -3.96%, 현지 9일(수) 금리 인상 경계가 8일(화) 한국장의 반도체 중심 하락 압력으로 이어질 전망이며, 7일(월) 기준 Risk-Off(주식 비중 0%)가 유지되므로 현금을 지키고 제약·금융·오락·문화 대기 명단을 재검토할 조건(Momentum 50 이상)을 기다립니다.",
+  "strategy_brief": "8일(화) 새벽 마감한 미국장은 엔비디아의 10-Q 제출 지연과 의회 증언 논란, 테슬라의 스페이스X 합병 무산 충격으로 필라델피아반도체 -3.96%, 나스닥 -1.49%, 러셀2000 -1.72%를 기록하며 기술주 중심 약세를 보였습니다. 이 영향은 8일(화) 한국장에서 처음 반영되므로 삼성전자·SK하이닉스 중심의 하락 출발 압력이 예상되고, 노무라의 삼성전자 목표가 하향(67만원→59만원)도 부담입니다. 7일(월) 기준 국내 시장 판정은 Risk-Off이고 현재 주식 비중은 0%입니다. Fundamentals는 55.1로 기준(55)을 충족했지만 Momentum은 20.2로 기준(50)에 미달해, 하루 반등만으로 국면 전환을 단정하지 않고 현금 100%를 유지합니다. 비중이 올라갈 때 먼저 볼 업종은 제약(6개월 상대강도 +28.4%·이익 +57%), 금융(+29.0%·+17%), 오락·문화(+26.4%·+36%) 순이며, 이 후보 묶음의 하루 손실 한도 추정(VaR 95%)은 -3.1%이고 과거 급락 구간에서는 2020년 코로나 -31.4%, 2018년 10월 -21.5%의 손실이 있었습니다.",
+  "strategy_headline": "미국 반도체 급락·긴축 경계 — 현금 100% 유지",
   "strategy_points": [
-    "5일(토) 새벽 마감한 미국장에서 필라델피아반도체(미국 반도체 대형주 지수) -6.40%, 나스닥 -2.37%, VIX(변동성 지수, 시장 공포 지표) +17.39% → 7일(월) 한국장은 반도체 중심 약세 출발 가능성이 큽니다.",
-    "트럼프 대통령의 연준 대폭 인하 압박과 시장의 FOMC(연준 통화정책 결정 회의) 금리 인상 전망 우세, 미국 10년물 5.02% → 성장주 밸류에이션(주가가 이익 대비 비싼 정도) 부담과 외국인 수급(투자자별 자금 흐름) 변수로 이어집니다.",
-    "4일(금) 기준 국내는 9단계 Capitulation(투매, 매도가 매도를 부르는 구간) 31거래일째이고 Momentum(가격·수급 반응 점수) 19.2로 기준 50에 못 미칩니다. 시장 폭(오르는 종목이 퍼진 정도)은 4일(금) 상승 507·하락 1969로 얕았고 외국인 KOSPI는 -9,792억 순매도였습니다.",
-    "제약·오락·문화·금융 상위 업종은 비중이 올라갈 때 먼저 볼 업종일 뿐, Risk-Off(위험회피) 판정이 유지되는 한 현금 100%와 신규 진입 보류가 전제입니다."
+    "8일(화) 새벽 마감한 미국장에서 엔비디아 10-Q(분기보고서) 제출 지연 여파로 필라델피아반도체(미국 반도체 대표 지수)가 -3.96%, 나스닥이 -1.49% 하락 → 8일(화) 한국장은 삼성전자·SK하이닉스 중심 약세 압력이 예상됩니다.",
+    "현지 9일(수) FOMC에서 0.25%p 금리 인상이 이미 시장에 반영된 가운데 VIX(변동성지수, 시장 불안 척도)가 23.26(+7.34%)으로 올랐고 2년물 금리도 4.23%로 올라 리스크오프(위험자산 회피) 부담이 이어집니다.",
+    "국내는 7일(월) 기준 9단계 Capitulation(투매 국면)이 32거래일째이고 Momentum(가격·수급 반응 점수)은 20.2로 기준 50에 못 미칩니다. 시장 폭(상승 종목 비율)은 20일선 위 75.2%로 양호하지만 수급(투자자별 매매 흐름)은 KOSPI 외국인이 7일(월) 5,877억 순매도여서 8일(화) 외국인 흐름 확인이 필요합니다.",
+    "제약·금융·오락·문화는 비중이 올라갈 때 먼저 볼 업종이며 반도체 중심 전기전자(6개월 상대강도 -9.7%)는 미국 기술주 약세와 같은 방향입니다. 현재는 신규 진입을 보류하고 현금 비중을 유지합니다."
   ],
   "top_picks": [
     {
@@ -4481,7 +4486,7 @@
           "name": "셀트리온",
           "code": "068270",
           "signal": "prime",
-          "reason": "대기 — 필라델피아반도체 -6.40% 충격으로 7일(월) 반도체 중심 약세 압력이 예상되는 국면에서, 반도체와 직접 연관이 낮은 제약 업종(업종 순위 1위)의 업종 내 1위로 Risk-Off 판정 아래 대기 명단 최상단입니다. Score 94, 업종 내 종합 87(Quality 78·Trend 89·Low Vol 94), 목표가 16↑ 1↓/17곳, 1년 EPS +136%입니다. 전환 조건: Fundamentals 55.3(기준 55 이상, 현재 충족)과 Momentum 19.2(기준 50 이상, 미충족)가 함께 충족될 때 대기 명단 재검토. 리스크: 변동성 35%, Beta 0.28이지만 급락 구간 민감도 0.80, 1일 VaR 95% -3.6%(하루 손실 한도 추정), 1년 최대 낙폭 -33%이고 2020 코로나 급락 때 대기 명단 상위 2종목은 -33.8%였습니다.",
+          "reason": "대기 — 미국 반도체 급락과 긴축 경계로 8일(화) 한국장 변동성이 커질 전망이고, Risk-Off 판정(주식 비중 0%) 속에서 제약은 업종 순위 1위입니다. 업종 내 1위로 Score 95·업종 내 종합 89(Quality 76·Trend 95·Low Vol 97), 목표가 16↑ 1↓/17곳이며 52주 고점 대비 -15.5%입니다. 전환 조건: Fundamentals 55 이상(현재 55.1로 충족)과 Momentum 50 이상(현재 20.2로 미달)이 함께 충족돼야 하며 하루 반등만으로 전환을 단정하지 않고 대기 명단을 재검토합니다. 리스크: 60일 변동성 35%, Beta 0.28이나 급락 구간 민감도 0.80, 1일 VaR 95% -3.6%, 1년 최대 낙폭 -33%입니다. 매매 전 점검상 두 종목 묶음의 1일 VaR 99% -5.6%로 하루 손실 한도 추정이 5%를 넘습니다.",
           "rrg_tracked": true,
           "rrg_actual_sector": "제약",
           "rrg_sector_match": true,
@@ -4492,7 +4497,7 @@
           "name": "동국제약",
           "code": "086450",
           "signal": "prime",
-          "reason": "대기 — 미국 반도체 급락에 따른 7일(월) 국내 변동성 확대 우려 속에서 제약 업종(업종 순위 1위)의 업종 내 2위 차순위 후보입니다. Score 87, 업종 내 종합 79(Quality 94·Trend 75·Low Vol 67), 목표가 2↑ 0↓/5곳(표본 적음), 1년 EPS +8%입니다. 전환 조건: Fundamentals 55.3(기준 55 이상, 현재 충족)과 Momentum 19.2(기준 50 이상, 미충족) 충족 시 대기 명단 재검토. 리스크: 변동성 51%, Beta 0.29, 급락 구간 민감도 0.79, 1일 VaR 95% -4.7%, 1년 최대 낙폭 -45%.",
+          "reason": "대기 — 반도체 약세 압력이 큰 8일(화) 한국장에서 제약은 업종 순위 1위 후보군이며 Risk-Off 판정(주식 비중 0%)이 전제입니다. 업종 내 2위로 Score 87·업종 내 종합 79(Quality 95·Trend 76·Low Vol 68), 목표가 2↑ 0↓/5곳, 1년 EPS 증가 +8%이고 52주 고점 대비 -17.0%입니다. 전환 조건: Fundamentals 55 이상(현재 55.1로 충족)과 Momentum 50 이상(현재 20.2로 미달)이 함께 충족돼야 합니다. 리스크: 60일 변동성 50%, Beta 0.29, 급락 구간 민감도 0.79, 1일 VaR 95% -4.7%, 1년 최대 낙폭 -45%입니다.",
           "rrg_tracked": true,
           "rrg_actual_sector": "제약",
           "rrg_sector_match": true,
@@ -4503,25 +4508,6 @@
       "sector_rank": 1
     },
     {
-      "sector": "오락·문화",
-      "rrg_quadrant": "",
-      "reason": "",
-      "stocks": [
-        {
-          "name": "CJ ENM",
-          "code": "035760",
-          "signal": "prime",
-          "reason": "대기 — 미국 기술주 급락과 VIX 상승으로 7일(월) 변동성 확대가 예상되는 국면에서, Risk-Off 판정 아래 오락·문화(업종 순위 2위, 6개월 상대강도 +28.7%, 업종 이익 +36%)의 업종 내 2위 대기 종목입니다. Score 77, 업종 내 종합 53(Quality 80·Trend 60·Low Vol 20), 목표가 7↑ 5↓/10곳, 1년 EPS +300%이며 1개월 +17.4% 급등은 부담입니다. 전환 조건: Fundamentals 55.3(기준 55 이상, 현재 충족)과 Momentum 19.2(기준 50 이상, 미충족)가 함께 충족될 때 대기 명단 재검토. 리스크: 변동성(60일) 83%로 연 60%를 넘어 비중을 줄여 잡는 편이 안전하다는 점검 주의 항목입니다. Beta 0.10이나 급락 구간 민감도 0.94, 1일 VaR 95% -5.2%, 1년 최대 낙폭 -64%이고, 두 대기 종목 합산 1일 VaR 99% -6.3%도 5%를 넘어 주의가 필요합니다.",
-          "rrg_tracked": true,
-          "rrg_actual_sector": "오락·문화",
-          "rrg_sector_match": true,
-          "rrg_signal": "leading",
-          "focus": true
-        }
-      ],
-      "sector_rank": 2
-    },
-    {
       "sector": "금융",
       "rrg_quadrant": "",
       "reason": "",
@@ -4530,22 +4516,41 @@
           "name": "메리츠금융지주",
           "code": "138040",
           "signal": "prime",
-          "reason": "대기 — 금리 인상 전망 우세와 미국 10년물 5.02%가 금융에 주는 영향이 엇갈리는 가운데, Risk-Off 판정 아래 금융(업종 순위 3위, 6개월 상대강도 +32.6%, 업종 이익 +17%)의 업종 내 1위 후보입니다. Score 88, 업종 내 종합 75(Quality 70·Trend 100·Low Vol 55), 목표가 1↑ 0↓/4곳(표본 적음), 1년 EPS +5%입니다. 전환 조건: Fundamentals 55.3(기준 55 이상, 현재 충족)과 Momentum 19.2(기준 50 이상, 미충족) 충족 시 대기 명단 재검토. 리스크: 변동성 46%, 급락 구간 민감도 1.18로 급락 시 시장보다 더 빠졌고, 1일 VaR 95% -4.0%, 1년 최대 낙폭 -31%, 2020 코로나 급락 때 금융 업종은 -37.5%였습니다.",
+          "reason": "대기 — 금리 인상 경계 속에서 8일(화) 외국인 수급 변동이 예상되며, Risk-Off 판정(주식 비중 0%) 아래 금융은 업종 순위 2위입니다. 업종 내 1위로 Score 89·업종 내 종합 77(Quality 74·Trend 100·Low Vol 58), 목표가 1↑ 0↓/4곳으로 커버리지가 얇고 52주 고점 대비 -20.4%, 1개월 -10.7%입니다. 전환 조건: Fundamentals 55 이상(현재 55.1로 충족)과 Momentum 50 이상(현재 20.2로 미달)이 모두 충족돼야 합니다. 리스크: 60일 변동성 46%, Beta 0.20이나 급락 구간 민감도 1.18로 급락 시 시장보다 더 빠질 수 있고, 1일 VaR 95% -4.0%, 1년 최대 낙폭 -31%이며 2020년 코로나 구간 금융 업종은 -37.6%였습니다. 매매 전 점검상 두 종목 묶음의 1일 VaR 99% -5.6%로 주의가 필요합니다.",
           "rrg_tracked": true,
           "rrg_actual_sector": "금융",
           "rrg_sector_match": true,
           "rrg_signal": "weakening",
-          "focus": false
+          "focus": true
         },
         {
           "name": "하나금융지주",
           "code": "086790",
           "signal": "prime",
-          "reason": "대기 — 미국 금리 인상 전망과 위험회피 확산으로 7일(월) 외국인 수급이 변수인 상황에서, 금융 업종(업종 순위 3위)의 업종 내 2위 후보입니다. Score 85, 업종 내 종합 77(Quality 65·Trend 75·Low Vol 90), 목표가 5↑ 2↓/16곳, 1년 EPS +10%입니다. 전환 조건: Fundamentals 55.3(기준 55 이상, 현재 충족)과 Momentum 19.2(기준 50 이상, 미충족) 충족 시 대기 명단 재검토. 리스크: 변동성 31%, Beta 0.28이지만 급락 구간 민감도 1.14, 1일 VaR 95% -3.5%, 1년 최대 낙폭 -20%이고 2020 코로나 급락 때 금융 업종은 -37.5%였습니다.",
+          "reason": "대기 — 금리 인상 경계 국면에서 금융은 업종 순위 2위이며 Risk-Off 판정(주식 비중 0%)이 전제입니다. 업종 내 2위로 Score 85·업종 내 종합 77(Quality 63·Trend 79·Low Vol 90), 목표가 5↑ 2↓/16곳, 1년 EPS 증가 +10%이고 52주 고점 대비 -15.4%입니다. 전환 조건: Fundamentals 55 이상(현재 55.1로 충족)과 Momentum 50 이상(현재 20.2로 미달)이 함께 충족돼야 합니다. 리스크: 60일 변동성 31%, Beta 0.28이나 급락 구간 민감도 1.14, 1일 VaR 95% -3.5%, 1년 최대 낙폭 -20%입니다.",
           "rrg_tracked": true,
           "rrg_actual_sector": "금융",
           "rrg_sector_match": true,
-          "rrg_signal": "weakening",
+          "rrg_signal": "leading",
+          "focus": false
+        }
+      ],
+      "sector_rank": 2
+    },
+    {
+      "sector": "오락·문화",
+      "rrg_quadrant": "",
+      "reason": "",
+      "stocks": [
+        {
+          "name": "CJ ENM",
+          "code": "035760",
+          "signal": "prime",
+          "reason": "대기 — 위험자산 회피가 확산되는 8일(화) 한국장에서 오락·문화는 업종 순위 3위이며 Risk-Off 판정(주식 비중 0%)이 전제입니다. 업종 내 1위로 Score 80·업종 내 종합 60(Quality 80·Trend 80·Low Vol 20), 목표가 7↑ 5↓/10곳, 1년 EPS 증가 +300%이고 52주 고점 대비 -37.6%, 1개월 +8.7%입니다. 전환 조건: Fundamentals 55 이상(현재 55.1로 충족)과 Momentum 50 이상(현재 20.2로 미달)이 함께 충족돼야 합니다. 리스크: 60일 변동성 84%, Beta 0.10이나 급락 구간 민감도 0.94, 1일 VaR 95% -5.2%, 1년 최대 낙폭 -64%로 변동 폭이 큽니다.",
+          "rrg_tracked": true,
+          "rrg_actual_sector": "오락·문화",
+          "rrg_sector_match": true,
+          "rrg_signal": "leading",
           "focus": false
         }
       ],
@@ -4554,6 +4559,6 @@
   ],
   "caution_sectors": [
     "제약",
-    "오락·문화"
+    "금융"
   ]
 }
