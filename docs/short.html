@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SEMon Short</title>
+<link rel="icon" href="./favicon.svg" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet" />
+<style>
+:root{--ink:#1f2937;--ink2:#6b7280;--ink3:#9ca3af;--rule:#e5e7eb;--rule2:#f3f4f6;--wash:#f9fafb;
+  --up:#dc2626;--dn:#2563eb;--a:#1f2937;--b:#dc2626}
+body{font-variant-numeric:tabular-nums;background:#f9fafb}
+.ko-i{font-size:12px;font-weight:400;color:var(--ink3);margin-left:6px}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.header-inner{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{white-space:nowrap}
+.pill-on{background:#1f2937 !important;color:#fff !important}
+.panel{background:#fff;border:1px solid #f3f4f6;border-radius:.5rem;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px 20px;margin-bottom:16px}
+.ptitle{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ptitle h2{font-size:1.05rem;font-weight:700;color:var(--ink);margin:0}
+.ptitle p{font-size:12px;color:var(--ink3);margin:0;max-width:60em}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.metric{background:var(--wash);border-radius:6px;padding:10px 12px}
+.metric .k{font-size:12.5px;font-weight:600;color:var(--ink)}
+.metric .v{font-size:26px;font-weight:700;line-height:1.15;margin-top:4px;color:var(--ink)}
+.metric .d{font-size:12px;color:var(--ink2);margin-top:2px}
+.box{position:relative;margin-top:14px}
+.box svg{display:block;width:100%;height:auto;overflow:visible}
+.box svg text{font-size:11px;fill:var(--ink2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:16px;border-top:2px solid var(--c);vertical-align:middle;margin-right:5px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--rule2);white-space:nowrap}
+th{font-weight:600;font-size:12px;color:var(--ink);border-bottom:1px solid var(--rule);vertical-align:bottom;cursor:pointer;user-select:none}
+th .ko{display:block;font-size:10.5px;font-weight:400;color:var(--ink3)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td.l,th.l{text-align:left}
+td.nm b{font-weight:600;color:var(--ink)}
+td.nm small{color:var(--ink3);margin-left:4px}
+tr.sel td{background:#fef2f2}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--wash)}
+.bar{display:inline-block;width:52px;height:6px;background:var(--rule2);border-radius:2px;vertical-align:middle;margin-left:6px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--c,#9ca3af)}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;padding:0 6px;border-radius:3px;margin-left:6px;background:#fee2e2;color:#b91c1c}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-size:12px;padding:2px 10px;border-radius:4px;background:var(--rule2);color:var(--ink)}
+.tabs button.on{background:#1f2937;color:#fff}
+.stack{display:flex;height:14px;border-radius:3px;overflow:hidden;min-width:220px}
+.stack i{display:block;height:100%}
+.note{font-size:12px;color:var(--ink3);margin-top:10px;line-height:1.6}
+@media (max-width:760px){.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container mx-auto px-4 py-6 max-w-screen-2xl">
+  <header class="mb-6">
+    <div class="header-inner">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-800">Short <span class="text-lg font-normal text-gray-400">Market → Sector → Stock · Squeeze Monitor — Korea</span></h1>
+        <div class="text-sm text-gray-500 mt-1" id="status">Loading...</div>
+      </div>
+      <div class="nav-links" id="nav"></div>
+    </div>
+  </header>
+  <div id="loading" class="panel text-center text-gray-500">Loading Data...</div>
+  <main id="app"></main>
+</div>
+<script>
+const NAV=[{href:"reflex.html",label:"Reflex"},{href:"picks.html",label:"Picks"},{href:"index.html",label:"RRG"},{href:"momentum.html",label:"Momentum"},{href:"heatmap.html",label:"Heatmap"},{href:"short.html",label:"Short",cur:true},{href:"cal.html",label:"Calendar"},{href:"https://eqmon.duckdns.org",home:true}];
+const INV={foreign:["외국인","#dc2626"],inst:["기관","#1f2937"],retail:["개인","#93c5fd"],etc:["기타","#d1d5db"]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=(v,d=2)=>v==null||isNaN(v)?"—":(v*100).toFixed(d)+"%";
+const spct=(v,d=1)=>v==null||isNaN(v)?"—":(v>0?"+":v<0?"−":"")+Math.abs(v*100).toFixed(d)+"%";
+const tone=v=>v==null?"":v>0?"up":v<0?"dn":"";
+const num=(v,d=1)=>v==null||isNaN(v)?"—":Number(v).toFixed(d);
+const won=v=>v==null?"—":v>=1e12?(v/1e12).toFixed(2)+"조":v>=1e8?Math.round(v/1e8).toLocaleString()+"억":Math.round(v).toLocaleString();
+$("#nav").innerHTML=NAV.map(n=>n.home
+  ?`<a href="${n.href}" style="font-size:12px;color:#fff;text-decoration:none;padding:4px 10px;border:1px solid #334155;border-radius:6px;background:#1e293b;">HOME</a>`
+  :`<a href="${n.href}" class="px-3 py-1 text-xs rounded bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors font-medium${n.cur?" pill-on":""}"${n.cur?' aria-current="page"':""}>${esc(n.label)}</a>`).join("");
+const get=u=>fetch(u+"?t="+Date.now()).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
+
+let D, MKT="ALL", SEC=null, SORT={squeeze:["score",-1],stocks:["bal_pct",-1],sectors:["bal_cap",-1]};
+
+// ── 라인 차트 (두 축) ──
+function lines(s){
+  const W=900,H=200,L=44,R=48,T=10,B=24;
+  const a=s.short_ratio||[], b=s.bal_cap||[], da=s.trade_dates||[], db=s.bal_dates||[];
+  const dates=[...new Set([...da,...db])].sort(); if(dates.length<2) return "";
+  const xi=Object.fromEntries(dates.map((d,i)=>[d,i]));
+  const x=i=>L+(W-L-R)*i/(dates.length-1);
+  const rng=v=>{const f=v.filter(z=>z!=null);const lo=Math.min(...f),hi=Math.max(...f);return [lo,hi===lo?lo+1e-9:hi]};
+  const [a0,a1]=rng(a),[b0,b1]=rng(b);
+  const ya=v=>T+(H-T-B)*(1-(v-a0)/(a1-a0)), yb=v=>T+(H-T-B)*(1-(v-b0)/(b1-b0));
+  const path=(v,ds,y)=>v.map((z,i)=>z==null?"":`${i?"L":"M"}${x(xi[ds[i]]).toFixed(1)},${y(z).toFixed(1)}`).join("");
+  let g="";
+  for(let k=0;k<=3;k++){const yy=T+(H-T-B)*k/3;
+    g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#f3f4f6"/>`+
+       `<text x="${L-6}" y="${yy+4}" text-anchor="end">${pct(a1-(a1-a0)*k/3,1)}</text>`+
+       `<text x="${W-R+6}" y="${yy+4}">${pct(b1-(b1-b0)*k/3,2)}</text>`;}
+  [0,Math.floor(dates.length/2),dates.length-1].forEach(i=>g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${dates[i].slice(5)}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}">${g}<path d="${path(a,da,ya)}" fill="none" stroke="var(--a)" stroke-width="1.5"/><path d="${path(b,db,yb)}" fill="none" stroke="var(--b)" stroke-width="2"/></svg>`;
+}
+
+function market(){
+  const m=D.market;
+  const card=(k,lab)=>{const x=m[k]||{};return `<div class="metric"><div class="k">${lab}</div>
+    <div class="v">${pct(x.short_ratio)}</div>
+    <div class="d">공매도 비중 (거래대금) · 5일 ${pct(x.short_ratio_5d)} · 20일 ${pct(x.short_ratio_20d)}</div>
+    <div class="d">잔고 ${won(x.bal_val)} · 시총 대비 ${pct(x.bal_cap)} · 5일 <span class="${tone(x.bal_chg_5d)}">${spct(x.bal_chg_5d)}</span></div></div>`};
+  const s=(m[MKT]||{}).series||{};
+  return `<section class="panel"><div class="ptitle"><h2>Short Market Analysis <span class="ko-i">시장 공매도</span></h2>
+    <div class="tabs" id="mkt-tabs">${["ALL","KOSPI","KOSDAQ"].map(k=>`<button data-m="${k}" class="${k===MKT?"on":""}">${k}</button>`).join("")}</div></div>
+    <div class="metrics">${card("ALL","전체")}${card("KOSPI","KOSPI")}${card("KOSDAQ","KOSDAQ")}</div>
+    <div class="box">${lines(s)}</div>
+    <div class="legend"><span style="--c:var(--a)">공매도 거래 비중 (왼쪽)</span><span style="--c:var(--b)">공매도 잔고 / 시총 (오른쪽)</span></div></section>`;
+}
+
+function sortRows(rows,key){const [k,dir]=SORT[key];return rows.slice().sort((a,b)=>{const x=a[k],y=b[k];
+  if(typeof x==="string"||typeof y==="string") return String(x??"").localeCompare(String(y??""),"ko")*-dir;
+  return ((x??-1e18)-(y??-1e18))*dir})}
+function th(key,k,lab,ko,l){return `<th class="${l?"l":""}" data-t="${key}" data-k="${k}">${lab}${SORT[key][0]===k?(SORT[key][1]<0?" ▾":" ▴"):""}${ko?`<span class="ko">${ko}</span>`:""}</th>`}
+
+function stockTable(key,codes,title,sub){
+  const rows=sortRows(codes.map(c=>D.stocks[c]).filter(Boolean),key);
+  const mx=Math.max(...rows.map(r=>r.bal_pct||0),1e-9);
+  return `<div class="scroll"><table><thead><tr>
+    ${th(key,"name","종목","",1)}${th(key,"sector","업종","",1)}
+    ${th(key,"score","Squeeze","점수 0~100")}
+    ${th(key,"bal_pct","SI % Out","잔고/상장주식")}${th(key,"dtc","Cover Days","잔고/14일 평균거래량")}${th(key,"short_ratio","Short Vol %","14일 공매도 비중")}
+    ${th(key,"bal_chg_5d","잔고 5일","")}${th(key,"ca_ratio","CA","5일 추정 환매수/잔고")}
+    ${th(key,"ret_5d","5일","수익률")}${th(key,"ret_20d","20일","수익률")}${th(key,"bal_val","잔고 금액","")}
+    </tr></thead><tbody>${rows.map(r=>`<tr>
+      <td class="nm"><b>${esc(r.name)}</b><small>${r.code}</small>${r.alert?'<span class="tag">경계</span>':""}</td>
+      <td class="l" style="color:var(--ink2)">${esc(r.sector)}</td>
+      <td>${num(r.score,0)}<span class="bar" style="--c:#dc2626"><i style="width:${Math.max(0,Math.min(100,r.score||0))}%"></i></span></td>
+      <td>${pct(r.bal_pct)}<span class="bar"><i style="width:${100*(r.bal_pct||0)/mx}%"></i></span></td>
+      <td>${num(r.dtc,1)}</td><td>${pct(r.short_ratio,1)}</td>
+      <td class="${tone(r.bal_chg_5d)}">${spct(r.bal_chg_5d)}</td><td>${pct(r.ca_ratio,0)}</td>
+      <td class="${tone(r.ret_5d)}">${spct(r.ret_5d)}</td><td class="${tone(r.ret_20d)}">${spct(r.ret_20d)}</td>
+      <td>${won(r.bal_val)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function squeeze(){
+  const n=D.squeeze.filter(c=>D.stocks[c]?.alert).length;
+  return `<section class="panel"><div class="ptitle"><h2>Short Squeeze Monitor <span class="ko-i">CA + SI · 경계 ${n}종목</span></h2>
+    <p>점수 = 잔고비율·커버일수·CA·5일 수익률 백분위 평균 (잔고 ${pct(D.params.min_bal_pct,1)} 이상). 경계 = 점수 ${D.params.alert_score}+ · 잔고 감소 · 주가 상승.</p></div>
+    ${stockTable("squeeze",D.squeeze)}</section>`;
+}
+
+function sectors(){
+  const rows=sortRows(D.sectors,"sectors");
+  const mx=Math.max(...rows.map(r=>r.bal_cap||0),1e-9);
+  return `<section class="panel"><div class="ptitle"><h2>Sector Short <span class="ko-i">업종 공매도 · 행을 누르면 종목</span></h2>
+    <p>잔고/시총은 업종 합산, 커버일수는 잔고금액 가중.</p></div>
+    <div class="scroll"><table><thead><tr>${th("sectors","sector","업종","",1)}${th("sectors","n","종목수","")}
+    ${th("sectors","bal_cap","잔고/시총","")}${th("sectors","bal_chg_5d","잔고 5일","")}${th("sectors","short_ratio","Short Vol %","14일")}
+    ${th("sectors","dtc","Cover Days","")}${th("sectors","alerts","경계","")}${th("sectors","bal_val","잔고 금액","")}<th class="l">잔고 상위</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr class="click${r.sector===SEC?" sel":""}" data-s="${esc(r.sector)}">
+      <td><b>${esc(r.sector)}</b></td><td>${r.n}</td>
+      <td>${pct(r.bal_cap)}<span class="bar" style="--c:#1f2937"><i style="width:${100*(r.bal_cap||0)/mx}%"></i></span></td>
+      <td class="${tone(r.bal_chg_5d)}">${spct(r.bal_chg_5d)}</td><td>${pct(r.short_ratio,1)}</td><td>${num(r.dtc,1)}</td>
+      <td>${r.alerts||""}</td><td>${won(r.bal_val)}</td>
+      <td class="l" style="color:var(--ink2)">${(r.top||[]).map(t=>`${esc(t.name)} ${pct(t.bal_pct,1)}`).join(" · ")}</td></tr>`).join("")}</tbody></table></div></section>`;
+}
+
+function stocks(){
+  const codes=SEC?Object.keys(D.stocks).filter(c=>D.stocks[c].sector===SEC):D.top_si;
+  return `<section class="panel" id="stocks"><div class="ptitle"><h2>${SEC?esc(SEC):"Short Interest 상위"} <span class="ko-i">개별종목${SEC?' · <a href="#" id="clr" style="color:#2563eb">전체 상위로</a>':""}</span></h2></div>
+    ${stockTable("stocks",codes)}</section>`;
+}
+
+function investor(){
+  const v=D.investor; if(!v) return "";
+  const keys=Object.keys(INV);
+  const bar=sh=>`<div class="stack">${keys.filter(k=>sh[k]!=null).map(k=>`<i title="${INV[k][0]} ${pct(sh[k],1)}" style="width:${100*sh[k]}%;background:${INV[k][1]}"></i>`).join("")}</div>`;
+  return `<section class="panel"><div class="ptitle"><h2>외인·기관별 Short <span class="ko-i">투자자별 공매도 거래대금 비중</span></h2>
+    <p>KRX 시장 단위 집계. 기관별(증권사·운용사) 공시 랭킹은 다음 단계에서 추가합니다.</p></div>
+    <div class="scroll"><table><thead><tr><th class="l">시장</th><th class="l">최근 5일</th><th class="l">최근 20일</th>${keys.map(k=>`<th>${INV[k][0]} 5일</th>`).join("")}</tr></thead>
+    <tbody>${Object.entries(v).map(([m,x])=>`<tr><td><b>${m}</b></td><td class="l">${bar(x.share_5d)}</td><td class="l">${bar(x.share_20d)}</td>
+      ${keys.map(k=>`<td>${pct(x.share_5d[k],1)}<span style="color:var(--ink3);font-size:11px"> (${spct((x.share_5d[k]??0)-(x.share_20d[k]??0))}p)</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="legend">${keys.map(k=>`<span style="--c:${INV[k][1]}">${INV[k][0]}</span>`).join("")}</div></section>`;
+}
+
+function render(){
+  $("#app").innerHTML=market()+squeeze()+sectors()+stocks()+investor()+
+    `<p class="note">공매도 잔고는 KRX가 D+2에 공시해 잔고 기준일이 거래일보다 이틀 늦습니다. CA(추정 환매수) = 5일 공매도 거래량 − 5일 잔고 증가분으로, 실제 상환 수량과 다를 수 있습니다. 참고용 지표이며 매매 신호가 아닙니다.</p>`;
+  document.querySelectorAll("#mkt-tabs button").forEach(b=>b.onclick=()=>{MKT=b.dataset.m;render()});
+  document.querySelectorAll("th[data-t]").forEach(h=>h.onclick=()=>{const t=h.dataset.t,k=h.dataset.k;SORT[t]=[k,SORT[t][0]===k?-SORT[t][1]:-1];render()});
+  document.querySelectorAll("tr[data-s]").forEach(r=>r.onclick=()=>{SEC=SEC===r.dataset.s?null:r.dataset.s;render();$("#stocks").scrollIntoView({behavior:"smooth"})});
+  const c=$("#clr"); if(c) c.onclick=e=>{e.preventDefault();SEC=null;render()};
+}
+
+get("data/short.json").then(d=>{
+  D=d; $("#loading").remove();
+  $("#status").innerHTML=`거래 ${d.asof_trade} · 잔고 ${d.asof_balance} (D+2 공시) · 업데이트 ${d.updated}`;
+  render();
+}).catch(e=>{$("#loading").textContent="데이터 없음 — short.py 실행 후 표시됩니다 ("+e.message+")"});
+</script>
+</body>
+</html>

@@ -7,3 +7,4 @@
 7 * * * * /home/ubuntu/semon/krx_watch.sh >> /home/ubuntu/semon/logs/krx_watch.log 2>&1
 40 16 * * 1-5 cd /home/ubuntu/semon && /home/ubuntu/semon/venv/bin/python3 macro_kr.py >> logs/macro_kr.log 2>&1; /home/ubuntu/semon/venv/bin/python3 reflex_data.py daily >> logs/reflex_data.log 2>&1; /home/ubuntu/semon/venv/bin/python3 reflex.py --push >> logs/reflex.log 2>&1
 30 18 * * 1-5 cd /home/ubuntu/semon && venv/bin/python3 stock_data.py daily >> logs/stock_daily.log 2>&1; venv/bin/python3 reflex_ensemble.py --push >> logs/ensemble.log 2>&1; venv/bin/python3 stock_score.py --push >> logs/picks.log 2>&1
+50 18 * * 1-5 cd /home/ubuntu/semon && venv/bin/python3 short_data.py daily >> logs/short_data.log 2>&1; venv/bin/python3 short.py --push >> logs/short.log 2>&1
