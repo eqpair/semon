@@ -141,7 +141,8 @@ tr.cur td{background:var(--wash);font-weight:600}
         <h1 class="text-3xl font-bold text-gray-800" id="h1"></h1>
         <div class="text-sm text-gray-500 mt-1" id="status">Loading...</div>
       </div>
-      <div class="nav-links" id="nav"></div>
+      <div class="nav-links" id="eq-nav-wrap"><div id="eq-nav"></div>
+<script src="./nav.js"></script></div>
     </div>
   </header>
 
@@ -154,7 +155,6 @@ const CONFIG = {
   title:"SEMon Reflexivity — Korea",
   subtitle:"Korea Equities", priceKo:"KOSPI",
   json:"data/reflex.json",
-  nav:[{href:"reflex.html",label:"Reflex",cur:true},{href:"picks.html",label:"Picks"},{href:"index.html",label:"RRG"},{href:"momentum.html",label:"Momentum"},{href:"heatmap.html",label:"Heatmap"},{href:"cal.html",label:"Calendar"},{href:"https://eqmon.duckdns.org",home:true}],
   verdictMin:3, dayUnit:"거래일", window:"3년(756거래일)", since:"2011", priceName:"KOSPI",
   perfBasis:"합성지수(KOSPI 85 : KOSDAQ 15)",
   asof:d=>`${d.asof} 장 마감 (미국 ${d.src.us||"—"})`,
@@ -207,9 +207,6 @@ function norm(j){
 
 document.title=CONFIG.title;
 $("#h1").innerHTML=`Reflexivity <span class="text-lg font-normal text-gray-400">${esc(CONFIG.subtitle)}</span>`;
-$("#nav").innerHTML=CONFIG.nav.map(n=>n.home
-  ?`<a href="${n.href}" style="font-size:12px;color:#fff;text-decoration:none;padding:4px 10px;border:1px solid #334155;border-radius:6px;background:#1e293b;">HOME</a>`
-  :`<a href="${n.href}" class="px-3 py-1 text-xs rounded bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors font-medium${n.cur?" pill-on":""}"${n.cur?' aria-current="page"':""}>${esc(n.label)}</a>`).join("");
 
 fetch(CONFIG.json+"?t="+Date.now()).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(j=>render(norm(j))).catch(e=>{
   $("#loading").innerHTML=`<span class="text-red-500">데이터 로드 실패 (${esc(e.message)})</span>`;

@@ -140,23 +140,20 @@ tr.s3 td{background:var(--wash)} tr.s3 td.nm b{font-weight:700}
         <h1 class="text-3xl font-bold text-gray-800">Picks <span class="text-lg font-normal text-gray-400">Market → Sector → Stock — Korea</span></h1>
         <div class="text-sm text-gray-500 mt-1" id="status">Loading...</div>
       </div>
-      <div class="nav-links" id="nav"></div>
+      <div class="nav-links" id="eq-nav-wrap"><div id="eq-nav"></div>
+<script src="./nav.js"></script></div>
     </div>
   </header>
   <div id="loading" class="bg-white rounded-lg shadow-md p-8 text-center text-gray-500">Loading Data...</div>
   <main id="app"></main>
 </div>
 <script>
-const NAV=[{href:"reflex.html",label:"Reflex"},{href:"picks.html",label:"Picks",cur:true},{href:"index.html",label:"RRG"},{href:"momentum.html",label:"Momentum"},{href:"heatmap.html",label:"Heatmap"},{href:"cal.html",label:"Calendar"},{href:"https://eqmon.duckdns.org",home:true}];
 const STAGE={1:["Inception","초기 회복"],2:["Acceleration","상승 가속"],3:["Confirmation","확인"],4:["Conviction","확산"],5:["Overshoot","과열"],6:["Reversal","반전"],7:["Twilight","둔화"],8:["Deterioration","악화"],9:["Capitulation","투매"]};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=(v,d=1)=>v==null||isNaN(v)?"—":(v>0?"+":v<0?"−":"")+Math.abs(v*100).toFixed(d)+"%";
 const tone=v=>v==null?"":v>0?"up":v<0?"dn":"";
 const r100=v=>v==null?"—":Math.round(v*100);
-$("#nav").innerHTML=NAV.map(n=>n.home
-  ?`<a href="${n.href}" style="font-size:12px;color:#fff;text-decoration:none;padding:4px 10px;border:1px solid #334155;border-radius:6px;background:#1e293b;">HOME</a>`
-  :`<a href="${n.href}" class="px-3 py-1 text-xs rounded bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors font-medium${n.cur?" pill-on":""}"${n.cur?' aria-current="page"':""}>${esc(n.label)}</a>`).join("");
 const get=u=>fetch(u+"?t="+Date.now()).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
 Promise.all([get("data/picks.json").catch(e=>({_err:e.message})),get("data/focus.json").catch(e=>({_err:e.message})),get("data/risk.json").catch(()=>null)]).then(([p,f,r])=>{
   if(p._err&&f._err){$("#loading").innerHTML=`<span class="text-red-500">데이터 로드 실패 (${esc(p._err)})</span>`;return;}
